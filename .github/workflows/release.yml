@@ -1,0 +1,239 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version without the v prefix (for example 0.1.0)"
+        required: true
+        type: string
+      publish:
+        description: "Upload to R2 and create the GitHub release"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  prepare:
+    name: Prepare
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - name: Resolve version
+        id: version
+        shell: bash
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="$INPUT_VERSION"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$'; then
+            echo "Invalid version: $VERSION" >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows
+            os: windows-latest
+            bundles: nsis,msi
+            artifact: windows
+            rust_targets: ""
+            tauri_target: ""
+          - name: linux
+            os: ubuntu-22.04
+            bundles: deb,appimage
+            artifact: linux
+            rust_targets: ""
+            tauri_target: ""
+          - name: macos
+            os: macos-latest
+            bundles: dmg
+            artifact: macos
+            rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
+            tauri_target: universal-apple-darwin
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: p2p-share/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: p2p-share/src-tauri -> target
+
+      - name: Install Linux dependencies
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            curl \
+            file \
+            libayatana-appindicator3-dev \
+            libfuse2 \
+            libgtk-3-dev \
+            librsvg2-dev \
+            libssl-dev \
+            libwebkit2gtk-4.1-dev \
+            libxdo-dev \
+            patchelf \
+            wget
+
+      - name: Set version
+        working-directory: p2p-share
+        shell: bash
+        run: |
+          npm version "${{ needs.prepare.outputs.version }}" --no-git-tag-version --allow-same-version
+          node -e "const fs=require('fs'); const p='src-tauri/tauri.conf.json'; const j=JSON.parse(fs.readFileSync(p,'utf8')); j.version=process.argv[1]; fs.writeFileSync(p, JSON.stringify(j,null,2)+'\n');" "${{ needs.prepare.outputs.version }}"
+          node -e "const fs=require('fs'); const p='src-tauri/Cargo.toml'; let s=fs.readFileSync(p,'utf8'); s=s.replace(/^version = \"[^\"]+\"/m, 'version = \"'+process.argv[1]+'\"'); fs.writeFileSync(p,s);" "${{ needs.prepare.outputs.version }}"
+
+      - name: Install frontend dependencies
+        working-directory: p2p-share
+        run: npm ci
+
+      - name: Build
+        working-directory: p2p-share
+        shell: bash
+        run: |
+          if [ -n "${{ matrix.tauri_target }}" ]; then
+            npm run tauri build -- --target "${{ matrix.tauri_target }}" --bundles "${{ matrix.bundles }}"
+          else
+            npm run tauri build -- --bundles "${{ matrix.bundles }}"
+          fi
+
+      - name: Collect artifacts
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          find p2p-share/src-tauri/target -path "*/release/bundle/*" -type f \( -name "*.exe" -o -name "*.msi" -o -name "*.AppImage" -o -name "*.deb" -o -name "*.dmg" \) -exec cp {} artifacts/ \;
+          ls -lh artifacts
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fly-${{ matrix.artifact }}
+          path: artifacts/*
+          if-no-files-found: error
+
+  publish:
+    name: Publish
+    needs: [prepare, build]
+    if: github.event_name == 'push' || inputs.publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: List artifacts
+        run: ls -lh artifacts
+
+      - name: Generate checksums
+        run: |
+          cd artifacts
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload to R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          test -n "$R2_ENDPOINT"
+          test -n "$R2_BUCKET"
+          aws s3 cp artifacts/ "s3://$R2_BUCKET/releases/v${{ needs.prepare.outputs.version }}/" \
+            --recursive \
+            --endpoint-url "$R2_ENDPOINT" \
+            --cache-control "public, max-age=31536000, immutable"
+
+      - name: Generate downloads manifest
+        env:
+          R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
+        run: |
+          test -n "$R2_PUBLIC_BASE_URL"
+          node scripts/generate-downloads.mjs \
+            --artifacts artifacts \
+            --version "${{ needs.prepare.outputs.version }}" \
+            --base-url "$R2_PUBLIC_BASE_URL" \
+            --out website/downloads.json
+          node -e "const fs=require('fs'); fs.writeFileSync('website/version.json', JSON.stringify({version: process.argv[1], url: 'https://getfly.space/download'}, null, 2)+'\n');" "${{ needs.prepare.outputs.version }}"
+
+      - name: Upload manifest to R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          aws s3 cp website/downloads.json "s3://$R2_BUCKET/releases/v${{ needs.prepare.outputs.version }}/downloads.json" \
+            --endpoint-url "$R2_ENDPOINT" \
+            --cache-control "public, max-age=300"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: fly ${{ needs.prepare.outputs.version }}
+          body: |
+            Windows and Linux are beta. macOS is alpha.
+
+            Installers are also served from ${{ vars.R2_PUBLIC_BASE_URL }}.
+          files: artifacts/*
+          generate_release_notes: true
+
+      - name: Commit downloads manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add website/downloads.json website/version.json
+          if git diff --cached --quiet; then
+            echo "Manifest unchanged"
+            exit 0
+          fi
+          git commit -m "Update downloads for v${{ needs.prepare.outputs.version }}"
+          git pull --rebase origin main
+          git push origin HEAD:main

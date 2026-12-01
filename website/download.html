@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download fly for Windows</title>
-  <meta name="description" content="Download fly for Windows 10 and 11. No account, no cloud. Direct file transfer between two computers.">
+  <title>Download fly for Windows, Linux, and macOS</title>
+  <meta name="description" content="Download fly for Windows, Linux, or macOS. No account, no cloud. Direct file transfer between two computers.">
   <meta name="theme-color" content="#050505">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Download fly for Windows">
+  <meta property="og:title" content="Download fly for Windows, Linux, and macOS">
   <meta property="og:description" content="A file, straight to them. No cloud, no account, no upload.">
   <meta property="og:url" content="https://getfly.space/download">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
@@ -21,7 +21,7 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="announcement">
-    fly 0.1.0 is available for Windows.
+    fly 0.1.0 is available for Windows, Linux, and macOS.
   </div>
 
   <header class="site-header">
@@ -40,7 +40,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.66.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
           GitHub
         </a>
-        <a class="btn btn-small" href="/download">Download for Windows</a>
+        <a class="btn btn-small" href="/download" data-os-download>Download</a>
       </div>
     </div>
   </header>
@@ -49,26 +49,27 @@
     <section class="download-hero">
       <div class="wrap">
         <h1 class="reveal">Download fly</h1>
-        <p class="lede reveal reveal-delay-1">Windows 10 and 11. No account, no cloud. The installer is small and the app stays out of the way.</p>
-        <p class="small reveal reveal-delay-2">Version <span data-version>0.1.0</span> · Windows x64</p>
+        <p class="lede reveal reveal-delay-1">Windows, Linux, and macOS. No account, no cloud. Pick the build for your machine.</p>
+        <p class="small reveal reveal-delay-2">Version <span data-version>0.1.0</span> · <span data-os-meta>Windows and Linux beta · macOS alpha</span></p>
       </div>
     </section>
 
-    <section class="download-section">
+    <section class="download-section" id="download">
       <div class="wrap">
-        <div class="download-card reveal">
-          <div class="os-tabs" role="group" aria-label="Operating system">
-            <button type="button" class="active">Windows</button>
-            <button type="button" disabled>macOS · soon</button>
-            <button type="button" disabled>Linux · soon</button>
+        <div class="download-card reveal" data-download-card>
+          <div class="os-tabs" role="tablist" aria-label="Operating system" data-os-tabs>
+            <button type="button" role="tab" aria-selected="true" data-os-tab="windows">Windows</button>
+            <button type="button" role="tab" aria-selected="false" data-os-tab="macos">macOS</button>
+            <button type="button" role="tab" aria-selected="false" data-os-tab="linux">Linux</button>
           </div>
-          <h3>fly for Windows</h3>
-          <p class="small">Version <span data-version>0.1.0</span> · Windows x64</p>
-          <div class="download-actions">
-            <a class="btn btn-lg" data-download="installer" href="https://github.com/pritamdev-bit/fly-p2p-file-share/releases/download/v0.1.0/fly_0.1.0_x64-setup.exe">Download .exe</a>
-            <a class="btn btn-ghost btn-lg" data-download="msi" href="https://github.com/pritamdev-bit/fly-p2p-file-share/releases/download/v0.1.0/fly_0.1.0_x64_en-US.msi">Download .msi</a>
+          <h3><span data-os-title>fly for Windows</span> <span class="channel-badge" data-os-channel>Beta</span></h3>
+          <p class="small">Version <span data-version>0.1.0</span> · <span data-os-arch>Windows x64</span></p>
+          <div class="download-actions" data-os-actions>
+            <a class="btn btn-lg" href="https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64-setup.exe" download>Download .exe</a>
+            <a class="btn btn-ghost btn-lg" href="https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64_en-US.msi" download>Download .msi</a>
           </div>
-          <p class="download-meta"><span data-size="installer">4.52 MiB</span> · <span data-size="msi">6.38 MiB</span> · WebView2 required</p>
+          <p class="download-meta" data-os-requirements>Windows 10/11 · WebView2 required · Beta</p>
+          <p class="download-other" data-os-other>Also for <a href="?os=macos#download" data-os-switch="macos">macOS (alpha)</a> and <a href="?os=linux#download" data-os-switch="linux">Linux (beta)</a>.</p>
         </div>
       </div>
     </section>
@@ -78,17 +79,26 @@
         <div class="download-grid">
           <div class="reveal">
             <h2>What you need</h2>
-            <p>fly uses the WebView2 runtime that ships with Windows 10 and 11. On a current machine there is nothing else to install.</p>
-            <ul>
-              <li>Windows 10 (April 2018 update or newer) or Windows 11</li>
-              <li>About 10 MB of disk space</li>
-              <li>An internet connection for the relay introduction</li>
-            </ul>
+            <p>fly uses the system webview on each platform. On a current machine there is nothing else to install.</p>
+            <div class="platform-notes">
+              <div>
+                <h3>Windows <span class="channel-badge">Beta</span></h3>
+                <p>Windows 10 (April 2018 update or newer) or Windows 11. WebView2 is required; it ships with current Windows.</p>
+              </div>
+              <div>
+                <h3>macOS <span class="channel-badge alpha">Alpha</span></h3>
+                <p>macOS 11 or newer, Apple Silicon or Intel. The alpha build is unsigned, so Gatekeeper will warn on first launch.</p>
+              </div>
+              <div>
+                <h3>Linux <span class="channel-badge">Beta</span></h3>
+                <p>x64. Use the AppImage on any distro, or the .deb on Debian and Ubuntu (WebKitGTK required).</p>
+              </div>
+            </div>
           </div>
           <div class="reveal reveal-delay-1">
-            <h2>Other platforms</h2>
-            <p>macOS and Linux are next. The networking core is already cross-platform; packaging and signing are what remain.</p>
-            <p>Until then, the Windows build can send to and receive from another Windows machine.</p>
+            <h2>Beta and alpha</h2>
+            <p>Windows and Linux are beta: the core transfer paths are tested, but packaging and edge cases are still settling. macOS is alpha: the app runs, but signing and notarization are not finished.</p>
+            <p>All three builds use the same networking core. A file can go from any OS to any other OS.</p>
           </div>
         </div>
       </div>
@@ -153,24 +163,29 @@
               <li>Folder shares with a validated tree export</li>
               <li>QR codes, share links, and <code>fly://</code> deeplinks</li>
               <li>Share expiry and one-download auto-stop</li>
-              <li>Windows acrylic window and a slim scrollbar</li>
+              <li>Native window treatment on Windows; CSS frost on macOS and Linux</li>
             </ul>
           </div>
           <div class="reveal reveal-delay-1">
             <h2>How updates work</h2>
-            <p>fly does not auto-update. When a new version is available, the app points you here. Download the new installer and run it over the old one; your settings and cache stay in place.</p>
+            <p>fly does not auto-update. When a new version is available, the app points you here. Download the new build and replace the old one; your settings and cache stay in place.</p>
             <p>This keeps the release process simple and means there is no updater signing key to lose.</p>
           </div>
         </div>
 
         <details class="checksum reveal">
           <summary>Verify the download</summary>
-          <p class="small" style="margin-top:10px">SHA-256 checksums for the current Windows builds.</p>
-          <code>fly_0.1.0_x64-setup.exe
-4c21d084d5ff4a86c9bdc706c8c3dd4350cf2653031cefec61c0d8257de56c61
-
-fly_0.1.0_x64_en-US.msi
-7644ba40480ab3df270475ad7ef0a8bc725419b5cb860ff9b5f86920aa9dd44e</code>
+          <p class="small" style="margin-top:10px">SHA-256 checksums for the current builds.</p>
+          <div class="checksum-list" data-checksums>
+            <div class="checksum-row">
+              <code>fly_0.1.0_x64-setup.exe</code>
+              <code>f95cb416d6c7c0b2613315df495cae0c07bb5e747ff95c24abec5ce997d22620</code>
+            </div>
+            <div class="checksum-row">
+              <code>fly_0.1.0_x64_en-US.msi</code>
+              <code>ae548c02e956c0d1ee087f530c8821d444be86c20005beaac39ad8f6f6905dfd</code>
+            </div>
+          </div>
         </details>
       </div>
     </section>

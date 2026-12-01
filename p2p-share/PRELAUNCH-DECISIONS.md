@@ -12,6 +12,7 @@ marked DECIDED.
 | 4 | UPnP/NAT-PMP port mapping | Disabled (rely on hole-punching + relay) — or disclose that the app asks the gateway for a port. | DECIDED — enabled (`PortmapperConfig::default`); the app maps its fixed port itself, relay stays as fallback |
 | 5 | DHT / mDNS lookup | Off. Use the N0 preset (DNS/Pkarr + ticket-embedded addresses) only; document the choice. | PROPOSED |
 | 6 | Receiver / session caps | Max 1 concurrent receiver in v1; auto-stop serving after first completed download; consider session-lifetime option. | DECIDED — downloads fixed at 1 in the UI with auto-stop on Delivered (the backend still supports a count); share expiry Never/15 min/1 h; rate/size caps skipped by design (see plan Phase 5) |
+| 7 | Release platforms and channels | Windows, Linux, and macOS launch together. Windows and Linux beta; macOS alpha. Build on GitHub Actions; host installers on Cloudflare R2. | DECIDED — workflow at `.github/workflows/release.yml`; website detects the visitor's OS; R2 public base `downloads.getfly.space`; GitHub Releases kept as a mirror |
 
 References: plan sections 4, 6, 9 and `../p2p-file-transfer-research.md` (I6, I9, I12, V2, V6, V7, V11, V12, V14).
 
@@ -61,3 +62,28 @@ or do the check in Rust to avoid CORS.
 **Trade-off.** Security fixes reach users only when they notice the
 notice and download the new build. That is acceptable for now; revisit
 if fly gets a large user base or a security-critical update.
+
+## 3. Release platforms and hosting (detail)
+
+**Status:** DECIDED — Windows and Linux beta, macOS alpha, all three at launch.
+
+- **Builds:** GitHub Actions on `windows-latest` (NSIS + MSI), `ubuntu-22.04`
+  (AppImage + .deb), and `macos-latest` (universal DMG). The workflow is
+  `.github/workflows/release.yml`; it also creates a GitHub release.
+- **Hosting:** Cloudflare R2 behind `downloads.getfly.space`. The website links
+  straight to the bucket; GitHub Releases are a mirror. The release workflow
+  regenerates `website/downloads.json` and `website/version.json` and commits
+  them to `main`.
+- **Website:** detects the visitor's OS and offers that build first. Other
+  platforms are one click away on the same card. The download page also has
+  `?os=windows|macos|linux` for manual switching.
+- **Signing:** Windows and macOS builds are unsigned for the beta/alpha.
+  SmartScreen and Gatekeeper warnings are expected and documented on the
+  download page. Signing and notarization are a later step, not a launch
+  blocker for the alpha.
+- **Linux formats:** AppImage is the primary download; `.deb` is offered for
+  Debian/Ubuntu. The `.deb` needs system WebKitGTK; the AppImage does not.
+- **Versioning:** the release tag (`v0.1.0`) is the source of truth. The
+  workflow writes that version into `package.json`, `tauri.conf.json`, and
+  `Cargo.toml` before building, so the installers and the website manifest
+  cannot drift.

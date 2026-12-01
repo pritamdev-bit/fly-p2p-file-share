@@ -149,29 +149,213 @@
 
   /* ---------- Download manifest ---------- */
 
-  const downloadLinks = document.querySelectorAll("[data-download]");
-  if (downloadLinks.length) {
+  const downloadCard = document.querySelector("[data-download-card]");
+  const osDownloadLinks = document.querySelectorAll("[data-os-download]");
+  const osMeta = document.querySelectorAll("[data-os-meta]");
+  const checksumList = document.querySelector("[data-checksums]");
+
+  const detectOS = () => {
+    try {
+      const override = new URLSearchParams(window.location.search).get("os");
+      if (override && ["windows", "macos", "linux"].includes(override)) {
+        return override;
+      }
+    } catch {
+      /* ignore */
+    }
+
+    const uaData = navigator.userAgentData;
+    if (uaData && uaData.platform) {
+      const platform = uaData.platform.toLowerCase();
+      if (platform.includes("windows")) return "windows";
+      if (platform.includes("mac")) return "macos";
+      if (platform.includes("linux")) return "linux";
+    }
+
+    const platform = (navigator.platform || "").toLowerCase();
+    const agent = (navigator.userAgent || "").toLowerCase();
+    if (platform.includes("win") || agent.includes("windows")) return "windows";
+    if (platform.includes("mac") || agent.includes("mac os")) return "macos";
+    if (platform.includes("linux") || agent.includes("linux")) return "linux";
+    return "windows";
+  };
+
+  const capitalize = (value) =>
+    value ? value.charAt(0).toUpperCase() + value.slice(1) : "";
+
+  const primaryDownload = (platform) => {
+    if (!platform || !platform.downloads) return null;
+    return (
+      platform.downloads[platform.primary] ||
+      Object.values(platform.downloads)[0] ||
+      null
+    );
+  };
+
+  const setDownloadLink = (link, item, label) => {
+    if (!link) return;
+    const available = Boolean(item && item.available !== false && item.url);
+    link.textContent = label || (item && item.label) || "Download";
+    if (available) {
+      link.href = item.url;
+      link.setAttribute("download", "");
+      link.removeAttribute("aria-disabled");
+      link.classList.remove("is-disabled");
+    } else {
+      link.href = "#";
+      link.setAttribute("aria-disabled", "true");
+      link.classList.add("is-disabled");
+    }
+  };
+
+  const renderDownloadCard = (data, os) => {
+    if (!downloadCard) return;
+    const platform = data.platforms[os];
+    if (!platform) return;
+
+    downloadCard.querySelectorAll("[data-os-tab]").forEach((tab) => {
+      const active = tab.dataset.osTab === os;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+
+    const title = downloadCard.querySelector("[data-os-title]");
+    if (title) title.textContent = `fly for ${platform.label}`;
+
+    const channel = downloadCard.querySelector("[data-os-channel]");
+    if (channel) {
+      channel.textContent = capitalize(platform.channel);
+      channel.classList.toggle("alpha", platform.channel === "alpha");
+    }
+
+    const arch = downloadCard.querySelector("[data-os-arch]");
+    if (arch) arch.textContent = platform.arch;
+
+    const actions = downloadCard.querySelector("[data-os-actions]");
+    if (actions) {
+      actions.replaceChildren();
+      const entries = Object.entries(platform.downloads || {});
+      entries.sort(([a], [b]) =>
+        a === platform.primary ? -1 : b === platform.primary ? 1 : 0,
+      );
+      entries.forEach(([key, item], index) => {
+        const link = document.createElement("a");
+        link.className = index === 0 ? "btn btn-lg" : "btn btn-ghost btn-lg";
+        const label = item.available === false ? "Build pending" : item.label || key;
+        setDownloadLink(link, item, label);
+        actions.appendChild(link);
+      });
+    }
+
+    const requirements = downloadCard.querySelector("[data-os-requirements]");
+    if (requirements) {
+      requirements.textContent = `${platform.requirements} · ${capitalize(platform.channel)}`;
+    }
+
+    const other = downloadCard.querySelector("[data-os-other]");
+    if (other) {
+      other.replaceChildren();
+      const others = Object.entries(data.platforms).filter(([key]) => key !== os);
+      if (others.length) {
+        other.append("Also for ");
+        others.forEach(([key, value], index) => {
+          if (index > 0) {
+            other.append(index === others.length - 1 ? " and " : ", ");
+          }
+          const link = document.createElement("a");
+          link.href = `?os=${key}#download`;
+          link.dataset.osSwitch = key;
+          link.textContent = `${value.label} (${capitalize(value.channel)})`;
+          other.appendChild(link);
+        });
+        other.append(".");
+      }
+    }
+  };
+
+  const renderChecksums = (data) => {
+    if (!checksumList) return;
+    checksumList.replaceChildren();
+    Object.entries(data.platforms || {}).forEach(([key, platform]) => {
+      Object.entries(platform.downloads || {}).forEach(([artifact, item]) => {
+        if (!item.sha256) return;
+        const row = document.createElement("div");
+        row.className = "checksum-row";
+        const name = document.createElement("code");
+        name.textContent = item.file || `${key}-${artifact}`;
+        const hash = document.createElement("code");
+        hash.textContent = item.sha256;
+        row.append(name, hash);
+        checksumList.appendChild(row);
+      });
+    });
+  };
+
+  const applyDownloads = (data) => {
+    if (!data || !data.platforms) return;
+    const detected = detectOS();
+    const selected = data.platforms[detected]
+      ? detected
+      : Object.keys(data.platforms)[0];
+    const platform = data.platforms[detected] || data.platforms[selected];
+    if (!platform) return;
+
+    document.querySelectorAll("[data-version]").forEach((element) => {
+      if (data.version) element.textContent = data.version;
+    });
+
+    const primary = primaryDownload(platform);
+    osDownloadLinks.forEach((link) => {
+      setDownloadLink(link, primary, `Download for ${platform.label}`);
+    });
+
+    osMeta.forEach((element) => {
+      element.textContent =
+        platform.meta || `${platform.requirements} · ${capitalize(platform.channel)}`;
+    });
+
+    renderDownloadCard(data, selected);
+    renderChecksums(data);
+
+    if (downloadCard) {
+      downloadCard.querySelectorAll("[data-os-tab]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const os = tab.dataset.osTab;
+          if (data.platforms[os]) renderDownloadCard(data, os);
+        });
+        tab.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+          event.preventDefault();
+          const tabs = Array.from(
+            downloadCard.querySelectorAll("[data-os-tab]"),
+          );
+          const index = tabs.indexOf(tab);
+          const next =
+            tabs[
+              (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) %
+                tabs.length
+            ];
+          next.focus();
+          next.click();
+        });
+      });
+
+      downloadCard.addEventListener("click", (event) => {
+        const switchLink = event.target.closest("[data-os-switch]");
+        if (!switchLink) return;
+        event.preventDefault();
+        const os = switchLink.dataset.osSwitch;
+        if (data.platforms[os]) renderDownloadCard(data, os);
+      });
+    }
+  };
+
+  if (osDownloadLinks.length || downloadCard || checksumList) {
     fetch("/downloads.json", { cache: "no-store" })
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
-        if (!data) return;
-        const version = document.querySelector("[data-version]");
-        if (version && data.version) version.textContent = data.version;
-
-        const items = {
-          installer: data.windows && data.windows.installer,
-          msi: data.windows && data.windows.msi,
-        };
-
-        Object.entries(items).forEach(([key, item]) => {
-          if (!item) return;
-          document.querySelectorAll(`[data-download="${key}"]`).forEach((link) => {
-            if (item.url) link.href = item.url;
-          });
-          document.querySelectorAll(`[data-size="${key}"]`).forEach((size) => {
-            if (item.size) size.textContent = item.size;
-          });
-        });
+        if (data) applyDownloads(data);
       })
       .catch(() => {
         /* static links remain */

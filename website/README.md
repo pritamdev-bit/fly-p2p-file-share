@@ -7,8 +7,8 @@ Static marketing site for fly: homepage, download page, privacy page, and the
 
 | Path | File | Purpose |
 |---|---|---|
-| `/` | `index.html` | Homepage: hero, how it works, features, showcase, FAQ, download CTA |
-| `/download` | `download.html` | Windows installers, requirements, checksums, update policy |
+| `/` | `index.html` | Homepage: hero, how it works, features, demo, security, download CTA |
+| `/download` | `download.html` | OS-aware downloads, requirements, checksums, update policy |
 | `/privacy` | `privacy.html` | What the relay and discovery see, ticket handling, local data |
 | `/r` | `share.html` | Share-link bridge: reads the ticket from the URL fragment and opens `fly://receive` |
 
@@ -26,30 +26,106 @@ The site is plain HTML/CSS/JS; there is no build step.
 
 ## Downloads
 
-`downloads.json` is the single source for the download page. It currently points
-at GitHub Releases:
+`downloads.json` is the single source for every download button. The site
+detects the visitor's OS and shows that build first; the other platforms stay
+one click away. The schema is:
 
 ```json
 {
   "version": "0.1.0",
-  "windows": {
-    "installer": { "url": "...", "size": "4.52 MiB", "sha256": "..." },
-    "msi": { "url": "...", "size": "6.38 MiB", "sha256": "..." }
+  "released": "2026-12-02",
+  "platforms": {
+    "windows": {
+      "label": "Windows",
+      "channel": "beta",
+      "arch": "Windows x64",
+      "requirements": "Windows 10/11 · WebView2 required",
+      "meta": "Windows 10/11 · 4.52 MiB · Beta",
+      "primary": "installer",
+      "downloads": {
+        "installer": {
+          "label": "Download .exe",
+          "file": "fly_0.1.0_x64-setup.exe",
+          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64-setup.exe",
+          "size": "4.52 MiB",
+          "sha256": "…",
+          "available": true
+        }
+      }
+    }
   }
 }
 ```
 
-To publish a new build:
+`primary` names the artifact used by the header, hero, and card buttons. A
+download with `"available": false` (or an empty `url`) renders as a disabled
+button, so a platform can be listed before its first build exists.
 
-1. Create a GitHub release tagged `v<version>`.
-2. Upload the NSIS `.exe` and the `.msi` from
-   `p2p-share/src-tauri/target/release/bundle/`.
-3. Update `downloads.json` with the new URLs, sizes, and SHA-256 hashes.
-4. Update `version.json` (the app's update check reads it).
+### Release channels
 
-If you prefer to host the installers on the site itself, put them in
-`website/downloads/` and change the URLs in `downloads.json` to
-`/downloads/<file>`. Keep the checksums in sync.
+- Windows: beta
+- Linux: beta
+- macOS: alpha (unsigned; Gatekeeper warns on first launch)
+
+All three launch together. The website labels the channels; the app itself is
+the same networking core on every platform.
+
+### Hosting
+
+Installers live in a public Cloudflare R2 bucket behind
+`downloads.getfly.space`. The release workflow uploads to:
+
+```
+releases/v<version>/<artifact>
+```
+
+GitHub Releases are kept as a mirror. The website never proxies the binaries;
+the download buttons point straight at R2.
+
+### Publishing a release
+
+The workflow is `.github/workflows/release.yml`. It builds on Windows, Ubuntu
+22.04, and macOS (universal), uploads the artifacts to R2, creates a GitHub
+release, regenerates `downloads.json` and `version.json`, and commits the
+manifest to `main`.
+
+Trigger it by pushing a tag:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Or run **Release** from the Actions tab with a version and `publish` enabled.
+The version in the tag must be the version you want in the installers; the
+workflow writes it into `package.json`, `tauri.conf.json`, and `Cargo.toml`
+before building.
+
+### Repository setup
+
+Add these repository secrets:
+
+| Secret | Value |
+|---|---|
+| `R2_ACCESS_KEY_ID` | R2 API token access key |
+| `R2_SECRET_ACCESS_KEY` | R2 API token secret |
+| `R2_ENDPOINT` | `https://<account-id>.r2.cloudflarestorage.com` |
+| `R2_BUCKET` | Bucket name, for example `fly-downloads` |
+
+Add this repository variable:
+
+| Variable | Value |
+|---|---|
+| `R2_PUBLIC_BASE_URL` | Public bucket URL, for example `https://downloads.getfly.space` |
+
+The R2 bucket needs a public custom domain. The workflow uses the S3-compatible
+API; no CORS is needed because the site links to the files directly.
+
+### Manual fallback
+
+If the workflow cannot commit to `main` (branch protection), download the
+`downloads.json` artifact from the run and commit it yourself. The manifest is
+the only file the site needs.
 
 ## Share links
 
@@ -80,12 +156,4 @@ npx serve website
 
 Clean URLs (`/download`, `/privacy`, `/r`) are handled by Vercel. For a local
 preview without Vercel, use the `.html` paths (`/download.html`, `/share.html`).
-
-## Credits
-
-Sky photographs from Unsplash via picsum.photos:
-
-- `assets/sky-1.jpg` · Brian Gonzalez
-- `assets/sky-2.jpg` · lee Scott
-
-The credit line is in the footer.
+Add `?os=macos` or `?os=linux` to preview the OS-specific download card.

@@ -1,18 +1,76 @@
 {
   "version": "0.1.0",
   "released": "2026-12-02",
-  "windows": {
-    "installer": {
-      "label": "Windows installer",
-      "url": "https://github.com/pritamdev-bit/fly-p2p-file-share/releases/download/v0.1.0/fly_0.1.0_x64-setup.exe",
-      "size": "4.52 MiB",
-      "sha256": "4c21d084d5ff4a86c9bdc706c8c3dd4350cf2653031cefec61c0d8257de56c61"
+  "platforms": {
+    "windows": {
+      "label": "Windows",
+      "channel": "beta",
+      "arch": "Windows x64",
+      "requirements": "Windows 10/11 · WebView2 required",
+      "meta": "Windows 10/11 · 4.52 MiB · Beta",
+      "primary": "installer",
+      "downloads": {
+        "installer": {
+          "label": "Download .exe",
+          "file": "fly_0.1.0_x64-setup.exe",
+          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64-setup.exe",
+          "size": "4.52 MiB",
+          "sha256": "f95cb416d6c7c0b2613315df495cae0c07bb5e747ff95c24abec5ce997d22620",
+          "available": true
+        },
+        "msi": {
+          "label": "Download .msi",
+          "file": "fly_0.1.0_x64_en-US.msi",
+          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64_en-US.msi",
+          "size": "6.38 MiB",
+          "sha256": "ae548c02e956c0d1ee087f530c8821d444be86c20005beaac39ad8f6f6905dfd",
+          "available": true
+        }
+      }
     },
-    "msi": {
-      "label": "Windows MSI",
-      "url": "https://github.com/pritamdev-bit/fly-p2p-file-share/releases/download/v0.1.0/fly_0.1.0_x64_en-US.msi",
-      "size": "6.38 MiB",
-      "sha256": "7644ba40480ab3df270475ad7ef0a8bc725419b5cb860ff9b5f86920aa9dd44e"
+    "macos": {
+      "label": "macOS",
+      "channel": "alpha",
+      "arch": "Universal",
+      "requirements": "macOS 11+ · Apple Silicon and Intel",
+      "meta": "macOS 11+ · Universal · Alpha",
+      "primary": "dmg",
+      "downloads": {
+        "dmg": {
+          "label": "Download .dmg",
+          "file": "fly_0.1.0_universal.dmg",
+          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_universal.dmg",
+          "size": "Build pending",
+          "sha256": "",
+          "available": false
+        }
+      }
+    },
+    "linux": {
+      "label": "Linux",
+      "channel": "beta",
+      "arch": "Linux x64",
+      "requirements": "AppImage or .deb · x64",
+      "meta": "Linux x64 · AppImage · Beta",
+      "primary": "appimage",
+      "downloads": {
+        "appimage": {
+          "label": "Download .AppImage",
+          "file": "fly_0.1.0_amd64.AppImage",
+          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_amd64.AppImage",
+          "size": "Build pending",
+          "sha256": "",
+          "available": false
+        },
+        "deb": {
+          "label": "Download .deb",
+          "file": "fly_0.1.0_amd64.deb",
+          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_amd64.deb",
+          "size": "Build pending",
+          "sha256": "",
+          "available": false
+        }
+      }
     }
   }
 }

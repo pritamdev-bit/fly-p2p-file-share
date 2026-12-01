@@ -21,7 +21,7 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="announcement">
-    fly 0.1.0 is available for Windows. <a href="/download">Download it</a>
+    fly 0.1.0 is available for Windows, Linux, and macOS. <a href="/download">Download it</a>
   </div>
 
   <header class="site-header">
@@ -40,7 +40,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.66.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
           GitHub
         </a>
-        <a class="btn btn-small" href="/download">Download for Windows</a>
+        <a class="btn btn-small" href="/download" data-os-download>Download</a>
       </div>
     </div>
   </header>
@@ -51,10 +51,10 @@
         <h1 class="reveal">Send a file.<br>Not your data.</h1>
         <p class="lede reveal reveal-delay-1">fly moves a file straight from your computer to theirs. No cloud, no account, no upload.</p>
         <div class="hero-actions reveal reveal-delay-2">
-          <a class="btn btn-lg" href="/download">Download for Windows</a>
+          <a class="btn btn-lg" href="/download" data-os-download>Download</a>
           <a class="btn btn-ghost btn-lg" href="#how-it-works">See how it works</a>
         </div>
-        <p class="hero-note reveal reveal-delay-2">Windows 10/11 · 4.5 MB · No account</p>
+        <p class="hero-note reveal reveal-delay-2" data-os-meta>Windows, Linux, macOS · No account</p>
 
         <div class="hero-shot reveal reveal-delay-1">
           <div class="app-window" data-ui>
@@ -149,7 +149,7 @@
             <div class="eyebrow">Share</div>
             <h2>One code, three ways to send it.</h2>
             <p class="lede">Send the ticket, the link, or the QR. The other side needs one of them.</p>
-            <a class="btn" href="/download">Download for Windows</a>
+            <a class="btn" href="/download" data-os-download>Download</a>
           </div>
           <div class="share-methods">
             <div class="share-method">
@@ -178,25 +178,26 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="download">
       <div class="wrap">
         <div class="section-head reveal">
           <h2>Download fly</h2>
-          <p class="lede">Windows 10 and 11. No account, no cloud.</p>
+          <p class="lede">Windows, Linux, and macOS. No account, no cloud.</p>
         </div>
-        <div class="download-card reveal">
-          <div class="os-tabs" role="group" aria-label="Operating system">
-            <button type="button" class="active">Windows</button>
-            <button type="button" disabled>macOS · soon</button>
-            <button type="button" disabled>Linux · soon</button>
+        <div class="download-card reveal" data-download-card>
+          <div class="os-tabs" role="tablist" aria-label="Operating system" data-os-tabs>
+            <button type="button" role="tab" aria-selected="true" data-os-tab="windows">Windows</button>
+            <button type="button" role="tab" aria-selected="false" data-os-tab="macos">macOS</button>
+            <button type="button" role="tab" aria-selected="false" data-os-tab="linux">Linux</button>
           </div>
-          <h3>fly for Windows</h3>
-          <p class="small">Version <span data-version>0.1.0</span> · 4.52 MiB</p>
-          <div class="download-actions">
-            <a class="btn btn-lg" data-download="installer" href="https://github.com/pritamdev-bit/fly-p2p-file-share/releases/download/v0.1.0/fly_0.1.0_x64-setup.exe">Download .exe</a>
-            <a class="btn btn-ghost btn-lg" data-download="msi" href="https://github.com/pritamdev-bit/fly-p2p-file-share/releases/download/v0.1.0/fly_0.1.0_x64_en-US.msi">Download .msi</a>
+          <h3><span data-os-title>fly for Windows</span> <span class="channel-badge" data-os-channel>Beta</span></h3>
+          <p class="small">Version <span data-version>0.1.0</span> · <span data-os-arch>Windows x64</span></p>
+          <div class="download-actions" data-os-actions>
+            <a class="btn btn-lg" href="https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64-setup.exe" download>Download .exe</a>
+            <a class="btn btn-ghost btn-lg" href="https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64_en-US.msi" download>Download .msi</a>
           </div>
-          <p class="download-meta">Windows 10/11 · WebView2 required</p>
+          <p class="download-meta" data-os-requirements>Windows 10/11 · WebView2 required · Beta</p>
+          <p class="download-other" data-os-other>Also for <a href="?os=macos#download" data-os-switch="macos">macOS (alpha)</a> and <a href="?os=linux#download" data-os-switch="linux">Linux (beta)</a>.</p>
         </div>
       </div>
     </section>
@@ -457,7 +458,7 @@
           <h2>Stop uploading. Send directly.</h2>
           <p class="lede">Windows 10 and 11. No account, no cloud, no upload step.</p>
           <div class="hero-actions">
-            <a class="btn btn-lg" href="/download">Download for Windows</a>
+            <a class="btn btn-lg" href="/download" data-os-download>Download</a>
             <a class="btn btn-ghost btn-lg" href="#how-it-works">See how it works</a>
           </div>
         </div>

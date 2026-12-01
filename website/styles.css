@@ -675,13 +675,40 @@ h3 {
   color: var(--ink);
 }
 
+.os-tabs button:hover:not(.active) {
+  color: var(--ink);
+}
+
 .os-tabs button:disabled {
   color: var(--muted-2);
   cursor: default;
 }
 
 .download-card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font-size: 1.25rem;
+}
+
+.channel-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--accent-2);
+  font-family: var(--font-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+.channel-badge.alpha {
+  background: rgba(245, 185, 66, 0.12);
+  color: var(--amber);
 }
 
 .download-card .small {
@@ -701,6 +728,28 @@ h3 {
   margin-top: 14px;
   font-size: 0.8125rem;
   color: var(--muted-2);
+}
+
+.download-other {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  color: var(--muted-2);
+}
+
+.download-other a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.download-other a:hover {
+  color: var(--ink);
+}
+
+.btn.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
+  cursor: default;
 }
 
 /* ---------- Feature rows ---------- */
@@ -1518,6 +1567,26 @@ code.ui-value {
   margin-top: 8px;
 }
 
+.platform-notes {
+  display: grid;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.platform-notes h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+}
+
+.platform-notes p {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
 .checksum {
   margin-top: 28px;
   padding: 16px;
@@ -1540,6 +1609,27 @@ code.ui-value {
   line-height: 1.6;
   color: var(--muted);
   overflow-wrap: anywhere;
+}
+
+.checksum-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.checksum-row {
+  display: grid;
+  gap: 3px;
+}
+
+.checksum-row code:first-child {
+  margin-top: 0;
+  color: var(--ink);
+}
+
+.checksum-row code:last-child {
+  margin-top: 0;
+  font-size: 0.8125rem;
 }
 
 .download-panels {
