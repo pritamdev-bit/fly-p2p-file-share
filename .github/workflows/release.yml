@@ -201,6 +201,14 @@ jobs:
             --out website/downloads.json
           node -e "const fs=require('fs'); fs.writeFileSync('website/version.json', JSON.stringify({version: process.argv[1], url: 'https://getfly.space/download'}, null, 2)+'\n');" "${{ needs.prepare.outputs.version }}"
 
+      - name: Upload manifest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: downloads-manifest
+          path: |
+            website/downloads.json
+            website/version.json
+
       - name: Upload manifest to R2
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
