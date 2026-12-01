@@ -152,9 +152,11 @@ mod tests {
 
 /// Human NAT summary from a net report. There is no direct "NAT type"
 /// field; mapping stability plus UDP reachability is what can be observed.
+/// `has_udp()` means a QAD round trip completed, so a relay without QAD
+/// reads as "Not measured" rather than a scary (and false) "UDP blocked".
 fn classify_nat(report: &iroh::unstable_net_report::NetReport) -> String {
     if !report.has_udp() {
-        return "UDP blocked".to_string();
+        return "Not measured".to_string();
     }
     match report.mapping_varies_by_dest() {
         Some(true) => "Symmetric NAT".to_string(),

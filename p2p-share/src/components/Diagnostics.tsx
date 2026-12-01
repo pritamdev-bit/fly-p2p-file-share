@@ -8,6 +8,15 @@ interface Props {
   onClose: () => void;
 }
 
+/** Hostname without the trailing dot iroh relay URLs carry. */
+function shortHost(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/\.$/, "");
+  } catch {
+    return url;
+  }
+}
+
 export default function Diagnostics({ open, onClose }: Props) {
   const [info, setInfo] = useState<DiagnosticsInfo | null>(null);
   const [error, setError] = useState("");
@@ -22,19 +31,12 @@ export default function Diagnostics({ open, onClose }: Props) {
       .catch((err: unknown) => {
         setError(err instanceof Error ? err.message : String(err));
       });
-  }, [open ]);
+  }, [open]);
 
   if (!open) return null;
 
   async function handleCopy() {
     if (!info) return;
-    const shortHost = (url: string) => {
-      try {
-        return new URL(url).hostname.replace(/\.$/, "");
-      } catch {
-        return url;
-      }
-    };
     const text = [
       `node: ${info.nodeId}`,
       `relay reachable: ${info.relayReachable ? "yes" : "no"}`,
@@ -56,6 +58,15 @@ export default function Diagnostics({ open, onClose }: Props) {
     }
   }
 
+  const preferredRelay = info?.relays.find((relay) => relay.preferred);
+  const activeRelay = info?.relayReachable
+    ? info.homeRelay
+      ? shortHost(info.homeRelay)
+      : preferredRelay
+        ? shortHost(preferredRelay.url)
+        : null
+    : null;
+
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
@@ -72,57 +83,53 @@ export default function Diagnostics({ open, onClose }: Props) {
         {info && (
           <div className="diag-list">
             <div className="diag-row">
-              <span>Node ID</span>
-              <code>{info.nodeId}</code>
+              <span>Relay</span>
+              <code>{info.relayReachable ? "Connected" : "Not reachable"}</code>
             </div>
-            <div className="diag-row">
-              <span>Relay reachable</span>
-              <code>{info.relayReachable ? "yes" : "no"}</code>
-            </div>
-            <div className="diag-row">
-              <span>NAT type</span>
-              <code>{info.natType}</code>
-            </div>
-            <div className="diag-row">
-              <span>Relay in use</span>
-              <code>
-                {info.homeRelay
-                  ? new URL(info.homeRelay).hostname.replace(/\.$/, "")
-                  : "Not connected"}
-              </code>
-            </div>
-            {info.relays.length > 0 && (
-              <div className="diag-speed">
-                {info.relays.map((relay) => {
-                  let host = relay.url;
-                  try {
-                    host = new URL(relay.url).hostname.replace(/\.$/, "");
-                  } catch {
-                    // Keep the raw URL when it does not parse.
-                  }
-                  return (
-                    <div className="diag-row" key={relay.url}>
-                      <span>
-                        {host}
-                        {relay.preferred ? " · preferred" : ""}
-                      </span>
-                      <code>
-                        {relay.latencyMs == null
-                          ? "no answer"
-                          : `${relay.latencyMs} ms`}
-                      </code>
-                    </div>
-                  );
-                })}
+            {activeRelay && (
+              <div className="diag-row">
+                <span>Using</span>
+                <code>{activeRelay}</code>
               </div>
             )}
           </div>
         )}
-        {info && info.natType === "UDP blocked" && (
-          <div className="banner banner-warn" role="note">
-            UDP is blocked on this network. Transfers still work through the
-            relay, but they may be slower than direct connections.
-          </div>
+        {info && (
+          <details className="inspector">
+            <summary className="inspector-summary">Technical details</summary>
+            <div className="inspector-row">
+              <span className="inspector-label">Node ID</span>
+              <code className="inspector-code">{info.nodeId}</code>
+            </div>
+            <div className="inspector-row">
+              <span className="inspector-label">NAT type</span>
+              <span>{info.natType}</span>
+            </div>
+            {info.relays.length > 0 && (
+              <>
+                <div className="inspector-note">Relays</div>
+                {info.relays.map((relay) => (
+                  <div className="inspector-row" key={relay.url}>
+                    <span className="inspector-label">
+                      {shortHost(relay.url)}
+                      {relay.preferred ? " · preferred" : ""}
+                    </span>
+                    <code className="inspector-code">
+                      {relay.latencyMs == null
+                        ? "no answer"
+                        : `${relay.latencyMs} ms`}
+                    </code>
+                  </div>
+                ))}
+              </>
+            )}
+            {info.natType === "Not measured" && (
+              <div className="inspector-note">
+                UDP reachability is not measured on this relay setup. Transfers
+                still work through the relay.
+              </div>
+            )}
+          </details>
         )}
         {info && !info.relayReachable && (
           <div className="banner banner-warn" role="note">

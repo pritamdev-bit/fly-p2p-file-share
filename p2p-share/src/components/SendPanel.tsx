@@ -30,9 +30,9 @@ export default function SendPanel({
 }) {
   const [filePath, setFilePath] = useState<string | null>(null);
   const [ticketType, setTicketType] = useState<TicketType>("id");
-  // Share limits: downloads allowed (1-3) and lifetime (0 = never ends).
-  // Sticky across shares; picked before sharing, enforced by the backend.
-  const [maxDownloads, setMaxDownloads] = useState(1);
+  // Share lifetime (0 = never ends). Sticky across shares; enforced by
+  // the backend. Downloads are always limited to one (auto-stop on
+  // Delivered), so there is no downloads picker.
   const [expiresSecs, setExpiresSecs] = useState(0);
   const [share, setShare] = useState<ShareInfo | null>(null);
   const [receivers, setReceivers] = useState(0);
@@ -61,8 +61,6 @@ export default function SendPanel({
   statusRef.current = status;
   const ticketTypeRef = useRef(ticketType);
   ticketTypeRef.current = ticketType;
-  const maxDownloadsRef = useRef(maxDownloads);
-  maxDownloadsRef.current = maxDownloads;
   const expiresSecsRef = useRef(expiresSecs);
   expiresSecsRef.current = expiresSecs;
   const activeRef = useRef(active);
@@ -121,7 +119,7 @@ export default function SendPanel({
       const info = await sendFile(
         path,
         kind,
-        maxDownloadsRef.current,
+        1,
         expiresSecsRef.current,
         handleEvent,
       );
@@ -294,24 +292,6 @@ export default function SendPanel({
 
       {!busy && (
         <div className="ticket-type-row">
-          <span className="ticket-type-label">Downloads allowed</span>
-          <div className="segmented" role="group" aria-label="Downloads allowed">
-            {[1, 2, 3].map((n) => (
-              <button
-                key={n}
-                className={maxDownloads === n ? "segmented-active" : ""}
-                onClick={() => setMaxDownloads(n)}
-                title={`${n} ${n === 1 ? "download" : "downloads"} before the code stops working.`}
-              >
-                {n}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {!busy && (
-        <div className="ticket-type-row">
           <span className="ticket-type-label">Share ends</span>
           <div className="segmented" role="group" aria-label="Share ends">
             {[
@@ -334,7 +314,7 @@ export default function SendPanel({
             ))}
           </div>
           <span className="ticket-type-hint">
-            The share stops by itself when the limit runs out, even mid-download.
+            The share stops by itself when the time limit runs out, even mid-download.
           </span>
         </div>
       )}
@@ -402,12 +382,11 @@ export default function SendPanel({
                   Relayed, forwarding this port on your router can make it Direct.
                 </div>
               )}
-              {(maxDownloads > 1 || expiresSecs > 0) && (
-                <div className="port-hint">
-                  Stops after {maxDownloads} {maxDownloads === 1 ? "download" : "downloads"}
-                  {expiresSecs > 0 && ` or ${expiresSecs === 900 ? "15 minutes" : "1 hour"}`}.
-                </div>
-              )}
+              <div className="port-hint">
+                Stops after the first download
+                {expiresSecs > 0 &&
+                  ` or ${expiresSecs === 900 ? "15 minutes" : "1 hour"}`}.
+              </div>
               <div className="banner banner-warn">
                 <AlertIcon size={16} />
                 Anyone with this code can download this file.

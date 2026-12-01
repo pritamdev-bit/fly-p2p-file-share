@@ -297,13 +297,13 @@ pub(crate) async fn select_relay_map() -> RelayMode {
         eprintln!("fly: using custom relays {urls:?}");
         return RelayMode::Custom(iroh::RelayMap::from_iter(urls));
     }
-    if relay_probe_ok(FLY_RELAY_HOST, FLY_RELAY_PORT).await {
+    let reachable = relay_probe_ok(FLY_RELAY_HOST, FLY_RELAY_PORT).await;
+    if reachable {
         eprintln!("fly: relay reachable, homing to ours alone");
-        RelayMode::Custom(our_relay_map())
     } else {
         eprintln!("fly: relay unreachable, using ours plus n0 fallback");
-        RelayMode::Custom(default_relay_map())
     }
+    RelayMode::Custom(map_for_probe(reachable))
 }
 
 /// Env override for self-hosters: `FLY_RELAY_URL` holds one relay URL
