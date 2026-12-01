@@ -8,6 +8,11 @@ import App from "./App";
 if (navigator.platform.startsWith("Linux")) {
   document.documentElement.classList.add("platform-linux");
 }
+// Windows WebView2 draws a bright OS scrollbar over the dark glass; the
+// CSS override below replaces it. macOS and Linux keep their native bars.
+if (navigator.platform.startsWith("Win")) {
+  document.documentElement.classList.add("platform-windows");
+}
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>

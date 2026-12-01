@@ -917,6 +917,33 @@ html.platform-linux body {
   background: rgba(8, 13, 24, 0.94);
 }
 
+/* Windows only: WebView2's default scrollbar is a bright OS overlay that
+   clashes with the dark glass. Replace it with a slim translucent pill.
+   macOS and Linux keep their native scrollbars. */
+html.platform-windows .content::-webkit-scrollbar {
+  width: 10px;
+}
+
+html.platform-windows .content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.platform-windows .content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+html.platform-windows .content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+  background-clip: padding-box;
+}
+
+html.platform-windows .content::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .progress-fill {
     transition: none;
