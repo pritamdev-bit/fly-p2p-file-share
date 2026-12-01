@@ -256,7 +256,7 @@ Rust tips:
 - [ ] Linux: test both the `.deb` and the AppImage on clean machines **newer and older** than the build host (webkit2gtk 4.0 vs 4.1 soname split; the `.deb` needs system WebKitGTK).
 - [ ] macOS: signing and notarization need an Apple Developer account ($99/year). Test on both Apple Silicon and Intel if you can.
 - [ ] Windows: unsigned apps trigger SmartScreen warnings. Plan signing before public release.
-- [ ] **Updater: ship a channel or explicitly decide against one before v1.** Updater signatures are mandatory (`tauri signer generate`, pubkey in config, private key via env) — lose the key and you cannot publish updates. Until an updater exists, version checks should at minimum point users at a download page; never silently run outdated crypto.
+- [x] **Updater: ship a channel or explicitly decide against one before v1.** Decided: no auto-updater; users download new versions from the website. The in-app update notice is the remaining implementation. Updater signatures would be mandatory if this changes later (`tauri signer generate`, pubkey in config, private key via env) — lose the key and you cannot publish updates. Never silently run outdated crypto.
 - [ ] **Sigstore + SBOM** on GitHub releases (independent of OS signing).
 - [ ] The OS firewall prompt on first run is **expected** (the app listens on UDP) — verify it reads sensibly and add in-app guidance for users who clicked Cancel.
 - [ ] **Measure the final installer sizes** and record them. The Rust networking stack adds some size, but expect it to stay well below an Electron app. Confirm with real numbers.
@@ -278,7 +278,7 @@ Rust tips:
 - [ ] **UPnP/NAT-PMP:** disabled or disclosed — never silently reconfiguring the user's gateway.
 - [ ] **Clipboard hygiene:** prefer QR + in-app paste; auto-clear ticket displays; never log clipboard contents.
 - [ ] **Supply chain:** exact pins + committed `Cargo.lock` + `cargo --locked` + `cargo audit` in CI; pinned toolchain; review the `iroh-blobs` changelog on every bump, never float `^0.103`.
-- [ ] **Updates:** updater signing keys managed safely; Sigstore + SBOM on releases; outdated versions point at the download page.
+- [ ] **Updates:** no auto-updater (decided); outdated versions point at the download page; Sigstore + SBOM on releases.
 
 ---
 

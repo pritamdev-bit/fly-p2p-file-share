@@ -6,8 +6,8 @@ marked DECIDED.
 
 | # | Decision | Plan default / proposal | Status |
 |---|---|---|---|
-| 1 | Relay tier | Paid Shared/Dedicated or self-hosted (`RelayMode::Custom`, wired to `FLY_RELAY_URL`). Public n0 relays are dev/test-only (rate-limited, no SLA/privacy). | DECIDED — self-hosted on our VPS (`https://relay.pritam.codes`, iroh-relay v1.3.0 on Debian); app probes ours first and falls back to n0 only when it does not answer; `FLY_RELAY_URL` still fully overrides |
-| 2 | Updater channel | Ship Tauri updater (signatures mandatory; guard `TAURI_SIGNING_PRIVATE_KEY`) or record an explicit no. Until one exists, version checks point at a download page. | PROPOSED |
+| 1 | Relay tier | Paid Shared/Dedicated or self-hosted (`RelayMode::Custom`, wired to `FLY_RELAY_URL`). Public n0 relays are dev/test-only (rate-limited, no SLA/privacy). | DECIDED — self-hosted at `https://relay.pritam.codes`, now on the new VPS behind Dokploy/Traefik (plain HTTP internally, TLS at Traefik, QAD off); app probes ours first and falls back to n0 only when it does not answer; `FLY_RELAY_URL` still fully overrides |
+| 2 | Updater channel | Ship Tauri updater (signatures mandatory; guard `TAURI_SIGNING_PRIVATE_KEY`) or record an explicit no. Until one exists, version checks point at a download page. | DECIDED — no auto-updater; users download new versions from the website. The app will show an update-available notice linking to the download page (no silent install, no signing keys). |
 | 3 | Node identity lifetime | Ephemeral key per launch (bounds ticket lifetime, no long-term trackable identity). | PROPOSED |
 | 4 | UPnP/NAT-PMP port mapping | Disabled (rely on hole-punching + relay) — or disclose that the app asks the gateway for a port. | DECIDED — enabled (`PortmapperConfig::default`); the app maps its fixed port itself, relay stays as fallback |
 | 5 | DHT / mDNS lookup | Off. Use the N0 preset (DNS/Pkarr + ticket-embedded addresses) only; document the choice. | PROPOSED |
@@ -42,3 +42,22 @@ insecure-test knob.
 **Self-host pointers.** The `iroh-relay` crate we already depend on is
 the server; n0's relay docs cover deployment. Budget for bandwidth on
 top of the box: every relayed byte transits it.
+
+## 2. Updater (detail)
+
+**Status:** DECIDED — no auto-updater. Users download new versions from
+the website.
+
+**What the app does.** It checks a small version manifest (or the
+website's download page) and, when a newer version exists, shows an
+"update available" notice with a link. It never downloads or installs
+anything itself, so there are no updater signing keys to manage.
+
+**What the website must provide.** A stable download page URL, and
+ideally a tiny `version.json` (version + download URL) the app can read.
+If the site is static, serve it with `Access-Control-Allow-Origin: *`
+or do the check in Rust to avoid CORS.
+
+**Trade-off.** Security fixes reach users only when they notice the
+notice and download the new build. That is acceptable for now; revisit
+if fly gets a large user base or a security-critical update.
