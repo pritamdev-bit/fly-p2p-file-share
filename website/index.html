@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>fly · send a file directly, no cloud</title>
+  <title>fly — send a file directly, no cloud</title>
   <meta name="description" content="fly sends a file straight from your computer to theirs. No cloud, no account, no upload. Direct when possible, relayed when needed.">
-  <meta name="theme-color" content="#0a1120">
+  <meta name="theme-color" content="#050505">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="fly · send a file directly, no cloud">
+  <meta property="og:title" content="fly — send a file directly, no cloud">
   <meta property="og:description" content="A file, straight to them. No cloud, no account, no upload.">
   <meta property="og:url" content="https://getfly.space/">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
@@ -15,14 +15,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300&family=Stack+Sans+Text:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <div class="announcement">
+    fly 0.1.0 is available for Windows. <a href="/download">Download it</a>
+  </div>
+
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/">
-        <img src="/assets/logo.svg" alt="" width="30" height="30">
+        <img src="/assets/logo.svg" alt="" width="28" height="28">
         fly
       </a>
       <nav class="nav" aria-label="Main">
@@ -30,67 +35,168 @@
         <a href="/privacy">Security</a>
         <a href="/download">Download</a>
       </nav>
-      <a class="btn header-action" href="/download">Download for Windows</a>
+      <div class="header-right">
+        <a class="header-github" href="https://github.com/pritamdev-bit/fly-p2p-file-share">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.66.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn-small" href="/download">Download for Windows</a>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <div class="hero-copy">
-          <h1>
-            <span class="line"><span>Send a file.</span></span>
-            <span class="line"><span>Not your data.</span></span>
-          </h1>
-          <p class="lede">fly moves a file straight from your computer to theirs. No cloud, no account, no upload.</p>
-          <div class="hero-actions">
-            <a class="btn" href="/download">Download for Windows</a>
-            <a class="text-link" href="#how-it-works">
-              See how it works
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-          <p class="hero-meta">Windows 10 and 11 · 4.5 MB · No account</p>
+        <h1 class="reveal">Send a file.<br>Not your data.</h1>
+        <p class="lede reveal reveal-delay-1">fly moves a file straight from your computer to theirs. No cloud, no account, no upload.</p>
+        <div class="hero-actions reveal reveal-delay-2">
+          <a class="btn btn-lg" href="/download">Download for Windows</a>
+          <a class="btn btn-ghost btn-lg" href="#how-it-works">See how it works</a>
         </div>
+        <p class="hero-note reveal reveal-delay-2">Windows 10/11 · 4.5 MB · No account</p>
 
-        <div class="hero-demo">
-          <div class="path-demo" data-ui data-path="direct" aria-label="Live direct and relayed path demo">
-            <div class="path-head">
-              <span class="path-title">
-                <img src="/assets/logo.svg" alt="" width="18" height="18">
-                Live path
-              </span>
-              <div class="path-toggle" role="group" aria-label="Network type">
-                <button type="button" data-path-choice="direct" aria-pressed="true">Same network</button>
-                <button type="button" data-path-choice="relayed" aria-pressed="false">Strict network</button>
+        <div class="hero-shot reveal reveal-delay-1">
+          <div class="app-window" data-ui>
+            <aside class="app-sidebar">
+              <div class="app-brand"><img src="/assets/logo.svg" alt="" width="22" height="22">fly</div>
+              <div class="app-nav-item active">Send</div>
+              <div class="app-nav-item">Receive</div>
+              <div class="app-nav-item">Diagnostics</div>
+              <div class="app-sidebar-footer">Download cache<br>66.4 MB · 1 folder</div>
+            </aside>
+            <div class="app-main">
+              <div class="app-title">Send a file</div>
+              <div class="app-sub">Pick a file, share the code, keep the window open.</div>
+              <div class="ui-file" style="margin-top:16px">
+                <span class="ui-file-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+                </span>
+                <div class="ui-file-meta">
+                  <div class="ui-file-name">project-backup.zip</div>
+                  <div class="ui-file-size">2.4 GB</div>
+                </div>
+                <span class="ui-pill">Selected</span>
+              </div>
+              <div class="ui-ticket" style="margin-top:12px">
+                <code>blobabcdefghijklmnopqrstuvwxyz234567</code>
+                <button class="ui-copy" type="button" data-copy="blobabcdefghijklmnopqrstuvwxyz234567">Copy</button>
+              </div>
+              <div class="ui-qr"><img src="/assets/qr.svg" alt="Sample transfer QR code" width="132" height="132"></div>
+              <div class="ui-row"><span class="ui-label">Match code</span><code class="ui-value">476eec5eacae…b67eae</code></div>
+              <div class="ui-warning">Anyone with this code can download this file.</div>
+              <div class="ui-actions">
+                <button class="ui-btn ui-btn-ghost" type="button">Stop sharing</button>
               </div>
             </div>
-            <div class="path-canvas">
-              <svg class="path-svg" viewBox="0 0 400 250" aria-hidden="true">
-                <path class="path-line path-line-direct" d="M 128 125 L 272 125"></path>
-                <path class="path-line path-line-relayed" d="M 128 125 L 200 196 L 272 125"></path>
-              </svg>
-              <div class="path-node path-node-left">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-                <strong>This PC</strong>
-                <span>Windows</span>
-              </div>
-              <div class="path-node path-node-right">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-                <strong>Their PC</strong>
-                <span>Windows</span>
-              </div>
-              <div class="path-relay">
-                <strong>Relay</strong>
-                <span>encrypted</span>
-              </div>
-            </div>
-            <div class="path-status">
-              <strong><span class="dot"></span><span data-path-label>Direct</span></strong>
-              <span data-path-speed>Hole-punched</span>
-            </div>
-            <p class="path-note" data-path-note>Both computers found a direct path. The relay only made the introduction.</p>
           </div>
+
+          <div class="float-label float-label-1"><span class="dot"></span><strong>Direct path</strong></div>
+          <div class="float-label float-label-2"><span class="dot"></span><strong>Relay fallback</strong></div>
+          <div class="float-label float-label-3"><span class="dot"></span><strong>Resume</strong></div>
+          <div class="float-label float-label-4"><span class="dot"></span><strong>QR + link</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="logo-strip">
+      <div class="wrap">
+        <p>Built on</p>
+        <span>iroh</span>
+        <span>QUIC</span>
+        <span>BLAKE3</span>
+        <span>Tauri</span>
+        <span>Rust</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Why fly</h2>
+          <p class="lede">Direct when it can. Relayed when it must. Verified either way.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card reveal">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h10"/></svg>
+            </div>
+            <h3>Direct by default</h3>
+            <p>fly tries a direct path first. The relay only makes the introduction.</p>
+          </div>
+          <div class="why-card reveal reveal-delay-1">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+            </div>
+            <h3>Relayed when it must</h3>
+            <p>Strict NATs still work. The relay forwards encrypted packets, never the file.</p>
+          </div>
+          <div class="why-card reveal reveal-delay-2">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Verified as it lands</h3>
+            <p>BLAKE3 checks every piece. Resume picks up where it stopped.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="wide-card reveal">
+          <div>
+            <div class="eyebrow">Share</div>
+            <h2>One code, three ways to send it.</h2>
+            <p class="lede">Send the ticket, the link, or the QR. The other side needs one of them.</p>
+            <a class="btn" href="/download">Download for Windows</a>
+          </div>
+          <div class="share-methods">
+            <div class="share-method">
+              <div class="icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M4 7l8 6 8-6"/></svg>
+              </div>
+              <h3>Ticket</h3>
+              <p>A single code. Paste it into the app.</p>
+            </div>
+            <div class="share-method">
+              <div class="icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>
+              </div>
+              <h3>Link</h3>
+              <p>A share link that opens the app.</p>
+            </div>
+            <div class="share-method">
+              <div class="icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M17 20h3"/></svg>
+              </div>
+              <h3>QR</h3>
+              <p>Point a phone at the screen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Download fly</h2>
+          <p class="lede">Windows 10 and 11. No account, no cloud.</p>
+        </div>
+        <div class="download-card reveal">
+          <div class="os-tabs" role="group" aria-label="Operating system">
+            <button type="button" class="active">Windows</button>
+            <button type="button" disabled>macOS · soon</button>
+            <button type="button" disabled>Linux · soon</button>
+          </div>
+          <h3>fly for Windows</h3>
+          <p class="small">Version <span data-version>0.1.0</span> · 4.52 MiB</p>
+          <div class="download-actions">
+            <a class="btn btn-lg" data-download="installer" href="https://github.com/pritamdev-bit/fly-p2p-file-share/releases/download/v0.1.0/fly_0.1.0_x64-setup.exe">Download .exe</a>
+            <a class="btn btn-ghost btn-lg" data-download="msi" href="https://github.com/pritamdev-bit/fly-p2p-file-share/releases/download/v0.1.0/fly_0.1.0_x64_en-US.msi">Download .msi</a>
+          </div>
+          <p class="download-meta">Windows 10/11 · WebView2 required</p>
         </div>
       </div>
     </section>
@@ -98,256 +204,111 @@
     <section class="section" id="how-it-works">
       <div class="wrap">
         <div class="section-head reveal">
-          <h2>Three steps. One code.</h2>
-          <p class="lede">The sender keeps the file. The receiver pulls it. Nothing is uploaded to a server.</p>
+          <div class="eyebrow">The app</div>
+          <h2>A file transfer app, minus the cloud.</h2>
+          <p class="lede">No upload step. No storage bucket. The sender keeps the file; the receiver pulls it.</p>
         </div>
 
-        <div class="how">
-          <div class="how-copy">
-            <div class="how-statement is-active" data-step="1">
-              <h3>Pick a file.</h3>
-              <p>Choose a file or a folder. fly hashes it on your machine and gets it ready to serve.</p>
-            </div>
-            <div class="how-statement" data-step="2">
-              <h3>Share the code.</h3>
-              <p>Send the ticket, the link, or the QR. It is the only thing the other side needs.</p>
-            </div>
-            <div class="how-statement" data-step="3">
-              <h3>They pull it.</h3>
-              <p>The file goes straight to them. Keep fly open and the device awake until it lands.</p>
-            </div>
+        <div class="feature-row reveal">
+          <div class="feature-copy">
+            <div class="eyebrow">Direct by default</div>
+            <h3>Try the short path first.</h3>
+            <p>fly attempts a direct connection before anything else. The relay only makes the introduction.</p>
+            <a class="text-link" href="/download">Download fly
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
-
-          <div class="how-stage" data-active="1" data-ui aria-label="fly send flow preview">
-            <div class="stage-state" data-state="1">
-              <div class="ui">
-                <div class="ui-head">
-                  <span class="ui-brand"><img src="/assets/logo.svg" alt="" width="20" height="20">fly</span>
-                  <span class="ui-status"><span class="dot"></span>Ready</span>
-                </div>
-                <div class="ui-title">Send a file</div>
-                <p class="ui-sub">Pick a file or a folder to share.</p>
-                <div class="ui-file" style="margin-top:14px">
-                  <span class="ui-file-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
-                  </span>
-                  <div class="ui-file-meta">
-                    <div class="ui-file-name">project-backup.zip</div>
-                    <div class="ui-file-size">2.4 GB</div>
-                  </div>
-                  <span class="ui-pill">Selected</span>
-                </div>
-                <div class="ui-actions">
-                  <button class="ui-btn" type="button">Choose a file</button>
-                  <button class="ui-btn ui-btn-ghost" type="button">Choose a folder</button>
+          <div class="feature-shot">
+            <div class="path-demo" data-ui data-path="direct" aria-label="Direct and relayed path demo">
+              <div class="path-head">
+                <span class="path-title"><img src="/assets/logo.svg" alt="" width="18" height="18">Live path</span>
+                <div class="path-toggle" role="group" aria-label="Network type">
+                  <button type="button" data-path-choice="direct" aria-pressed="true">Same network</button>
+                  <button type="button" data-path-choice="relayed" aria-pressed="false">Strict network</button>
                 </div>
               </div>
-            </div>
-
-            <div class="stage-state" data-state="2">
-              <div class="ui">
-                <div class="ui-head">
-                  <span class="ui-brand"><img src="/assets/logo.svg" alt="" width="20" height="20">fly</span>
-                  <span class="ui-status"><span class="dot"></span>Sharing</span>
+              <div class="path-canvas">
+                <svg class="path-svg" viewBox="0 0 400 250" aria-hidden="true">
+                  <path class="path-line path-line-direct" d="M 128 125 L 272 125"></path>
+                  <path class="path-line path-line-relayed" d="M 128 125 L 200 196 L 272 125"></path>
+                </svg>
+                <div class="path-node path-node-left">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                  <strong>This PC</strong>
+                  <span>Windows</span>
                 </div>
-                <div class="ui-title">Share this code</div>
-                <p class="ui-sub">Send it to one person you trust.</p>
-                <div class="ui-ticket" style="margin-top:14px">
-                  <code>blobabcdefghijklmnopqrstuvwxyz234567</code>
-                  <button class="ui-copy" type="button" data-copy="blobabcdefghijklmnopqrstuvwxyz234567">Copy</button>
+                <div class="path-node path-node-right">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                  <strong>Their PC</strong>
+                  <span>Windows</span>
                 </div>
-                <div class="ui-qr"><img src="/assets/qr.svg" alt="Sample transfer QR code" width="132" height="132"></div>
-                <div class="ui-row"><span class="ui-label">Match code</span><code class="ui-value">476eec5eacae…b67eae</code></div>
-                <div class="ui-warning">Anyone with this code can download this file.</div>
+                <div class="path-relay"><strong>Relay</strong><span>encrypted</span></div>
               </div>
-            </div>
-
-            <div class="stage-state" data-state="3">
-              <div class="ui">
-                <div class="ui-head">
-                  <span class="ui-brand"><img src="/assets/logo.svg" alt="" width="20" height="20">fly</span>
-                  <span class="ui-status"><span class="dot"></span>Sending</span>
-                </div>
-                <div class="ui-title">project-backup.zip</div>
-                <p class="ui-sub">2.4 GB · 1 person connected</p>
-                <div class="ui-progress">
-                  <div class="ui-track"><div class="ui-fill" style="width:62%"></div></div>
-                  <div class="ui-meta"><span>62%</span><span>1.5 GB of 2.4 GB</span></div>
-                </div>
-                <div class="ui-row" style="margin-top:12px"><span class="ui-label">Path</span><span class="ui-badge"><span class="dot"></span>Direct</span></div>
-                <div class="ui-row"><span class="ui-label">Speed</span><span class="ui-value">24.1 MB/s</span></div>
-                <div class="ui-actions">
-                  <button class="ui-btn ui-btn-ghost" type="button">Pause</button>
-                  <button class="ui-btn ui-btn-ghost" type="button">Cancel</button>
-                </div>
+              <div class="path-status">
+                <strong><span class="dot"></span><span data-path-label>Direct</span></strong>
+                <span data-path-speed>Hole-punched</span>
               </div>
+              <p class="path-note" data-path-note>Both computers found a direct path. The relay only made the introduction.</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <h2>Built for the awkward networks.</h2>
-          <p class="lede">Direct when it can. Relayed when it must. The file is verified either way.</p>
-        </div>
-
-        <div class="features">
-          <div class="feature-notes feature-notes-left">
-            <div class="feature-note reveal" data-target="ticket" tabindex="0">
-              <h3>One code</h3>
-              <p>Ticket, link, or QR. All three point at the same transfer.</p>
-            </div>
-            <div class="feature-note reveal reveal-delay-1" data-target="match" tabindex="0">
-              <h3>Match code</h3>
-              <p>Read it back to the sender before you download.</p>
-            </div>
-            <div class="feature-note reveal reveal-delay-2" data-target="resume" tabindex="0">
-              <h3>Resume</h3>
-              <p>A dropped connection continues from the cache.</p>
-            </div>
+        <div class="feature-row reverse reveal">
+          <div class="feature-copy">
+            <div class="eyebrow">Relay fallback</div>
+            <h3>Strict networks still work.</h3>
+            <p>When a direct path is impossible, the relay forwards encrypted packets. It never sees the file.</p>
+            <a class="text-link" href="/privacy">What the relay sees
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
-
-          <div class="features-panel reveal" data-ui>
-            <div class="ui">
+          <div class="feature-shot">
+            <div class="ui" data-ui>
               <div class="ui-head">
                 <span class="ui-brand"><img src="/assets/logo.svg" alt="" width="20" height="20">fly</span>
-                <span class="ui-status"><span class="dot"></span>Sharing</span>
+                <span class="ui-status"><span class="dot"></span>Ready</span>
               </div>
-              <div class="ui-title">Share this code</div>
-              <p class="ui-sub">Send it to one person you trust.</p>
-              <div class="ui-ticket" data-target="ticket" style="margin-top:14px">
-                <code>blobabcdefghijklmnopqrstuvwxyz234567</code>
-                <button class="ui-copy" type="button" data-copy="blobabcdefghijklmnopqrstuvwxyz234567">Copy</button>
+              <div class="ui-title">Diagnostics</div>
+              <p class="ui-sub">Safe to share with support.</p>
+              <div class="ui-row" style="margin-top:14px"><span class="ui-label">Relay</span><span class="ui-value">Connected</span></div>
+              <div class="ui-row"><span class="ui-label">Using</span><span class="ui-value">relay.pritam.codes</span></div>
+              <div class="ui-divider"></div>
+              <div class="ui-row"><span class="ui-label">NAT type</span><span class="ui-value">Not measured</span></div>
+              <div class="ui-row"><span class="ui-label">Node ID</span><code class="ui-value">7f6df32a…f1daf</code></div>
+              <p class="ui-sub" style="margin-top:12px">UDP reachability is not measured on this relay setup. Transfers still work through the relay.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-row reveal">
+          <div class="feature-copy">
+            <div class="eyebrow">Resume + verify</div>
+            <h3>Pause, sleep, or lose the network.</h3>
+            <p>fly continues from the cache. Folders arrive intact. BLAKE3 checks every piece as it lands.</p>
+            <a class="text-link" href="/download">Download fly
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="feature-shot">
+            <div class="ui" data-ui>
+              <div class="ui-head">
+                <span class="ui-brand"><img src="/assets/logo.svg" alt="" width="20" height="20">fly</span>
+                <span class="ui-status"><span class="dot"></span>Receiving</span>
               </div>
-              <div class="ui-qr" data-target="qr"><img src="/assets/qr.svg" alt="Sample transfer QR code" width="132" height="132"></div>
-              <div class="ui-row" data-target="match"><span class="ui-label">Match code</span><code class="ui-value">476eec5eacae…b67eae</code></div>
-              <div class="ui-row" data-target="resume"><span class="ui-label">Resume</span><span class="ui-value">On</span></div>
-              <div class="ui-row" data-target="folder"><span class="ui-label">Folder</span><span class="ui-value">Supported</span></div>
-              <div class="ui-row" data-target="verify"><span class="ui-label">Integrity</span><span class="ui-value">BLAKE3</span></div>
-              <div class="ui-warning">Anyone with this code can download this file.</div>
+              <div class="ui-title">project-backup.zip</div>
+              <p class="ui-sub">2.4 GB · saved to Downloads</p>
+              <div class="ui-progress">
+                <div class="ui-track"><div class="ui-fill" style="width:62%"></div></div>
+                <div class="ui-meta"><span>62%</span><span>1.5 GB of 2.4 GB</span></div>
+              </div>
+              <div class="ui-row" style="margin-top:12px"><span class="ui-label">Speed</span><span class="ui-value">24.1 MB/s · 42s left</span></div>
+              <div class="ui-row"><span class="ui-label">Path</span><span class="ui-badge"><span class="dot"></span>Direct</span></div>
               <div class="ui-actions">
-                <button class="ui-btn ui-btn-ghost" type="button" data-stop>Stop sharing</button>
+                <button class="ui-btn ui-btn-ghost" type="button">Pause</button>
+                <button class="ui-btn ui-btn-ghost" type="button">Cancel</button>
               </div>
             </div>
           </div>
-
-          <div class="feature-notes feature-notes-right">
-            <div class="feature-note reveal" data-target="qr" tabindex="0">
-              <h3>QR ready</h3>
-              <p>Point a phone at the screen, or upload a QR picture.</p>
-            </div>
-            <div class="feature-note reveal reveal-delay-1" data-target="folder" tabindex="0">
-              <h3>Folders</h3>
-              <p>Send a folder; the tree arrives intact.</p>
-            </div>
-            <div class="feature-note reveal reveal-delay-2" data-target="verify" tabindex="0">
-              <h3>Verified</h3>
-              <p>BLAKE3 checks every piece as it lands.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sky-band" aria-label="Direct file transfer">
-      <img src="/assets/sky-1.jpg" alt="Dark storm clouds over a mountain ridge" width="1600" height="1000" loading="lazy">
-      <div class="wrap">
-        <p>Your file takes the short path. The long way is only the fallback.</p>
-        <p class="small">Direct when the network allows it. Relayed, encrypted, when it does not.</p>
-      </div>
-    </section>
-
-    <section class="section showcase">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <h2>The whole app, not a dashboard.</h2>
-          <p class="lede">Send, receive, resume, inspect. Every screen is built for one job.</p>
-        </div>
-      </div>
-
-      <div class="showcase-row" aria-label="App screens">
-        <div class="showcase-panel" data-ui data-title="Send" data-copy="Pick a file, share the code, keep the window open.">
-          <div class="ui">
-            <div class="ui-head">
-              <span class="ui-brand"><img src="/assets/logo.svg" alt="" width="20" height="20">fly</span>
-              <span class="ui-status"><span class="dot"></span>Sharing</span>
-            </div>
-            <div class="ui-title">Share this code</div>
-            <p class="ui-sub">Send it to one person you trust.</p>
-            <div class="ui-ticket" style="margin-top:14px">
-              <code>blobabcdefghijklmnopqrstuvwxyz234567</code>
-              <button class="ui-copy" type="button" data-copy="blobabcdefghijklmnopqrstuvwxyz234567">Copy</button>
-            </div>
-            <div class="ui-qr"><img src="/assets/qr.svg" alt="Sample transfer QR code" width="132" height="132"></div>
-            <div class="ui-row"><span class="ui-label">Match code</span><code class="ui-value">476eec5eacae…b67eae</code></div>
-            <div class="ui-warning">Anyone with this code can download this file.</div>
-          </div>
-        </div>
-
-        <div class="showcase-panel" data-ui data-title="Receive" data-copy="Paste the code, choose a folder, watch it land.">
-          <div class="ui">
-            <div class="ui-head">
-              <span class="ui-brand"><img src="/assets/logo.svg" alt="" width="20" height="20">fly</span>
-              <span class="ui-status"><span class="dot"></span>Receiving</span>
-            </div>
-            <div class="ui-title">project-backup.zip</div>
-            <p class="ui-sub">2.4 GB · saved to Downloads</p>
-            <div class="ui-progress">
-              <div class="ui-track"><div class="ui-fill" style="width:62%"></div></div>
-              <div class="ui-meta"><span>62%</span><span>1.5 GB of 2.4 GB</span></div>
-            </div>
-            <div class="ui-row" style="margin-top:12px"><span class="ui-label">Speed</span><span class="ui-value">24.1 MB/s · 42s left</span></div>
-            <div class="ui-row"><span class="ui-label">Path</span><span class="ui-badge"><span class="dot"></span>Direct</span></div>
-            <div class="ui-actions">
-              <button class="ui-btn ui-btn-ghost" type="button">Pause</button>
-              <button class="ui-btn ui-btn-ghost" type="button">Cancel</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="showcase-panel" data-ui data-title="Diagnostics" data-copy="Relay status, the relay in use, and the technical details when you need them.">
-          <div class="ui">
-            <div class="ui-head">
-              <span class="ui-brand"><img src="/assets/logo.svg" alt="" width="20" height="20">fly</span>
-              <span class="ui-status"><span class="dot"></span>Ready</span>
-            </div>
-            <div class="ui-title">Diagnostics</div>
-            <p class="ui-sub">Safe to share with support.</p>
-            <div class="ui-row" style="margin-top:14px"><span class="ui-label">Relay</span><span class="ui-value">Connected</span></div>
-            <div class="ui-row"><span class="ui-label">Using</span><span class="ui-value">relay.pritam.codes</span></div>
-            <div class="ui-divider"></div>
-            <div class="ui-row"><span class="ui-label">NAT type</span><span class="ui-value">Not measured</span></div>
-            <div class="ui-row"><span class="ui-label">Node ID</span><code class="ui-value">7f6df32a…f1daf</code></div>
-            <p class="ui-sub" style="margin-top:12px">UDP reachability is not measured on this relay setup. Transfers still work through the relay.</p>
-          </div>
-        </div>
-
-        <div class="showcase-panel" data-ui data-title="Cache" data-copy="Completed transfers stay cached for an instant re-receive. Clear them any time.">
-          <div class="ui">
-            <div class="ui-head">
-              <span class="ui-brand"><img src="/assets/logo.svg" alt="" width="20" height="20">fly</span>
-              <span class="ui-status"><span class="dot"></span>Ready</span>
-            </div>
-            <div class="ui-title">Download cache</div>
-            <p class="ui-sub">Completed transfers stay here for a fast re-receive.</p>
-            <div class="ui-row" style="margin-top:14px"><span class="ui-label">Size</span><span class="ui-value">66.4 MB · 1 folder</span></div>
-            <div class="ui-row"><span class="ui-label">Oldest</span><span class="ui-value">2 days ago</span></div>
-            <div class="ui-divider"></div>
-            <div class="ui-actions">
-              <button class="ui-btn ui-btn-ghost" type="button">Clear cache</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="wrap">
-        <div class="showcase-caption" aria-live="polite">
-          <h3>Send</h3>
-          <p>Pick a file, share the code, keep the window open.</p>
-          <p class="small showcase-hint">Scroll sideways for the rest.</p>
         </div>
       </div>
     </section>
@@ -355,70 +316,194 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head reveal">
-          <h2>Questions, answered.</h2>
-          <p class="lede">The practical bits before you send your first file.</p>
+          <div class="eyebrow">Demo</div>
+          <h2>See a transfer.</h2>
+          <p class="lede">A sample receive, from the first byte to the last check.</p>
         </div>
-
-        <div class="faq">
-          <div class="faq-list">
-            <button class="faq-q" type="button" aria-expanded="true" data-q="0"><span class="dot"></span>Do I need an account?</button>
-            <div class="faq-answer-mobile">No. There is no sign-up, no cloud storage, and no upload step.</div>
-
-            <button class="faq-q" type="button" aria-expanded="false" data-q="1"><span class="dot"></span>Is the file encrypted?</button>
-            <div class="faq-answer-mobile hidden">Yes. The connection is end-to-end encrypted with QUIC TLS. The relay only forwards encrypted packets.</div>
-
-            <button class="faq-q" type="button" aria-expanded="false" data-q="2"><span class="dot"></span>What does the relay see?</button>
-            <div class="faq-answer-mobile hidden">Metadata: who connects, when, and how much. It never sees file names or contents.</div>
-
-            <button class="faq-q" type="button" aria-expanded="false" data-q="3"><span class="dot"></span>How big can a file be?</button>
-            <div class="faq-answer-mobile hidden">Any size. fly streams to disk, so memory stays flat even for multi-gigabyte files.</div>
-
-            <button class="faq-q" type="button" aria-expanded="false" data-q="4"><span class="dot"></span>Does the sender need to stay online?</button>
-            <div class="faq-answer-mobile hidden">Yes. The receiver pulls the file from the sender, so keep fly open and the device awake.</div>
-
-            <button class="faq-q" type="button" aria-expanded="false" data-q="5"><span class="dot"></span>Can I send a folder?</button>
-            <div class="faq-answer-mobile hidden">Yes. The folder tree is recreated on the other side; empty folders are skipped.</div>
-
-            <button class="faq-q" type="button" aria-expanded="false" data-q="6"><span class="dot"></span>What about macOS and Linux?</button>
-            <div class="faq-answer-mobile hidden">Windows is available now. macOS and Linux are next.</div>
+        <div class="demo-card reveal">
+          <div class="demo-stage">
+            <div class="ui" data-ui>
+              <div class="ui-head">
+                <span class="ui-brand"><img src="/assets/logo.svg" alt="" width="20" height="20">fly</span>
+                <span class="ui-status"><span class="dot"></span>Receiving</span>
+              </div>
+              <div class="ui-title">project-backup.zip</div>
+              <p class="ui-sub">2.4 GB · saved to Downloads</p>
+              <div class="ui-progress">
+                <div class="ui-track"><div class="ui-fill" data-demo-fill style="width:62%"></div></div>
+                <div class="ui-meta"><span data-demo-pct>62%</span><span data-demo-bytes>1.5 GB of 2.4 GB</span></div>
+              </div>
+              <div class="ui-row" style="margin-top:12px"><span class="ui-label">Speed</span><span class="ui-value" data-demo-speed>24.1 MB/s · 42s left</span></div>
+              <div class="ui-row"><span class="ui-label">Path</span><span class="ui-badge"><span class="dot"></span>Direct</span></div>
+              <div class="ui-actions">
+                <button class="ui-btn ui-btn-ghost" type="button">Pause</button>
+                <button class="ui-btn ui-btn-ghost" type="button">Cancel</button>
+              </div>
+            </div>
           </div>
-
-          <div class="faq-pane" aria-live="polite">
-            <p>No. There is no sign-up, no cloud storage, and no upload step.</p>
+          <div class="demo-caption">
+            <span>Sample transfer · 2.4 GB</span>
+            <button class="demo-play" type="button" data-demo-play aria-label="Play the sample transfer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span data-demo-label>Play demo</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="cta">
+    <section class="section">
       <div class="wrap">
-        <p class="reveal">Send your next file without uploading it.</p>
-        <a class="btn reveal reveal-delay-1" href="/download">Download for Windows</a>
+        <div class="section-head reveal">
+          <div class="eyebrow">Security</div>
+          <h2>Private by design.</h2>
+          <p class="lede">No account, no cloud, no long-term identity. The relay sees metadata, never the file.</p>
+        </div>
+        <div class="security-grid">
+          <div class="security-card reveal">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            </div>
+            <h3>End-to-end encrypted</h3>
+            <p>QUIC TLS between the two computers. The relay only sees encrypted packets.</p>
+          </div>
+          <div class="security-card reveal reveal-delay-1">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            </div>
+            <h3>No account</h3>
+            <p>No sign-up, no cloud storage, no upload step.</p>
+          </div>
+          <div class="security-card reveal reveal-delay-2">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Relay metadata only</h3>
+            <p>The relay sees who connects, when, and how much. Never file names or contents.</p>
+          </div>
+          <div class="security-card reveal">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M3 9h4"/></svg>
+            </div>
+            <h3>Local cache</h3>
+            <p>Completed transfers stay on your machine. Clear them any time.</p>
+          </div>
+          <div class="security-card reveal reveal-delay-1">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Ephemeral identity</h3>
+            <p>A fresh endpoint per share. No long-term tracking ID.</p>
+          </div>
+          <div class="security-card reveal reveal-delay-2">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>
+            </div>
+            <h3>Open protocols</h3>
+            <p>Built on iroh, QUIC, and BLAKE3. No proprietary transfer format.</p>
+          </div>
+        </div>
+        <div class="security-cta reveal">
+          <a class="btn btn-ghost" href="/privacy">Read the privacy notes</a>
+        </div>
       </div>
     </section>
 
-    <section class="sky-band sky-band-2" aria-label="Encrypted relay fallback">
-      <img src="/assets/sky-2.jpg" alt="A figure on a dark ridge under a twilight sky" width="1600" height="1000" loading="lazy">
+    <section class="section">
       <div class="wrap">
-        <p>The relay is a fallback, not the route.</p>
-        <p class="small">When a direct path is impossible, the encrypted packets take the long way.</p>
+        <div class="section-head reveal">
+          <div class="eyebrow">Field notes</div>
+          <h2>Tested on the awkward networks.</h2>
+          <p class="lede">Notes from the project's test matrix, not a testimonial.</p>
+        </div>
+        <div class="notes-grid">
+          <div class="note-card reveal">
+            <span class="note-mark">“</span>
+            <p>The 1 GiB run survived a relay switch, a ping timeout, and repeated UDP errors. The byte count matched.</p>
+            <span class="note-source">Phase 1 test · 2026</span>
+          </div>
+          <div class="note-card reveal reveal-delay-1">
+            <span class="note-mark">“</span>
+            <p>Kill the receiver mid-download, reopen, paste the same ticket. It continues from cache.</p>
+            <span class="note-source">Test matrix I3</span>
+          </div>
+          <div class="note-card reveal reveal-delay-2">
+            <span class="note-mark">“</span>
+            <p>Nested files arrive intact. Empty dirs are skipped; symlinks are rejected.</p>
+            <span class="note-source">Test matrix T8</span>
+          </div>
+          <div class="note-card reveal">
+            <span class="note-mark">“</span>
+            <p>Kill the sender mid-transfer. The receiver reports “sender went offline” promptly, with progress saved.</p>
+            <span class="note-source">Test matrix T6</span>
+          </div>
+          <div class="note-card reveal reveal-delay-1">
+            <span class="note-mark">“</span>
+            <p>A second receive saves as <code>name (1).ext</code>; the atomic move is the check.</p>
+            <span class="note-source">Test matrix T4</span>
+          </div>
+          <div class="note-card reveal reveal-delay-2">
+            <span class="note-mark">“</span>
+            <p>If a short ticket fails where a full one works, the error points at DNS filtering.</p>
+            <span class="note-source">Test matrix T2</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="final-cta reveal">
+          <h2>Stop uploading. Send directly.</h2>
+          <p class="lede">Windows 10 and 11. No account, no cloud, no upload step.</p>
+          <div class="hero-actions">
+            <a class="btn btn-lg" href="/download">Download for Windows</a>
+            <a class="btn btn-ghost btn-lg" href="#how-it-works">See how it works</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-left">
-        <p>fly · direct file transfer</p>
-        <p class="credit">Sky photographs: Brian Gonzalez, lee Scott (Unsplash)</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/logo.svg" alt="" width="28" height="28">
+            fly
+          </a>
+          <p>Direct file transfer between two computers. No cloud, no account.</p>
+          <div class="footer-social">
+            <a href="https://github.com/pritamdev-bit/fly-p2p-file-share" aria-label="GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.66.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a href="mailto:hello@getfly.space" aria-label="Email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Product</h3>
+          <a href="/download">Download</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="/privacy">Privacy</a>
+        </div>
+        <div class="footer-col">
+          <h3>Project</h3>
+          <a href="https://github.com/pritamdev-bit/fly-p2p-file-share">GitHub</a>
+          <a href="https://github.com/pritamdev-bit/fly-p2p-file-share/releases">Releases</a>
+          <a href="https://relay.pritam.codes/healthz">Relay status</a>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <a href="mailto:hello@getfly.space">hello@getfly.space</a>
+          <a href="/privacy">Security notes</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="/#how-it-works">How it works</a>
-        <a href="/download">Download</a>
-        <a href="/privacy">Privacy</a>
-      </div>
-      <div class="footer-right">
-        <p>© 2026 fly · <a href="/privacy">Privacy</a></p>
+      <div class="footer-bottom">
+        <span>© 2026 fly. All rights reserved.</span>
+        <span>Built with iroh, QUIC, BLAKE3, and Tauri.</span>
       </div>
     </div>
   </footer>

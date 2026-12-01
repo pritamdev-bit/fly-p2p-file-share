@@ -1,4 +1,4 @@
-/* fly · getfly.space
+/* fly — getfly.space
    Small, dependency-free interactions. Everything degrades to readable HTML. */
 
 (function () {
@@ -38,7 +38,7 @@
     });
   });
 
-  /* ---------- Hero path demo ---------- */
+  /* ---------- Direct / relayed path demo ---------- */
 
   const pathDemo = document.querySelector(".path-demo");
   if (pathDemo) {
@@ -74,121 +74,60 @@
     });
   }
 
-  /* ---------- How it works: sticky stage follows the statement ---------- */
+  /* ---------- Sample transfer demo ---------- */
 
-  const howStage = document.querySelector(".how-stage");
-  const statements = Array.from(document.querySelectorAll(".how-statement"));
-  if (howStage && statements.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const step = entry.target.dataset.step;
-          if (!step) return;
-          howStage.dataset.active = step;
-          statements.forEach((statement) => {
-            statement.classList.toggle("is-active", statement === entry.target);
-          });
-        });
-      },
-      { rootMargin: "-42% 0px -42% 0px", threshold: 0 },
-    );
-    statements.forEach((statement) => observer.observe(statement));
-  }
+  const demoPlay = document.querySelector("[data-demo-play]");
+  if (demoPlay) {
+    const fill = document.querySelector("[data-demo-fill]");
+    const pct = document.querySelector("[data-demo-pct]");
+    const bytes = document.querySelector("[data-demo-bytes]");
+    const speed = document.querySelector("[data-demo-speed]");
+    const label = demoPlay.querySelector("[data-demo-label]");
+    const total = 2.4 * 1024 * 1024 * 1024;
+    let frame = 0;
 
-  /* ---------- Feature notes highlight the matching control ---------- */
+    const formatGB = (value) => `${(value / 1024 ** 3).toFixed(1)} GB`;
 
-  const featuresPanel = document.querySelector(".features-panel");
-  if (featuresPanel) {
-    document.querySelectorAll(".feature-note").forEach((note) => {
-      const target = note.dataset.target;
-      if (!target) return;
-      const enter = () => {
-        featuresPanel.dataset.focus = target;
-      };
-      const leave = () => {
-        delete featuresPanel.dataset.focus;
-      };
-      note.addEventListener("mouseenter", enter);
-      note.addEventListener("mouseleave", leave);
-      note.addEventListener("focus", enter);
-      note.addEventListener("blur", leave);
-    });
+    const play = () => {
+      if (frame) return;
+      demoPlay.disabled = true;
+      if (label) label.textContent = "Playing…";
+      const started = performance.now();
+      const duration = 4200;
 
-    const stopButton = featuresPanel.querySelector("[data-stop]");
-    if (stopButton) {
-      stopButton.addEventListener("click", () => {
-        featuresPanel.classList.add("ui-stopped");
-        stopButton.textContent = "Sharing stopped";
-        stopButton.disabled = true;
-      });
-    }
-  }
+      const step = () => {
+        const elapsed = performance.now() - started;
+        const progress = Math.min(1, elapsed / duration);
+        const done = total * progress;
+        const percent = Math.round(progress * 100);
 
-  /* ---------- Showcase: the centred panel is the lit one ---------- */
-
-  const showcaseRow = document.querySelector(".showcase-row");
-  const showcasePanels = Array.from(document.querySelectorAll(".showcase-panel"));
-  const showcaseCaption = document.querySelector(".showcase-caption");
-  if (showcaseRow && showcasePanels.length && showcaseCaption) {
-    const captionTitle = showcaseCaption.querySelector("h3");
-    const captionCopy = showcaseCaption.querySelector("p");
-
-    const setActive = (panel) => {
-      showcasePanels.forEach((other) => {
-        other.classList.toggle("is-active", other === panel);
-      });
-      if (captionTitle) captionTitle.textContent = panel.dataset.title || "";
-      if (captionCopy) captionCopy.textContent = panel.dataset.copy || "";
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) setActive(visible[0].target);
-      },
-      { root: showcaseRow, threshold: [0.5, 0.75, 1] },
-    );
-    showcasePanels.forEach((panel) => observer.observe(panel));
-    setActive(showcasePanels[0]);
-  }
-
-  /* ---------- FAQ: one answer at a time ---------- */
-
-  const faqQuestions = Array.from(document.querySelectorAll(".faq-q"));
-  const faqPane = document.querySelector(".faq-pane");
-  if (faqQuestions.length && faqPane) {
-    const answerP = faqPane.querySelector("p");
-
-    const select = (index) => {
-      faqQuestions.forEach((question, i) => {
-        question.setAttribute("aria-expanded", String(i === index));
-        const mobile = question.nextElementSibling;
-        if (mobile && mobile.classList.contains("faq-answer-mobile")) {
-          mobile.classList.toggle("hidden", i !== index);
+        if (fill) fill.style.width = `${percent}%`;
+        if (pct) pct.textContent = `${percent}%`;
+        if (bytes) bytes.textContent = `${formatGB(done)} of 2.4 GB`;
+        if (speed) {
+          if (progress < 1) {
+            const mbps = done / (1024 ** 2) / Math.max(elapsed / 1000, 0.001);
+            const remaining = Math.max(1, Math.round((duration - elapsed) / 1000));
+            speed.textContent = `${mbps.toFixed(1)} MB/s · ${remaining}s left`;
+          } else {
+            speed.textContent = "Complete";
+          }
         }
-      });
 
-      const answer = faqQuestions[index].nextElementSibling;
-      const text = answer ? answer.textContent.trim() : "";
-      if (!text || !answerP) return;
+        if (progress < 1) {
+          frame = requestAnimationFrame(step);
+        } else {
+          frame = 0;
+          demoPlay.disabled = false;
+          demoPlay.setAttribute("aria-label", "Replay the sample transfer");
+          if (label) label.textContent = "Replay";
+        }
+      };
 
-      faqPane.classList.add("is-switching");
-      window.setTimeout(() => {
-        answerP.textContent = text;
-        faqPane.classList.remove("is-switching");
-      }, 120);
+      frame = requestAnimationFrame(step);
     };
 
-    faqQuestions.forEach((question, index) => {
-      question.addEventListener("click", () => select(index));
-      question.addEventListener("mouseenter", () => select(index));
-      question.addEventListener("focus", () => select(index));
-    });
-
-    select(0);
+    demoPlay.addEventListener("click", play);
   }
 
   /* ---------- Reveal on scroll ---------- */
@@ -208,10 +147,10 @@
     reveals.forEach((element) => observer.observe(element));
   }
 
-  /* ---------- Download page: read the release manifest ---------- */
+  /* ---------- Download manifest ---------- */
 
-  const downloadOptions = document.querySelector(".download-options");
-  if (downloadOptions) {
+  const downloadLinks = document.querySelectorAll("[data-download]");
+  if (downloadLinks.length) {
     fetch("/downloads.json", { cache: "no-store" })
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
@@ -226,10 +165,12 @@
 
         Object.entries(items).forEach(([key, item]) => {
           if (!item) return;
-          const link = document.querySelector(`[data-download="${key}"]`);
-          const size = document.querySelector(`[data-size="${key}"]`);
-          if (link && item.url) link.href = item.url;
-          if (size && item.size) size.textContent = `${item.size} · Windows x64`;
+          document.querySelectorAll(`[data-download="${key}"]`).forEach((link) => {
+            if (item.url) link.href = item.url;
+          });
+          document.querySelectorAll(`[data-size="${key}"]`).forEach((size) => {
+            if (item.size) size.textContent = item.size;
+          });
         });
       })
       .catch(() => {

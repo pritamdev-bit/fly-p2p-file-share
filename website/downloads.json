@@ -4,13 +4,13 @@
   "windows": {
     "installer": {
       "label": "Windows installer",
-      "url": "https://github.com/pritamdev-bit/fly---p2p-file-share/releases/download/v0.1.0/fly_0.1.0_x64-setup.exe",
+      "url": "https://github.com/pritamdev-bit/fly-p2p-file-share/releases/download/v0.1.0/fly_0.1.0_x64-setup.exe",
       "size": "4.52 MiB",
       "sha256": "4c21d084d5ff4a86c9bdc706c8c3dd4350cf2653031cefec61c0d8257de56c61"
     },
     "msi": {
       "label": "Windows MSI",
-      "url": "https://github.com/pritamdev-bit/fly---p2p-file-share/releases/download/v0.1.0/fly_0.1.0_x64_en-US.msi",
+      "url": "https://github.com/pritamdev-bit/fly-p2p-file-share/releases/download/v0.1.0/fly_0.1.0_x64_en-US.msi",
       "size": "6.38 MiB",
       "sha256": "7644ba40480ab3df270475ad7ef0a8bc725419b5cb860ff9b5f86920aa9dd44e"
     }

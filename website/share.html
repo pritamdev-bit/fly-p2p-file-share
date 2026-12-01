@@ -3,24 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>You've received a file · fly</title>
+  <title>You've received a file — fly</title>
   <meta name="description" content="Open this link in the fly app to download a file directly from the sender. No cloud, no account.">
-  <meta name="theme-color" content="#0a1120">
+  <meta name="theme-color" content="#050505">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300&family=Stack+Sans+Text:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="share-page">
   <header class="site-header">
     <div class="wrap">
       <a class="brand reveal" href="/">
-        <img src="/assets/logo.svg" alt="" width="30" height="30">
+        <img src="/assets/logo.svg" alt="" width="28" height="28">
         fly
       </a>
-      <a class="btn btn-ghost btn-small reveal reveal-delay-1" href="/download">Download fly</a>
+      <div class="header-right">
+        <a class="btn btn-ghost btn-small reveal reveal-delay-1" href="/download">Download fly</a>
+      </div>
     </div>
   </header>
 
@@ -65,16 +68,35 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-left reveal">
-        <p>fly · direct file transfer</p>
+      <div class="footer-grid">
+        <div class="footer-brand reveal">
+          <a class="brand" href="/">
+            <img src="/assets/logo.svg" alt="" width="28" height="28">
+            fly
+          </a>
+          <p>Direct file transfer between two computers. No cloud, no account.</p>
+        </div>
+        <div class="footer-col reveal reveal-delay-1">
+          <h3>Product</h3>
+          <a href="/download">Download</a>
+          <a href="/#how-it-works">How it works</a>
+          <a href="/privacy">Privacy</a>
+        </div>
+        <div class="footer-col reveal reveal-delay-1">
+          <h3>Project</h3>
+          <a href="https://github.com/pritamdev-bit/fly-p2p-file-share">GitHub</a>
+          <a href="https://github.com/pritamdev-bit/fly-p2p-file-share/releases">Releases</a>
+          <a href="https://relay.pritam.codes/healthz">Relay status</a>
+        </div>
+        <div class="footer-col reveal reveal-delay-2">
+          <h3>Contact</h3>
+          <a href="mailto:hello@getfly.space">hello@getfly.space</a>
+          <a href="/privacy">Security notes</a>
+        </div>
       </div>
-      <div class="footer-links reveal reveal-delay-1">
-        <a href="/">Home</a>
-        <a href="/download">Download</a>
-        <a href="/privacy">Privacy</a>
-      </div>
-      <div class="footer-right reveal reveal-delay-2">
-        <p>© 2026 fly</p>
+      <div class="footer-bottom">
+        <span>© 2026 fly. All rights reserved.</span>
+        <span>Built with iroh, QUIC, BLAKE3, and Tauri.</span>
       </div>
     </div>
   </footer>
