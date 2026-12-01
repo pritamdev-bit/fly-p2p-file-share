@@ -57,44 +57,77 @@
         <p class="hero-note reveal reveal-delay-2" data-os-meta>Windows, Linux, macOS · No account</p>
 
         <div class="hero-shot reveal reveal-delay-1">
-          <div class="app-window" data-ui>
+          <div class="app-window" data-ui aria-hidden="true">
             <aside class="app-sidebar">
-              <div class="app-brand"><img src="/assets/logo.svg" alt="" width="22" height="22">fly</div>
-              <div class="app-nav-item active">Send</div>
-              <div class="app-nav-item">Receive</div>
-              <div class="app-nav-item">Diagnostics</div>
-              <div class="app-sidebar-footer">Download cache<br>66.4 MB · 1 folder</div>
+              <div class="app-brand"><img src="/assets/logo.svg" alt="" width="30" height="30">fly</div>
+              <div class="app-nav">
+                <div class="app-nav-item active">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                  Send
+                </div>
+                <div class="app-nav-item">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                  Receive
+                </div>
+              </div>
+              <div class="app-sidebar-footer">
+                <div class="app-storage">
+                  <div class="app-storage-top">
+                    <div>
+                      <div class="app-storage-label">Download cache</div>
+                      <div class="app-storage-size">Empty</div>
+                    </div>
+                    <span class="app-clear">Clear</span>
+                  </div>
+                </div>
+                <span class="app-diagnostics">Diagnostics</span>
+              </div>
             </aside>
             <div class="app-main">
-              <div class="app-title">Send a file</div>
-              <div class="app-sub">Pick a file, share the code, keep the window open.</div>
-              <div class="ui-file" style="margin-top:16px">
-                <span class="ui-file-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
-                </span>
-                <div class="ui-file-meta">
-                  <div class="ui-file-name">project-backup.zip</div>
-                  <div class="ui-file-size">2.4 GB</div>
+              <div class="app-view">
+                <div class="app-title">Send a file</div>
+                <div class="app-sub">Pick a file, share the code, and keep this window open.</div>
+
+                <div class="app-card app-file-card">
+                  <span class="app-file-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  </span>
+                  <div class="app-file-meta">
+                    <div class="app-file-name">No file or folder chosen</div>
+                    <div class="app-file-sub">Pick a file or a folder, or drop either anywhere in this window.</div>
+                  </div>
+                  <div class="app-file-actions">
+                    <span class="app-btn app-btn-primary">Choose a file</span>
+                    <span class="app-btn app-btn-ghost">Choose a folder</span>
+                  </div>
                 </div>
-                <span class="ui-pill">Selected</span>
-              </div>
-              <div class="ui-ticket" style="margin-top:12px">
-                <code>blobabcdefghijklmnopqrstuvwxyz234567</code>
-                <button class="ui-copy" type="button" data-copy="blobabcdefghijklmnopqrstuvwxyz234567">Copy</button>
-              </div>
-              <div class="ui-qr"><img src="/assets/qr.svg" alt="Sample transfer QR code" width="132" height="132"></div>
-              <div class="ui-row"><span class="ui-label">Match code</span><code class="ui-value">476eec5eacae…b67eae</code></div>
-              <div class="ui-warning">Anyone with this code can download this file.</div>
-              <div class="ui-actions">
-                <button class="ui-btn ui-btn-ghost" type="button">Stop sharing</button>
+
+                <div class="app-row">
+                  <span class="app-row-label">Code type</span>
+                  <div class="app-segmented" role="group" aria-label="Code type">
+                    <span class="active">Short code</span>
+                    <span>Full code</span>
+                  </div>
+                  <span class="app-hint">Short codes are easy to share. If the other side cannot connect, stop and share a full code.</span>
+                </div>
+
+                <div class="app-row">
+                  <span class="app-row-label">Share ends</span>
+                  <div class="app-segmented" role="group" aria-label="Share ends">
+                    <span class="active">Never</span>
+                    <span>15 min</span>
+                    <span>1 hour</span>
+                  </div>
+                  <span class="app-hint">The share stops by itself when the time limit runs out, even mid-download.</span>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="float-label float-label-1"><span class="dot"></span><strong>Direct path</strong></div>
-          <div class="float-label float-label-2"><span class="dot"></span><strong>Relay fallback</strong></div>
-          <div class="float-label float-label-3"><span class="dot"></span><strong>Resume</strong></div>
-          <div class="float-label float-label-4"><span class="dot"></span><strong>QR + link</strong></div>
+          <div class="float-label float-label-1" aria-hidden="true"><span class="dot"></span><strong>Direct path</strong></div>
+          <div class="float-label float-label-2" aria-hidden="true"><span class="dot"></span><strong>Relay fallback</strong></div>
+          <div class="float-label float-label-3" aria-hidden="true"><span class="dot"></span><strong>Resume</strong></div>
+          <div class="float-label float-label-4" aria-hidden="true"><span class="dot"></span><strong>QR + link</strong></div>
         </div>
       </div>
     </section>

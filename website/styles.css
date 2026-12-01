@@ -385,8 +385,8 @@ h3 {
 }
 
 .float-label-1 {
-  top: 12%;
-  left: -34px;
+  top: 30%;
+  left: -46px;
 }
 
 .float-label-2 {
@@ -420,76 +420,276 @@ h3 {
 /* ---------- App window (data-ui) ---------- */
 
 .app-window {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  background: #0b0b0d;
-  border: 1px solid var(--line-strong);
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  aspect-ratio: 1000 / 720;
+  background:
+    radial-gradient(600px 320px at 85% -60px, rgba(47, 123, 255, 0.14), transparent 70%),
+    radial-gradient(500px 300px at -80px 105%, rgba(64, 86, 178, 0.1), transparent 70%),
+    linear-gradient(180deg, #1a2233 0%, #0d1422 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
   overflow: hidden;
   text-align: left;
+  color: #f2f5f9;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 .app-sidebar {
-  background: #08080a;
-  border-right: 1px solid var(--line);
-  padding: 16px 12px;
+  width: 208px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  padding: 20px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
 }
 
 .app-brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 8px 16px;
-  font-size: 0.875rem;
-  font-weight: 500;
+  gap: 10px;
+  padding: 0 8px;
+  margin-bottom: 26px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 .app-brand img {
-  width: 22px;
-  height: 22px;
+  width: 30px;
+  height: 30px;
+}
+
+.app-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .app-nav-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 7px;
-  font-size: 0.8125rem;
-  color: var(--muted);
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: #9aa7bd;
+  font-size: 14px;
+}
+
+.app-nav-item svg {
+  flex-shrink: 0;
 }
 
 .app-nav-item.active {
-  background: var(--surface-3);
-  color: var(--ink);
+  background: rgba(47, 123, 255, 0.16);
+  color: #7fb0ff;
 }
 
 .app-sidebar-footer {
   margin-top: auto;
-  padding: 10px 8px 2px;
-  border-top: 1px solid var(--line);
-  font-size: 0.8125rem;
-  color: var(--muted-2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 2px 0;
+}
+
+.app-storage {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px 12px;
+}
+
+.app-storage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.app-storage-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #9aa7bd;
+}
+
+.app-storage-size {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: #66718a;
+}
+
+.app-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f2f5f9;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.app-diagnostics {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f2f5f9;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 .app-main {
-  padding: 22px;
+  flex: 1;
   min-width: 0;
+  padding: 30px 34px 40px;
+  overflow: hidden;
+}
+
+.app-view {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .app-title {
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .app-sub {
-  margin-top: 4px;
-  font-size: 0.8125rem;
-  color: var(--muted);
+  margin: -12px 0 4px;
+  color: #9aa7bd;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.app-card {
+  background: rgba(255, 255, 255, 0.055);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.app-file-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.app-file-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(47, 123, 255, 0.16);
+  color: #7fb0ff;
+  flex-shrink: 0;
+}
+
+.app-file-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-file-name {
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-file-sub {
+  margin-top: 5px;
+  color: #9aa7bd;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.app-file-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.app-btn-primary {
+  background: #2f7bff;
+  color: #fff;
+}
+
+.app-btn-ghost {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f2f5f9;
+}
+
+.app-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.app-row-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #9aa7bd;
+}
+
+.app-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.app-segmented > span {
+  padding: 6px 14px;
+  border-radius: 7px;
+  color: #9aa7bd;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.app-segmented > span.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f2f5f9;
+}
+
+.app-hint {
+  flex-basis: 100%;
+  color: #66718a;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 /* ---------- Logo strip ---------- */
@@ -1879,11 +2079,16 @@ code.ui-value {
   }
 
   .app-window {
-    grid-template-columns: 1fr;
+    display: block;
+    aspect-ratio: auto;
   }
 
   .app-sidebar {
     display: none;
+  }
+
+  .app-main {
+    padding: 24px;
   }
 
   .security-grid,
@@ -1994,7 +2199,36 @@ code.ui-value {
   }
 
   .app-main {
-    padding: 16px;
+    padding: 18px;
+  }
+
+  .app-title {
+    font-size: 24px;
+  }
+
+  .app-sub {
+    font-size: 13px;
+  }
+
+  .app-file-card {
+    flex-wrap: wrap;
+  }
+
+  .app-file-actions {
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .app-file-actions .app-btn {
+    flex: 1;
+  }
+
+  .app-row {
+    gap: 8px;
+  }
+
+  .app-segmented > span {
+    padding: 6px 10px;
   }
 
   .path-head {
