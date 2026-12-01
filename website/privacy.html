@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · fly</title>
+  <meta name="description" content="What fly sees, what the relay sees, and what stays on your machine.">
+  <meta name="theme-color" content="#0a1120">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy · fly">
+  <meta property="og:description" content="What fly sees, what the relay sees, and what stays on your machine.">
+  <meta property="og:url" content="https://getfly.space/privacy">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300&family=Stack+Sans+Text:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <img src="/assets/logo.svg" alt="" width="30" height="30">
+        fly
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/privacy">Security</a>
+        <a href="/download">Download</a>
+      </nav>
+      <a class="btn header-action" href="/download">Download for Windows</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="prose wrap">
+      <h1>Privacy</h1>
+      <p class="lede">fly is built so the file never has to sit on someone else's server. Here is exactly what that means.</p>
+
+      <h2>No account, no cloud</h2>
+      <p>fly does not create an account and does not upload your files to a storage service. The sender's app serves the file; the receiver's app pulls it. When the transfer is done, the sender can stop sharing and the ticket stops working.</p>
+
+      <h2>What the relay sees</h2>
+      <p>When two computers cannot reach each other directly, the encrypted traffic passes through a relay. The relay can see the two endpoint IDs, when the connection started, how long it lasted, how many bytes moved, and the IP addresses involved. It cannot see file names or file contents: the connection is end-to-end encrypted with QUIC TLS.</p>
+      <p>Direct transfers still use the relay for the introduction, but the file bytes do not pass through it.</p>
+
+      <h2>What discovery sees</h2>
+      <p>Short tickets carry only the sender's endpoint ID. The receiver looks up the rest through DNS and Pkarr. That lookup publishes the endpoint's addressing information to the lookup service. Full tickets carry the relay and direct addresses instead, so they do not need the lookup.</p>
+      <p>fly does not use the public DHT or mDNS. Discovery is the N0 preset only: DNS and Pkarr.</p>
+
+      <h2>Tickets are bearer tokens</h2>
+      <p>Anyone holding a live ticket can download the file while the share is running. Treat a ticket like a key: send it only to the person you trust, and do not post it publicly. The app shows a match code so the two sides can confirm they are talking to the right sender.</p>
+
+      <h2>Local data</h2>
+      <p>fly keeps a download cache in your app data folder so a paused or interrupted transfer can resume. The cache is local; it is never uploaded. You can see its size in the sidebar and clear it at any time. The app also stores your last save folder and your window settings.</p>
+
+      <h2>Updates</h2>
+      <p>fly does not auto-update. When a new version is available, the app points you at the download page. You choose when to install it. There is no updater signing key and no background update service.</p>
+
+      <h2>Questions</h2>
+      <p>If something here is unclear, or you want to report a security issue, write to <a href="mailto:hello@getfly.space">hello@getfly.space</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-left">
+        <p>fly · direct file transfer</p>
+        <p class="credit">Sky photographs: Brian Gonzalez, lee Scott (Unsplash)</p>
+      </div>
+      <div class="footer-links">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/download">Download</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+      <div class="footer-right">
+        <p>© 2026 fly · <a href="/privacy">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You've received a file · fly</title>
+  <meta name="description" content="Open this link in the fly app to download a file directly from the sender. No cloud, no account.">
+  <meta name="theme-color" content="#0a1120">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300&family=Stack+Sans+Text:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="share-page">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand reveal" href="/">
+        <img src="/assets/logo.svg" alt="" width="30" height="30">
+        fly
+      </a>
+      <a class="btn btn-ghost btn-small reveal reveal-delay-1" href="/download">Download fly</a>
+    </div>
+  </header>
+
+  <main class="share-main">
+    <div class="share-card">
+      <div id="valid-view">
+        <h1 class="reveal">You've received a file</h1>
+        <p class="lede reveal reveal-delay-1">Open it in the fly app to download directly from the sender. No cloud, no account.</p>
+        <div class="share-ticket reveal reveal-delay-2">
+          <code id="ticket-code">…</code>
+          <button class="ui-copy" id="copy-btn" type="button">Copy</button>
+        </div>
+        <div class="share-actions reveal reveal-delay-2">
+          <a class="btn" id="open-btn" href="#">Open in fly</a>
+        </div>
+        <p class="share-auto reveal reveal-delay-3" id="auto-note">Trying to open the app automatically…</p>
+        <div class="share-fallback reveal reveal-delay-3">
+          <h2>Don't have fly yet?</h2>
+          <p>Download it for Windows, then come back to this link.</p>
+          <a class="btn btn-ghost" href="/download">Download fly</a>
+        </div>
+      </div>
+
+      <div id="invalid-view" class="hidden">
+        <h1 class="reveal">This link has no ticket</h1>
+        <p class="lede reveal reveal-delay-1">The link looks incomplete. If the sender gave you a ticket as text, paste it below.</p>
+        <p class="share-error hidden" id="paste-error"></p>
+        <div class="share-paste reveal reveal-delay-2">
+          <input id="paste-input" type="text" placeholder="Paste ticket here…" spellcheck="false" autocomplete="off" aria-label="Ticket">
+          <button class="btn btn-small" id="paste-btn" type="button">Open</button>
+        </div>
+        <div class="share-fallback reveal reveal-delay-2">
+          <h2>Don't have fly yet?</h2>
+          <p>Download it for Windows, then come back to this link.</p>
+          <a class="btn btn-ghost" href="/download">Download fly</a>
+        </div>
+      </div>
+
+      <p class="share-privacy reveal reveal-delay-3">Private by design: the ticket stays in your browser's address bar. This page never sends it anywhere.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-left reveal">
+        <p>fly · direct file transfer</p>
+      </div>
+      <div class="footer-links reveal reveal-delay-1">
+        <a href="/">Home</a>
+        <a href="/download">Download</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+      <div class="footer-right reveal reveal-delay-2">
+        <p>© 2026 fly</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
