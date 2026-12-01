@@ -186,9 +186,9 @@ export function revealReceived(): Promise<string> {
 /**
  * Bridge page base for share links (the ticket rides in the URL fragment,
  * so it never reaches the server). Single place to change when the domain
- * moves off the temporary subdomain.
+ * moves.
  */
-export const SHARE_LINK_BASE = "https://fly.pritam.codes/r";
+export const SHARE_LINK_BASE = "https://getfly.space/r";
 
 /** Linkifiable share link for a ticket (what the sender's QR encodes). */
 export function buildShareLink(ticket: string): string {

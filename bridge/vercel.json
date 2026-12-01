@@ -1,4 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/r", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/r", "destination": "/index.html" }],
+  "redirects": [
+    { "source": "/", "destination": "https://getfly.space", "permanent": false }
+  ]
 }
