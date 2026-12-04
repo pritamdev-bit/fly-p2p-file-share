@@ -238,6 +238,7 @@ jobs:
 
             Installers are also served from ${{ vars.R2_PUBLIC_BASE_URL }}.
           files: artifacts/*
+          overwrite_files: true
           generate_release_notes: true
 
       - name: Commit downloads manifest
