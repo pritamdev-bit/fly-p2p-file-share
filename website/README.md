@@ -12,26 +12,42 @@ Static marketing site for fly: homepage, download page, privacy page, and the
 | `/privacy` | `privacy.html` | What the relay and discovery see, ticket handling, local data |
 | `/r` | `share.html` | Share-link bridge: reads the ticket from the URL fragment and opens `fly://receive` |
 
-`vercel.json` enables clean URLs and rewrites `/r` to `/share.html`.
-
-## Deploy on Cloudflare Pages
-
-`getfly.space` is on Cloudflare nameservers, so Pages is the primary host.
-
-1. In Cloudflare, open **Workers & Pages → Create → Pages → Connect to Git**.
-2. Select the repository.
-3. Root directory: `website`.
-4. Build command: leave empty, or use `exit 0`.
-5. Build output directory: `.`.
-6. Deploy. The first deploy gets a `*.pages.dev` URL.
-7. Open **Custom domains** and add `getfly.space` and `www.getfly.space`.
-   Cloudflare creates the DNS records because the zone is already on Cloudflare.
-8. Connect the R2 bucket to `downloads.getfly.space` in the bucket's
-   **Settings → Public access → Custom Domains**.
-
 `_redirects` handles `/download`, `/privacy`, and `/r`. `_headers` sets the
-`version.json` CORS header and long-lived asset caching. Cloudflare Pages
-ignores `vercel.json`; it stays only as a fallback for Vercel.
+`version.json` CORS header and long-lived asset caching. `vercel.json` remains
+only as a Vercel fallback.
+
+## Deploy on Cloudflare Workers (static assets)
+
+`getfly.space` is on Cloudflare nameservers. The site is a Worker with static
+assets, connected to GitHub. Every push to `main` redeploys it, including the
+release workflow's manifest commit.
+
+`wrangler.toml` at the repo root:
+
+```toml
+name = "getfly-space"
+compatibility_date = "2026-12-05"
+
+[assets]
+directory = "./website"
+```
+
+1. In Cloudflare, open **Workers & Pages → Create application → From Git repository**.
+2. Select the repository.
+3. Project name: `getfly-space` — it must match `name` in `wrangler.toml`.
+4. Build command: leave empty.
+5. Deploy command: `npx wrangler deploy`.
+6. Preview command: `npx wrangler preview`, or turn off preview builds.
+7. Path: `/`.
+8. Create the API token when prompted, then deploy.
+9. Open the Worker → **Settings → Domains & Routes → Add custom domain** and add
+   `getfly.space` and `www.getfly.space`.
+10. Connect the R2 bucket to `downloads.getfly.space` in the bucket's
+    **Settings → Public access → Custom Domains**.
+
+Workers static assets support `_headers` and `_redirects` natively. The
+`.assetsignore` file keeps `README.md` and `vercel.json` out of the public
+assets.
 
 The site is plain HTML/CSS/JS; there is no build step.
 
