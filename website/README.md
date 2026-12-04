@@ -14,7 +14,28 @@ Static marketing site for fly: homepage, download page, privacy page, and the
 
 `vercel.json` enables clean URLs and rewrites `/r` to `/share.html`.
 
-## Deploy on Vercel
+## Deploy on Cloudflare Pages
+
+`getfly.space` is on Cloudflare nameservers, so Pages is the primary host.
+
+1. In Cloudflare, open **Workers & Pages → Create → Pages → Connect to Git**.
+2. Select the repository.
+3. Root directory: `website`.
+4. Build command: leave empty, or use `exit 0`.
+5. Build output directory: `.`.
+6. Deploy. The first deploy gets a `*.pages.dev` URL.
+7. Open **Custom domains** and add `getfly.space` and `www.getfly.space`.
+   Cloudflare creates the DNS records because the zone is already on Cloudflare.
+8. Connect the R2 bucket to `downloads.getfly.space` in the bucket's
+   **Settings → Public access → Custom Domains**.
+
+`_redirects` handles `/download`, `/privacy`, and `/r`. `_headers` sets the
+`version.json` CORS header and long-lived asset caching. Cloudflare Pages
+ignores `vercel.json`; it stays only as a fallback for Vercel.
+
+The site is plain HTML/CSS/JS; there is no build step.
+
+### Vercel (alternative)
 
 1. Import the repository in Vercel.
 2. Set **Root Directory** to `website`.
@@ -22,7 +43,8 @@ Static marketing site for fly: homepage, download page, privacy page, and the
 4. Add `getfly.space` (and `www.getfly.space` if wanted) as a domain.
 5. Point the domain's DNS at Vercel.
 
-The site is plain HTML/CSS/JS; there is no build step.
+If you keep Vercel, the Cloudflare zone still needs the Vercel DNS records
+(A/CNAME) for `getfly.space` and `www`.
 
 ## Downloads
 
