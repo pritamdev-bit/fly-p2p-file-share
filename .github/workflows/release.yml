@@ -88,6 +88,10 @@ jobs:
         with:
           targets: ${{ matrix.rust_targets }}
 
+      - name: Add macOS targets
+        if: matrix.name == 'macos'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: p2p-share/src-tauri -> target
