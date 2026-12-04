@@ -90,7 +90,10 @@ jobs:
 
       - name: Add macOS targets
         if: matrix.name == 'macos'
-        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+        working-directory: p2p-share
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+          rustup target list --installed
 
       - uses: Swatinem/rust-cache@v2
         with:
