@@ -157,6 +157,16 @@ arch/x86_64/<pacman package and repo database>
 GitHub Releases are kept as a mirror. The website never proxies the binaries;
 the download buttons point straight at R2.
 
+### Analytics
+
+The site uses Umami Cloud with website ID
+`a78f3a21-9f5a-4d08-80e6-95a05623fc67`. It is cookie-less and privacy-first.
+Download buttons emit a `download` event with `os`, `artifact`, and `version`
+properties, so the Events page can break downloads down by platform and build.
+
+`share.html` intentionally has no analytics: its URL fragment carries a ticket
+and must never be sent to a third party.
+
 ### Publishing a release
 
 The workflow is `.github/workflows/release.yml`. It builds on Windows, Ubuntu

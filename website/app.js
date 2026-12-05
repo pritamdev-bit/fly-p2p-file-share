@@ -349,6 +349,12 @@
         link.className = index === 0 ? "btn btn-lg" : "btn btn-ghost btn-lg";
         const label = item.available === false ? "Build pending" : item.label || key;
         setDownloadLink(link, item, label);
+        if (item.available !== false && item.url) {
+          link.setAttribute("data-umami-event", "download");
+          link.setAttribute("data-umami-event-os", os);
+          link.setAttribute("data-umami-event-artifact", key);
+          link.setAttribute("data-umami-event-version", data.version || "");
+        }
         actions.appendChild(link);
       });
     }
