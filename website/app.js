@@ -339,6 +339,7 @@
     const actions = downloadCard.querySelector("[data-os-actions]");
     if (actions) {
       actions.replaceChildren();
+      actions.classList.toggle("is-grid", os === "linux");
       const entries = Object.entries(platform.downloads || {});
       entries.sort(([a], [b]) =>
         a === platform.primary ? -1 : b === platform.primary ? 1 : 0,

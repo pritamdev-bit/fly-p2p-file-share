@@ -1120,6 +1120,20 @@ h3 {
   margin-top: 22px;
 }
 
+@media (min-width: 641px) {
+  .download-actions.is-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 520px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .download-actions.is-grid .btn {
+    width: 100%;
+  }
+}
+
 .download-meta {
   margin-top: 14px;
   font-size: 0.8125rem;
