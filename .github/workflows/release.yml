@@ -319,3 +319,13 @@ jobs:
           git commit -m "Update downloads for v${{ needs.prepare.outputs.version }} [skip release]"
           git pull --rebase origin main
           git push origin HEAD:main
+
+      - name: Trigger site deploy
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$DEPLOY_HOOK" ]; then
+            curl -fsS -X POST "$DEPLOY_HOOK"
+          else
+            echo "CLOUDFLARE_DEPLOY_HOOK not set; skipping"
+          fi

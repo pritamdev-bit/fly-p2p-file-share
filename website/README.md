@@ -181,6 +181,12 @@ Add these repository secrets:
 | `R2_SECRET_ACCESS_KEY` | R2 API token secret |
 | `R2_ENDPOINT` | `https://<account-id>.r2.cloudflarestorage.com` |
 | `R2_BUCKET` | Bucket name, for example `fly-downloads` |
+| `CLOUDFLARE_DEPLOY_HOOK` | Deploy hook URL for the Workers project (recommended) |
+
+`CLOUDFLARE_DEPLOY_HOOK` is optional but recommended. The manifest commit is
+pushed by the workflow bot, which may not trigger a Workers Build. Create a
+deploy hook in the Worker project and add it as this secret; the workflow calls
+it after committing the manifest.
 
 Add this repository variable:
 
