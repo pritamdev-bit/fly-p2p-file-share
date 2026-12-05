@@ -82,7 +82,7 @@
 | Updates | Tauri updater plugin — **decision required before v1** | Signatures are mandatory; lose the signing key and you cannot publish updates |
 | Release trust | Sigstore/cosign + SBOM on GitHub releases | Independent of OS code signing |
 | Toolchain | `rust-toolchain.toml` + committed `Cargo.lock` + `cargo --locked` + `cargo audit` in CI | Reproducible, audited builds |
-| Packaging | Tauri's built-in bundler | Windows installer, macOS app/dmg, Linux deb/rpm/AppImage |
+| Packaging | Tauri's built-in bundler | Windows installer, macOS app/dmg, Linux deb/rpm/AppImage, Arch pacman package |
 
 ---
 
@@ -253,7 +253,7 @@ Rust tips:
 
 - [x] Build with Tauri's bundler on each OS (GitHub Actions with Windows, macOS and Ubuntu runners). **MSI installers can only be created on Windows**; NSIS cross-compilation is a last resort — the per-OS runners are the correct approach, not a convenience. (Shipped: `.github/workflows/release.yml` builds NSIS + MSI, AppImage + .deb, and a universal DMG; first live run pending.)
 - [x] Windows: WebView2 is required. Default `downloadBootstrapper` costs 0 MB but needs internet; `embedBootstrapper` is about 1.8 MB; `offlineInstaller` about 127 MB; `fixedVersion` about 180 MB; `skip` is not recommended. Windows 10 (April 2018 update and newer) and Windows 11 ship the runtime with the OS. Keep the default and document the offline-installer tradeoff. (Shipped: default kept; download page says WebView2 is required and ships with current Windows.)
-- [ ] Linux: test the `.deb`, `.rpm`, and AppImage on clean machines **newer and older** than the build host (webkit2gtk 4.0 vs 4.1 soname split; the `.deb` needs system WebKitGTK). (Workflow builds all three; clean-machine testing still pending. AUR `fly-bin` package is in `packaging/aur/fly-bin`.)
+- [ ] Linux: test the `.deb`, `.rpm`, AppImage, and Arch pacman package on clean machines **newer and older** than the build host (webkit2gtk 4.0 vs 4.1 soname split; the `.deb` needs system WebKitGTK). (Workflow builds all four; clean-machine testing still pending. The pacman repo is at `https://downloads.getfly.space/arch/x86_64`; AUR source is kept in `packaging/aur/fly-bin` for when registration reopens.)
 - [ ] macOS: signing and notarization need an Apple Developer account ($99/year). Test on both Apple Silicon and Intel if you can. (Alpha ships unsigned and universal; signing/notarization pending.)
 - [ ] Windows: unsigned apps trigger SmartScreen warnings. Plan signing before public release. (Beta ships unsigned; warning documented.)
 - [x] **Updater: ship a channel or explicitly decide against one before v1.** Decided: no auto-updater; users download new versions from the website. The in-app update notice is the remaining implementation. Updater signatures would be mandatory if this changes later (`tauri signer generate`, pubkey in config, private key via env) — lose the key and you cannot publish updates. Never silently run outdated crypto.

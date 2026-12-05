@@ -109,14 +109,11 @@ const linuxRpm = entry(
   "Download .rpm",
   `fly-${version}-1.x86_64.rpm`,
 );
-const aur = {
-  label: "AUR package",
-  file: "PKGBUILD",
-  url: "https://github.com/pritamdev-bit/fly-p2p-file-share/tree/main/packaging/aur/fly-bin",
-  size: "Source",
-  sha256: "",
-  available: true,
-};
+const linuxArch = entry(
+  pick(".pkg.tar.zst", "x86_64"),
+  "Download Arch package",
+  `fly-bin-${version}-1-x86_64.pkg.tar.zst`,
+);
 
 const manifest = {
   version,
@@ -149,14 +146,14 @@ const manifest = {
       label: "Linux",
       channel: "beta",
       arch: "Linux x64",
-      requirements: "AppImage, .deb, or .rpm · x64",
+      requirements: "AppImage, .deb, .rpm, or pacman · x64",
       meta: `Linux x64 · ${linuxAppImage.size} · Beta`,
       primary: "appimage",
       downloads: {
         appimage: linuxAppImage,
         deb: linuxDeb,
         rpm: linuxRpm,
-        aur,
+        arch: linuxArch,
       },
     },
   },
@@ -171,6 +168,7 @@ const found = [
   linuxAppImage,
   linuxDeb,
   linuxRpm,
+  linuxArch,
 ]
   .filter((item) => item.available)
   .map((item) => `${item.file} (${item.size})`);

@@ -433,6 +433,7 @@
       const appimage = linux.downloads.appimage;
       const deb = linux.downloads.deb;
       const rpm = linux.downloads.rpm;
+      const arch = linux.downloads.arch;
       if (appimage && appimage.file) {
         document.querySelectorAll("[data-linux-file]").forEach((element) => {
           element.textContent = appimage.file;
@@ -446,6 +447,11 @@
       if (rpm && rpm.file) {
         document.querySelectorAll("[data-linux-rpm]").forEach((element) => {
           element.textContent = rpm.file;
+        });
+      }
+      if (arch && arch.file) {
+        document.querySelectorAll("[data-linux-arch]").forEach((element) => {
+          element.textContent = arch.file;
         });
       }
     }

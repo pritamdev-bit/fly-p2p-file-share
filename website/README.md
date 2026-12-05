@@ -102,7 +102,7 @@ button, so a platform can be listed before its first build exists.
 ### Release channels
 
 - Windows: beta
-- Linux: beta (AppImage needs `chmod +x`; `.deb` for Debian/Ubuntu; `.rpm` for Fedora/openSUSE; AUR package in `packaging/aur/fly-bin`)
+- Linux: beta (AppImage needs `chmod +x`; `.deb` for Debian/Ubuntu; `.rpm` for Fedora/openSUSE; pacman package for Arch)
 - macOS: alpha (unsigned; Gatekeeper warns on first launch)
 
 All three launch together. The website labels the channels; the app itself is
@@ -113,9 +113,34 @@ the same networking core on every platform.
 - **AppImage:** portable, needs `chmod +x` before running.
 - **`.deb`:** Debian and Ubuntu.
 - **`.rpm`:** Fedora and openSUSE.
-- **AUR:** `packaging/aur/fly-bin` installs the AppImage, a `fly` command, a
-  desktop entry, and the icon. Publish it separately and update `pkgver` and
-  the AppImage `sha256sums` each release.
+- **pacman package:** Arch Linux. The release workflow builds
+  `fly-bin-<version>-1-x86_64.pkg.tar.zst` from the AppImage and publishes a
+  pacman repo at `https://downloads.getfly.space/arch/x86_64`.
+
+### Arch Linux
+
+Install the downloaded package directly:
+
+```bash
+sudo pacman -U ./fly-bin-0.1.0-1-x86_64.pkg.tar.zst
+```
+
+Or add the fly repo to `/etc/pacman.conf`:
+
+```ini
+[fly]
+SigLevel = Optional TrustAll
+Server = https://downloads.getfly.space/arch/x86_64
+```
+
+Then install and update it with pacman:
+
+```bash
+sudo pacman -Sy fly-bin
+```
+
+The repo database is regenerated on each release. AUR registration is currently
+closed; `packaging/aur/fly-bin` is kept for when it reopens.
 
 ### Hosting
 
@@ -124,6 +149,7 @@ Installers live in a public Cloudflare R2 bucket behind
 
 ```
 releases/v<version>/<artifact>
+arch/x86_64/<pacman package and repo database>
 ```
 
 GitHub Releases are kept as a mirror. The website never proxies the binaries;
@@ -132,7 +158,8 @@ the download buttons point straight at R2.
 ### Publishing a release
 
 The workflow is `.github/workflows/release.yml`. It builds on Windows, Ubuntu
-22.04, and macOS (universal), uploads the artifacts to R2, creates a GitHub
+22.04, and macOS (universal), builds the Arch pacman package in an Arch
+container, uploads the artifacts and pacman repo to R2, creates a GitHub
 release, regenerates `downloads.json` and `version.json`, and commits the
 manifest to `main`.
 

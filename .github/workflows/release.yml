@@ -191,9 +191,88 @@ jobs:
           path: artifacts/*
           if-no-files-found: error
 
+  build-arch:
+    name: Build Arch package
+    needs: [prepare, build]
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      options: --user root
+    steps:
+      - name: Install git
+        run: |
+          pacman -Sy --noconfirm archlinux-keyring
+          pacman -S --noconfirm --needed git
+
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: fly-linux
+          path: artifacts
+
+      - name: Install build tools
+        run: pacman -S --noconfirm --needed base-devel fuse2
+
+      - name: Build package
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${{ needs.prepare.outputs.version }}"
+          APPIMAGE=$(find artifacts -name '*.AppImage' | head -n1)
+          test -n "$APPIMAGE"
+          useradd -m builder
+          mkdir -p build out/pkg out/repo
+          cp "$APPIMAGE" "build/fly-$VERSION.AppImage"
+          cp packaging/aur/fly-bin/fly.desktop build/
+          cp packaging/aur/fly-bin/fly.png build/
+          APPIMAGE_SHA=$(sha256sum "build/fly-$VERSION.AppImage" | cut -d' ' -f1)
+          DESKTOP_SHA=$(sha256sum build/fly.desktop | cut -d' ' -f1)
+          ICON_SHA=$(sha256sum build/fly.png | cut -d' ' -f1)
+          cat > build/PKGBUILD <<EOF
+          pkgname=fly-bin
+          pkgver=$VERSION
+          pkgrel=1
+          pkgdesc="Direct file transfer between two computers"
+          arch=('x86_64')
+          url="https://getfly.space/"
+          license=('custom:fly')
+          depends=('fuse2')
+          provides=('fly')
+          conflicts=('fly')
+          options=('!strip')
+          source=("fly-\$pkgver.AppImage" "fly.desktop" "fly.png")
+          sha256sums=('$APPIMAGE_SHA' '$DESKTOP_SHA' '$ICON_SHA')
+          package() {
+            install -Dm755 "\$srcdir/fly-\$pkgver.AppImage" "\$pkgdir/opt/fly/fly.AppImage"
+            install -Dm644 "\$srcdir/fly.desktop" "\$pkgdir/usr/share/applications/fly.desktop"
+            install -Dm644 "\$srcdir/fly.png" "\$pkgdir/usr/share/pixmaps/fly.png"
+            install -d "\$pkgdir/usr/bin"
+            ln -s /opt/fly/fly.AppImage "\$pkgdir/usr/bin/fly"
+          }
+          EOF
+          chown -R builder:builder build
+          su builder -c "cd build && makepkg -d --noconfirm"
+          cp build/*.pkg.tar.zst out/pkg/
+          cd out/repo
+          repo-add fly.db.tar.gz ../pkg/*.pkg.tar.zst
+          cp fly.db.tar.gz fly.db
+          cp fly.files.tar.gz fly.files
+          ls -lh ../pkg .
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: fly-arch-pkg
+          path: out/pkg/*
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: fly-arch-repo
+          path: out/repo/*
+
   publish:
     name: Publish
-    needs: [prepare, build]
+    needs: [prepare, build, build-arch]
     if: github.event_name == 'push' || inputs.publish
     runs-on: ubuntu-latest
     steps:
@@ -210,6 +289,14 @@ jobs:
         with:
           path: artifacts
           merge-multiple: true
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: fly-arch-repo
+          path: arch-repo
+
+      - name: Remove Arch repo files from release artifacts
+        run: rm -f artifacts/fly.db artifacts/fly.db.tar.gz artifacts/fly.files artifacts/fly.files.tar.gz
 
       - name: List artifacts
         run: ls -lh artifacts
@@ -257,6 +344,27 @@ jobs:
           test -n "$R2_BUCKET"
           aws s3 cp artifacts/ "s3://$R2_BUCKET/releases/v${{ needs.prepare.outputs.version }}/" \
             --recursive \
+            --endpoint-url "$R2_ENDPOINT" \
+            --cache-control "public, max-age=31536000, immutable"
+
+      - name: Upload Arch repo to R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          test -n "$R2_ENDPOINT"
+          test -n "$R2_BUCKET"
+          aws s3 cp arch-repo/ "s3://$R2_BUCKET/arch/x86_64/" \
+            --recursive \
+            --endpoint-url "$R2_ENDPOINT" \
+            --cache-control "public, max-age=300"
+          aws s3 cp artifacts/ "s3://$R2_BUCKET/arch/x86_64/" \
+            --recursive \
+            --exclude "*" \
+            --include "*.pkg.tar.zst" \
             --endpoint-url "$R2_ENDPOINT" \
             --cache-control "public, max-age=31536000, immutable"
 

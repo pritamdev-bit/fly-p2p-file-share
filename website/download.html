@@ -120,14 +120,19 @@
               </div>
               <div>
                 <h3>Linux <span class="channel-badge">Beta</span></h3>
-                <p>x64. Use the AppImage on any distro, the .deb on Debian/Ubuntu, or the .rpm on Fedora/openSUSE.</p>
+                <p>x64. Use the AppImage on any distro, the .deb on Debian/Ubuntu, the .rpm on Fedora/openSUSE, or the pacman package on Arch.</p>
                 <p class="small">AppImage downloads are not executable by default. Make it executable, then run it:</p>
                 <pre class="linux-command"><code>chmod +x <span data-linux-file>fly_0.1.0_amd64.AppImage</span>
 ./<span data-linux-file>fly_0.1.0_amd64.AppImage</span></code></pre>
                 <p class="small">If FUSE is missing, install <code>fuse2</code> or run <code>./<span data-linux-file>fly_0.1.0_amd64.AppImage</span> --appimage-extract-and-run</code>.</p>
                 <p class="small">On Debian or Ubuntu, use the .deb: <code>sudo apt install ./<span data-linux-deb>fly_0.1.0_amd64.deb</span></code>.</p>
                 <p class="small">On Fedora, use the .rpm: <code>sudo dnf install ./<span data-linux-rpm>fly-0.1.0-1.x86_64.rpm</span></code>.</p>
-                <p class="small">Arch Linux: the AUR package source is in <a href="https://github.com/pritamdev-bit/fly-p2p-file-share/tree/main/packaging/aur/fly-bin">packaging/aur/fly-bin</a>. It is not published yet; after publishing, install with <code>yay -S fly-bin</code>.</p>
+                <p class="small">On Arch, install the package: <code>sudo pacman -U ./<span data-linux-arch>fly-bin-0.1.0-1-x86_64.pkg.tar.zst</span></code>.</p>
+                <p class="small">Or add the fly repo to <code>/etc/pacman.conf</code>:</p>
+                <pre class="linux-command"><code>[fly]
+SigLevel = Optional TrustAll
+Server = https://downloads.getfly.space/arch/x86_64</code></pre>
+                <p class="small">Then run <code>sudo pacman -Sy fly-bin</code>. AUR registration is currently closed; the AUR source is kept in <a href="https://github.com/pritamdev-bit/fly-p2p-file-share/tree/main/packaging/aur/fly-bin">packaging/aur/fly-bin</a> for when it reopens.</p>
               </div>
             </div>
           </div>

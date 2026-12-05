@@ -4,6 +4,12 @@ This package installs the fly AppImage, a `fly` command, a desktop entry, and
 the app icon. It depends on `fuse2`; users who do not have FUSE can still run
 the AppImage with `--appimage-extract-and-run`.
 
+AUR registration is currently closed. The release workflow builds the same
+package automatically and publishes a pacman repo at
+`https://downloads.getfly.space/arch/x86_64`, so Arch users can install with
+`sudo pacman -Sy fly-bin` without the AUR. Keep this directory for when AUR
+registration reopens.
+
 ## Publish to the AUR
 
 1. Create an AUR account and add an SSH key.

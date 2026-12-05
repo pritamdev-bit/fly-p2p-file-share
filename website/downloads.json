@@ -50,7 +50,7 @@
       "label": "Linux",
       "channel": "beta",
       "arch": "Linux x64",
-      "requirements": "AppImage, .deb, or .rpm · x64",
+      "requirements": "AppImage, .deb, .rpm, or pacman · x64",
       "meta": "Linux x64 · 82.13 MiB · Beta",
       "primary": "appimage",
       "downloads": {
@@ -78,13 +78,13 @@
           "sha256": "f5cde26b6641d0baa319e8336dc6f6b4e08b2f911ccd05292ab6dc811a0e5c72",
           "available": true
         },
-        "aur": {
-          "label": "AUR package",
-          "file": "PKGBUILD",
-          "url": "https://github.com/pritamdev-bit/fly-p2p-file-share/tree/main/packaging/aur/fly-bin",
-          "size": "Source",
+        "arch": {
+          "label": "Download Arch package",
+          "file": "fly-bin-0.1.0-1-x86_64.pkg.tar.zst",
+          "url": "",
+          "size": "Build pending",
           "sha256": "",
-          "available": true
+          "available": false
         }
       }
     }
