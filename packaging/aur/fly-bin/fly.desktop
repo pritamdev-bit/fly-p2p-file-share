@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=fly
+Comment=Direct file transfer between two computers
+Exec=/opt/fly/fly.AppImage %U
+Icon=fly
+Terminal=false
+Type=Application
+Categories=Network;FileTransfer;
+MimeType=x-scheme-handler/fly;
+StartupWMClass=fly

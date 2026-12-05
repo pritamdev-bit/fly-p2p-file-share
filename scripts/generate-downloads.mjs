@@ -104,6 +104,11 @@ const linuxDeb = entry(
   "Download .deb",
   `fly_${version}_amd64.deb`,
 );
+const linuxRpm = entry(
+  pick(".rpm", "x86_64"),
+  "Download .rpm",
+  `fly-${version}-1.x86_64.rpm`,
+);
 
 const manifest = {
   version,
@@ -136,12 +141,13 @@ const manifest = {
       label: "Linux",
       channel: "beta",
       arch: "Linux x64",
-      requirements: "AppImage or .deb · x64",
+      requirements: "AppImage, .deb, or .rpm · x64",
       meta: `Linux x64 · ${linuxAppImage.size} · Beta`,
       primary: "appimage",
       downloads: {
         appimage: linuxAppImage,
         deb: linuxDeb,
+        rpm: linuxRpm,
       },
     },
   },
@@ -149,7 +155,14 @@ const manifest = {
 
 writeFileSync(out, `${JSON.stringify(manifest, null, 2)}\n`);
 
-const found = [windowsInstaller, windowsMsi, macDmg, linuxAppImage, linuxDeb]
+const found = [
+  windowsInstaller,
+  windowsMsi,
+  macDmg,
+  linuxAppImage,
+  linuxDeb,
+  linuxRpm,
+]
   .filter((item) => item.available)
   .map((item) => `${item.file} (${item.size})`);
 

@@ -95,7 +95,7 @@ jobs:
             tauri_target: ""
           - name: linux
             os: ubuntu-22.04
-            bundles: deb,appimage
+            bundles: deb,rpm,appimage
             artifact: linux
             rust_targets: ""
             tauri_target: ""
@@ -151,6 +151,8 @@ jobs:
             libwebkit2gtk-4.1-dev \
             libxdo-dev \
             patchelf \
+            rpm \
+            cpio \
             wget
 
       - name: Set version
@@ -179,7 +181,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p artifacts
-          find p2p-share/src-tauri/target -path "*/release/bundle/*" -type f \( -name "*.exe" -o -name "*.msi" -o -name "*.AppImage" -o -name "*.deb" -o -name "*.dmg" \) -exec cp {} artifacts/ \;
+          find p2p-share/src-tauri/target -path "*/release/bundle/*" -type f \( -name "*.exe" -o -name "*.msi" -o -name "*.AppImage" -o -name "*.deb" -o -name "*.rpm" -o -name "*.dmg" \) -exec cp {} artifacts/ \;
           ls -lh artifacts
 
       - uses: actions/upload-artifact@v6

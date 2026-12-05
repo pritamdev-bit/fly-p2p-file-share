@@ -102,11 +102,20 @@ button, so a platform can be listed before its first build exists.
 ### Release channels
 
 - Windows: beta
-- Linux: beta (AppImage needs `chmod +x`; `.deb` for Debian/Ubuntu)
+- Linux: beta (AppImage needs `chmod +x`; `.deb` for Debian/Ubuntu; `.rpm` for Fedora/openSUSE; AUR package in `packaging/aur/fly-bin`)
 - macOS: alpha (unsigned; Gatekeeper warns on first launch)
 
 All three launch together. The website labels the channels; the app itself is
 the same networking core on every platform.
+
+### Linux packages
+
+- **AppImage:** portable, needs `chmod +x` before running.
+- **`.deb`:** Debian and Ubuntu.
+- **`.rpm`:** Fedora and openSUSE.
+- **AUR:** `packaging/aur/fly-bin` installs the AppImage, a `fly` command, a
+  desktop entry, and the icon. Publish it separately and update `pkgver` and
+  the AppImage `sha256sums` each release.
 
 ### Hosting
 

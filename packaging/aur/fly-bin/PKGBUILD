@@ -1,0 +1,26 @@
+# Maintainer: fly <hello@getfly.space>
+pkgname=fly-bin
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Direct file transfer between two computers"
+arch=('x86_64')
+url="https://getfly.space/"
+license=('custom:fly')
+depends=('fuse2')
+provides=('fly')
+conflicts=('fly')
+options=('!strip')
+source=("fly-$pkgver.AppImage::https://downloads.getfly.space/releases/v$pkgver/fly_${pkgver}_amd64.AppImage"
+        "fly.desktop"
+        "fly.png")
+sha256sums=('0800ffaabc8454c4247ef9f1d54bc1b30405e9072292f74210a1da29039cb1c7'
+            'f398ada5788b38126eab98536fe9e9b6d70e688bfa65d50e187ef64a1918a98d'
+            '7a292049f6944ecc1a686bfbfe5506caeacf8c9b1352d0a8d188af6921b663e6')
+
+package() {
+  install -Dm755 "$srcdir/fly-$pkgver.AppImage" "$pkgdir/opt/fly/fly.AppImage"
+  install -Dm644 "$srcdir/fly.desktop" "$pkgdir/usr/share/applications/fly.desktop"
+  install -Dm644 "$srcdir/fly.png" "$pkgdir/usr/share/pixmaps/fly.png"
+  install -d "$pkgdir/usr/bin"
+  ln -s /opt/fly/fly.AppImage "$pkgdir/usr/bin/fly"
+}

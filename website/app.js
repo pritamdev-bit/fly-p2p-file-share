@@ -406,8 +406,17 @@
     });
 
     const primary = primaryDownload(platform);
+    const linuxChoice = detected === "linux";
     osDownloadLinks.forEach((link) => {
-      setDownloadLink(link, primary, `Download for ${platform.label}`);
+      if (linuxChoice) {
+        link.href = "/download?os=linux";
+        link.textContent = "Download for Linux";
+        link.removeAttribute("download");
+        link.removeAttribute("aria-disabled");
+        link.classList.remove("is-disabled");
+      } else {
+        setDownloadLink(link, primary, `Download for ${platform.label}`);
+      }
     });
 
     osMeta.forEach((element) => {
@@ -419,6 +428,7 @@
     if (linux && linux.downloads) {
       const appimage = linux.downloads.appimage;
       const deb = linux.downloads.deb;
+      const rpm = linux.downloads.rpm;
       if (appimage && appimage.file) {
         document.querySelectorAll("[data-linux-file]").forEach((element) => {
           element.textContent = appimage.file;
@@ -427,6 +437,11 @@
       if (deb && deb.file) {
         document.querySelectorAll("[data-linux-deb]").forEach((element) => {
           element.textContent = deb.file;
+        });
+      }
+      if (rpm && rpm.file) {
+        document.querySelectorAll("[data-linux-rpm]").forEach((element) => {
+          element.textContent = rpm.file;
         });
       }
     }

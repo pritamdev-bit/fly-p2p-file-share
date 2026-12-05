@@ -50,7 +50,7 @@
       "label": "Linux",
       "channel": "beta",
       "arch": "Linux x64",
-      "requirements": "AppImage or .deb · x64 · chmod +x",
+      "requirements": "AppImage, .deb, or .rpm · x64",
       "meta": "Linux x64 · 82.13 MiB · Beta",
       "primary": "appimage",
       "downloads": {
@@ -69,6 +69,14 @@
           "size": "7.81 MiB",
           "sha256": "f21b3c19944c6fee6a50d6aeaf34e15b8b70781442230d372550156f4e79df56",
           "available": true
+        },
+        "rpm": {
+          "label": "Download .rpm",
+          "file": "fly-0.1.0-1.x86_64.rpm",
+          "url": "",
+          "size": "Build pending",
+          "sha256": "",
+          "available": false
         }
       }
     }
