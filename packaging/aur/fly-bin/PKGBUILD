@@ -13,7 +13,7 @@ options=('!strip')
 source=("fly-$pkgver.AppImage::https://downloads.getfly.space/releases/v$pkgver/fly_${pkgver}_amd64.AppImage"
         "fly.desktop"
         "fly.png")
-sha256sums=('908bfad7acceac34bf5bfc0f623e0ee4584f612ec8b49d5fdad66685ad9fc877'
+sha256sums=('ddb80ef3c21fdc7cc49a25418fa8576b2f7108a62a26b03a5ad532c46dff8136'
             'f398ada5788b38126eab98536fe9e9b6d70e688bfa65d50e187ef64a1918a98d'
             '7a292049f6944ecc1a686bfbfe5506caeacf8c9b1352d0a8d188af6921b663e6')
 
