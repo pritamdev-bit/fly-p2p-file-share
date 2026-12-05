@@ -121,6 +121,11 @@
               <div>
                 <h3>Linux <span class="channel-badge">Beta</span></h3>
                 <p>x64. Use the AppImage on any distro, or the .deb on Debian and Ubuntu (WebKitGTK required).</p>
+                <p class="small">AppImage downloads are not executable by default. Make it executable, then run it:</p>
+                <pre class="linux-command"><code>chmod +x <span data-linux-file>fly_0.1.0_amd64.AppImage</span>
+./<span data-linux-file>fly_0.1.0_amd64.AppImage</span></code></pre>
+                <p class="small">If FUSE is missing, install <code>fuse2</code> or run <code>./<span data-linux-file>fly_0.1.0_amd64.AppImage</span> --appimage-extract-and-run</code>.</p>
+                <p class="small">On Debian or Ubuntu, the .deb is easier: <code>sudo apt install ./<span data-linux-deb>fly_0.1.0_amd64.deb</span></code>.</p>
               </div>
             </div>
           </div>

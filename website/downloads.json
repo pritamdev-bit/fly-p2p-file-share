@@ -50,7 +50,7 @@
       "label": "Linux",
       "channel": "beta",
       "arch": "Linux x64",
-      "requirements": "AppImage or .deb · x64",
+      "requirements": "AppImage or .deb · x64 · chmod +x",
       "meta": "Linux x64 · 82.13 MiB · Beta",
       "primary": "appimage",
       "downloads": {

@@ -415,6 +415,22 @@
         platform.meta || `${platform.requirements} · ${capitalize(platform.channel)}`;
     });
 
+    const linux = data.platforms.linux;
+    if (linux && linux.downloads) {
+      const appimage = linux.downloads.appimage;
+      const deb = linux.downloads.deb;
+      if (appimage && appimage.file) {
+        document.querySelectorAll("[data-linux-file]").forEach((element) => {
+          element.textContent = appimage.file;
+        });
+      }
+      if (deb && deb.file) {
+        document.querySelectorAll("[data-linux-deb]").forEach((element) => {
+          element.textContent = deb.file;
+        });
+      }
+    }
+
     renderDownloadCard(data, selected);
     renderChecksums(data);
 

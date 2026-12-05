@@ -102,7 +102,7 @@ button, so a platform can be listed before its first build exists.
 ### Release channels
 
 - Windows: beta
-- Linux: beta
+- Linux: beta (AppImage needs `chmod +x`; `.deb` for Debian/Ubuntu)
 - macOS: alpha (unsigned; Gatekeeper warns on first launch)
 
 All three launch together. The website labels the channels; the app itself is
