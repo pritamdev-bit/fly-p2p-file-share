@@ -201,7 +201,7 @@ jobs:
     steps:
       - name: Install git
         run: |
-          pacman -Sy --noconfirm archlinux-keyring
+          pacman -Syu --noconfirm
           pacman -S --noconfirm --needed git
 
       - uses: actions/checkout@v5
@@ -252,10 +252,11 @@ jobs:
           }
           EOF
           chown -R builder:builder build
-          su builder -c "cd build && makepkg -d --noconfirm"
+          su - builder -c "cd $(pwd)/build && makepkg -d --noconfirm"
           cp build/*.pkg.tar.zst out/pkg/
           cd out/repo
           repo-add fly.db.tar.gz ../pkg/*.pkg.tar.zst
+          rm -f fly.db fly.files
           cp fly.db.tar.gz fly.db
           cp fly.files.tar.gz fly.files
           ls -lh ../pkg .
