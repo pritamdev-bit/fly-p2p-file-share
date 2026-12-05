@@ -9,6 +9,9 @@ dist-ssr/
 **/dist-ssr/
 *.local
 
+# Wrangler local state (regenerates with wrangler dev)
+.wrangler/
+
 # ── Rust / Tauri (3.2 GB target/ — NEVER commit) ──
 **/src-tauri/target/
 **/src-tauri/gen/schemas
