@@ -11,6 +11,10 @@ use std::time::Duration;
 pub struct DiagnosticsInfo {
     pub node_id: String,
     pub relay_reachable: bool,
+    /// A QAD round trip completed, so UDP is actually reachable. False
+    /// means it could not be confirmed: a declined firewall prompt, blocked
+    /// UDP, or a relay without QAD.
+    pub udp_reachable: bool,
     pub nat_type: String,
     /// Which relay this device homed to: the same latency-driven pick
     /// the sender and receiver endpoints make. None when no relay
@@ -47,6 +51,7 @@ pub async fn get_diagnostics() -> Result<DiagnosticsInfo, String> {
     let report = tokio::time::timeout(REPORT_TIMEOUT, endpoint.net_report().initialized())
         .await
         .ok();
+    let udp_reachable = report.as_ref().map(|report| report.has_udp()).unwrap_or(false);
     let nat_type = match &report {
         Some(report) => classify_nat(report),
         None => "Unknown".to_string(),
@@ -57,6 +62,7 @@ pub async fn get_diagnostics() -> Result<DiagnosticsInfo, String> {
     Ok(DiagnosticsInfo {
         node_id,
         relay_reachable,
+        udp_reachable,
         nat_type,
         home_relay,
         relays,

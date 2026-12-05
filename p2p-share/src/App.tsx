@@ -122,6 +122,7 @@ export default function App() {
             onBusyChange={(busy) => {
               busyRef.current.send = busy;
             }}
+            onOpenDiagnostics={() => setDiagnosticsOpen(true)}
           />
         </div>
         <div className={view === "receive" ? "" : "view-hidden"}>

@@ -55,6 +55,7 @@ export interface RelayProbe {
 export interface DiagnosticsInfo {
   nodeId: string;
   relayReachable: boolean;
+  udpReachable: boolean;
   natType: string;
   homeRelay: string | null;
   relays: RelayProbe[];

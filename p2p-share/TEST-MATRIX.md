@@ -47,3 +47,4 @@ machines (or VMs) can check. Run it before every tester handoff.
 | U3 | Diagnostics | Open Diagnostics with relay blocked (VPN/proxy) and unblocked | Relay/NAT rows reflect reality; guidance notes appear for UDP-blocked and relay-unreachable |
 | U4 | Quit guard | Try to quit mid-download | App asks for confirmation; quit anyway stops cleanly |
 | U5 | Cache size + clear | Check the sidebar storage row after some transfers | Shows total size + folder count; Clear empties it and reports freed bytes; refused with guidance while a download runs |
+| U6 | Firewall prompt | First launch on a clean machine; start a share | Windows/macOS show a network access prompt; allow it. Linux firewalls must allow UDP 7823. If declined, Diagnostics shows "Direct connections are blocked" with OS-specific steps, and transfers still work through the relay. |

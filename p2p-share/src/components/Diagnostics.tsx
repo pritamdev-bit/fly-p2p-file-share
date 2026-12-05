@@ -40,6 +40,7 @@ export default function Diagnostics({ open, onClose }: Props) {
     const text = [
       `node: ${info.nodeId}`,
       `relay reachable: ${info.relayReachable ? "yes" : "no"}`,
+      `udp reachable: ${info.udpReachable ? "yes" : "no"}`,
       `nat: ${info.natType}`,
       `home relay: ${info.homeRelay ? shortHost(info.homeRelay) : "none"}`,
       ...info.relays.map(
@@ -125,11 +126,45 @@ export default function Diagnostics({ open, onClose }: Props) {
             )}
             {info.natType === "Not measured" && (
               <div className="inspector-note">
-                UDP reachability is not measured on this relay setup. Transfers
-                still work through the relay.
+                UDP reachability is not measured. If you clicked Cancel on a
+                firewall prompt, allow fly to get direct transfers.
               </div>
             )}
           </details>
+        )}
+        {info && !info.udpReachable && (
+          <div className="banner banner-warn" role="note">
+            <AlertIcon size={16} />
+            <div>
+              <strong>UDP reachability could not be confirmed.</strong> If your
+              firewall asked about fly and you clicked Cancel, allow it to get
+              direct transfers. Transfers still work through the relay.
+              <details className="firewall-help">
+                <summary>How to allow fly</summary>
+                <ul>
+                  <li>
+                    <strong>Windows:</strong> Windows Security → Firewall &
+                    network protection → Allow an app through firewall → Change
+                    settings → allow <em>fly</em> on Private and Public.
+                  </li>
+                  <li>
+                    <strong>macOS:</strong> System Settings → Network → Firewall
+                    → Options → allow <em>fly</em>.
+                  </li>
+                  <li>
+                    <strong>Linux:</strong> allow UDP 7823 (or the port shown in
+                    Send) in your firewall. ufw:{" "}
+                    <code>sudo ufw allow 7823/udp</code>; firewalld:{" "}
+                    <code>
+                      sudo firewall-cmd --add-port=7823/udp --permanent &&
+                      sudo firewall-cmd --reload
+                    </code>
+                    .
+                  </li>
+                </ul>
+              </details>
+            </div>
+          </div>
         )}
         {info && !info.relayReachable && (
           <div className="banner banner-warn" role="note">

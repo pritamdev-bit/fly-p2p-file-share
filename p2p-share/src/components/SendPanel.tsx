@@ -24,9 +24,11 @@ function truncateMiddle(value: string, head = 14, tail = 10): string {
 export default function SendPanel({
   active,
   onBusyChange,
+  onOpenDiagnostics,
 }: {
   active: boolean;
   onBusyChange: (busy: boolean) => void;
+  onOpenDiagnostics: () => void;
 }) {
   const [filePath, setFilePath] = useState<string | null>(null);
   const [ticketType, setTicketType] = useState<TicketType>("id");
@@ -376,12 +378,14 @@ export default function SendPanel({
               )}
               <div className="slip-perforation" aria-hidden="true" />
               <Fingerprint value={share.fingerprint} />
-              {share.port != null && (
-                <div className="port-hint">
-                  Listening on UDP port {share.port}. If the other side shows
-                  Relayed, forwarding this port on your router can make it Direct.
-                </div>
-              )}
+              <div className="port-hint">
+                {share.port != null
+                  ? `Listening on UDP port ${share.port}. If the other side shows Relayed, forwarding this port on your router can make it Direct.`
+                  : "Listening on a random UDP port. If the other side shows Relayed, check your firewall."}{" "}
+                <button className="link-button" onClick={onOpenDiagnostics}>
+                  Firewall help
+                </button>
+              </div>
               <div className="port-hint">
                 Stops after the first download
                 {expiresSecs > 0 &&
