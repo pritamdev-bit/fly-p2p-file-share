@@ -359,64 +359,6 @@ h3 {
   box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25), 0 30px 120px rgba(59, 130, 246, 0.18);
 }
 
-.float-label {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 10px;
-  border-radius: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--line-strong);
-  font-size: 0.8125rem;
-  color: var(--muted);
-  white-space: nowrap;
-  animation: float 6s ease-in-out infinite;
-}
-
-.float-label strong {
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.float-label .dot {
-  width: 6px;
-  height: 6px;
-}
-
-.float-label-1 {
-  top: 30%;
-  left: -46px;
-}
-
-.float-label-2 {
-  top: 8%;
-  right: -28px;
-  animation-delay: -1.5s;
-}
-
-.float-label-3 {
-  bottom: 22%;
-  left: -46px;
-  animation-delay: -3s;
-}
-
-.float-label-4 {
-  bottom: 14%;
-  right: -38px;
-  animation-delay: -4.5s;
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
 /* ---------- App window (data-ui) ---------- */
 
 .app-window {
@@ -814,6 +756,7 @@ h3 {
 }
 
 .app-input {
+  display: block;
   width: 100%;
   padding: 11px 13px;
   border-radius: 10px;
@@ -1824,18 +1767,25 @@ code.ui-value {
 }
 
 .path-canvas {
-  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   height: 250px;
   border-radius: 10px;
   background: var(--surface);
   overflow: hidden;
 }
 
-.path-svg {
-  position: absolute;
-  inset: 0;
+.path-diagram {
+  display: block;
   width: 100%;
-  height: 100%;
+  max-width: 400px;
+  height: auto;
+  max-height: 250px;
+}
+
+.path-diagram text {
+  font-family: var(--font-text);
 }
 
 .path-line {
@@ -1843,94 +1793,47 @@ code.ui-value {
   stroke: var(--accent);
   stroke-width: 2;
   stroke-linecap: round;
-  stroke-dasharray: 5 7;
+  stroke-dasharray: 6 8;
+  animation: dash 1.1s linear infinite;
+}
+
+.path-direct-group,
+.path-relay-group {
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
-.path-demo[data-path="direct"] .path-line-direct,
-.path-demo[data-path="relayed"] .path-line-relayed {
+.path-demo[data-path="direct"] .path-direct-group,
+.path-demo[data-path="relayed"] .path-relay-group {
   opacity: 1;
-  animation: dash 1.1s linear infinite;
 }
 
 @keyframes dash {
   to {
-    stroke-dashoffset: -24;
+    stroke-dashoffset: -28;
   }
 }
 
-.path-node {
-  position: absolute;
-  width: 118px;
-  padding: 12px 10px;
-  border-radius: 9px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  text-align: center;
+.relay-led {
+  animation: relay-blink 1.4s ease-in-out infinite;
 }
 
-.path-node-left {
-  left: 18px;
-  top: 50%;
-  transform: translateY(-50%);
+.relay-led-2 {
+  animation-delay: 0.3s;
 }
 
-.path-node-right {
-  right: 18px;
-  top: 50%;
-  transform: translateY(-50%);
+.relay-led-3 {
+  animation-delay: 0.6s;
 }
 
-.path-node svg {
-  margin: 0 auto 6px;
-  color: var(--muted);
-}
-
-.path-node strong {
-  display: block;
-  font-size: 0.8125rem;
-  font-weight: 500;
-}
-
-.path-node span {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-
-.path-relay {
-  position: absolute;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%) translateY(8px);
-  width: 96px;
-  padding: 8px;
-  border-radius: 8px;
-  background: var(--surface-3);
-  border: 1px solid var(--line-strong);
-  text-align: center;
-  opacity: 0;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.path-demo[data-path="relayed"] .path-relay {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.path-relay strong {
-  display: block;
-  font-size: 0.8125rem;
-  font-weight: 500;
-}
-
-.path-relay span {
-  display: block;
-  margin-top: 2px;
-  font-size: 0.8125rem;
-  color: var(--muted);
+@keyframes relay-blink {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .path-status {
@@ -2327,10 +2230,6 @@ code.ui-value {
     margin-top: 40px;
   }
 
-  .float-label {
-    display: none;
-  }
-
   .app-window {
     display: block;
     aspect-ratio: auto;
@@ -2501,18 +2400,6 @@ code.ui-value {
 
   .path-canvas {
     height: 230px;
-  }
-
-  .path-node {
-    width: 104px;
-  }
-
-  .path-node-left {
-    left: 10px;
-  }
-
-  .path-node-right {
-    right: 10px;
   }
 
   .footer-grid {

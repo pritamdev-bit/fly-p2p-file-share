@@ -131,7 +131,7 @@
                         <div class="app-card-sub">Paste the code the sender shared with you.</div>
                       </div>
                     </div>
-                    <div class="app-input">blobabcdefghijklmnopqrstuvwxyz234567</div>
+                    <code class="app-input">blobabcdefghijklmnopqrstuvwxyz234567</code>
                     <span class="app-btn app-btn-ghost app-btn-small app-qr-upload">Upload a QR picture instead</span>
                     <div class="app-dir-row">
                       <span class="app-btn app-btn-ghost app-btn-small">Change save folder</span>
@@ -155,7 +155,7 @@
                         <div class="app-card-sub">Paste the code the sender shared with you.</div>
                       </div>
                     </div>
-                    <div class="app-input">blobabcdefghijklmnopqrstuvwxyz234567</div>
+                    <code class="app-input">blobabcdefghijklmnopqrstuvwxyz234567</code>
                     <div class="app-dir-row">
                       <span class="app-btn app-btn-ghost app-btn-small">Change save folder</span>
                       <span class="app-dir-path">D:\</span>
@@ -213,10 +213,6 @@
             </div>
           </div>
 
-          <div class="float-label float-label-1" aria-hidden="true"><span class="dot"></span><strong>Direct path</strong></div>
-          <div class="float-label float-label-2" aria-hidden="true"><span class="dot"></span><strong>Relay fallback</strong></div>
-          <div class="float-label float-label-3" aria-hidden="true"><span class="dot"></span><strong>Resume</strong></div>
-          <div class="float-label float-label-4" aria-hidden="true"><span class="dot"></span><strong>QR + link</strong></div>
         </div>
       </div>
     </section>
@@ -351,21 +347,59 @@
                 </div>
               </div>
               <div class="path-canvas">
-                <svg class="path-svg" viewBox="0 0 400 250" aria-hidden="true">
-                  <path class="path-line path-line-direct" d="M 128 125 L 272 125"></path>
-                  <path class="path-line path-line-relayed" d="M 128 125 L 200 196 L 272 125"></path>
+                <svg class="path-diagram" viewBox="0 0 400 250" aria-hidden="true">
+                  <g class="path-pc">
+                    <rect x="20" y="85" width="110" height="80" rx="10" fill="#141417" stroke="#2a2a30"/>
+                    <svg x="64" y="100" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="12" rx="2"/>
+                      <path d="M8 20h8M12 16v4"/>
+                    </svg>
+                    <text x="75" y="145" text-anchor="middle" fill="#f5f5f7" font-size="14" font-weight="500">This PC</text>
+                  </g>
+                  <g class="path-pc">
+                    <rect x="270" y="85" width="110" height="80" rx="10" fill="#141417" stroke="#2a2a30"/>
+                    <svg x="314" y="100" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="12" rx="2"/>
+                      <path d="M8 20h8M12 16v4"/>
+                    </svg>
+                    <text x="325" y="145" text-anchor="middle" fill="#f5f5f7" font-size="14" font-weight="500">Their PC</text>
+                  </g>
+                  <g class="path-direct-group">
+                    <path class="path-line" d="M 130 125 L 270 125"/>
+                    <g class="path-packet-group">
+                      <circle r="7" fill="rgba(96,165,250,0.18)"/>
+                      <circle r="3.5" fill="#60a5fa"/>
+                      <animateMotion dur="1.8s" repeatCount="indefinite" path="M 130 125 L 270 125"/>
+                    </g>
+                  </g>
+                  <g class="path-relay-group">
+                    <path class="path-line" d="M 130 125 L 170 170"/>
+                    <path class="path-line" d="M 230 170 L 270 125"/>
+                    <g class="path-packet-group">
+                      <circle r="7" fill="rgba(96,165,250,0.18)"/>
+                      <circle r="3.5" fill="#60a5fa"/>
+                      <animateMotion dur="1.4s" repeatCount="indefinite" path="M 130 125 L 170 170"/>
+                    </g>
+                    <g class="path-packet-group">
+                      <circle r="7" fill="rgba(96,165,250,0.18)"/>
+                      <circle r="3.5" fill="#60a5fa"/>
+                      <animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite" path="M 230 170 L 270 125"/>
+                    </g>
+                    <g class="path-relay-node">
+                      <rect x="160" y="170" width="80" height="60" rx="10" fill="#1a1a1e" stroke="#2a2a30"/>
+                      <svg x="188" y="178" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="3" width="16" height="6" rx="1.5"/>
+                        <rect x="4" y="10" width="16" height="6" rx="1.5"/>
+                        <rect x="4" y="17" width="16" height="4" rx="1.5"/>
+                        <circle cx="8" cy="6" r="0.8" fill="#60a5fa" class="relay-led"/>
+                        <circle cx="8" cy="13" r="0.8" fill="#60a5fa" class="relay-led relay-led-2"/>
+                        <circle cx="8" cy="19" r="0.8" fill="#60a5fa" class="relay-led relay-led-3"/>
+                      </svg>
+                      <text x="200" y="214" text-anchor="middle" fill="#f5f5f7" font-size="13" font-weight="500">Relay</text>
+                      <text x="200" y="226" text-anchor="middle" fill="#a1a1aa" font-size="11">encrypted</text>
+                    </g>
+                  </g>
                 </svg>
-                <div class="path-node path-node-left">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-                  <strong>This PC</strong>
-                  <span>Windows</span>
-                </div>
-                <div class="path-node path-node-right">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-                  <strong>Their PC</strong>
-                  <span>Windows</span>
-                </div>
-                <div class="path-relay"><strong>Relay</strong><span>encrypted</span></div>
               </div>
               <div class="path-status">
                 <strong><span class="dot"></span><span data-path-label>Direct</span></strong>
@@ -394,7 +428,6 @@
               <div class="ui-title">Diagnostics</div>
               <p class="ui-sub">Safe to share with support.</p>
               <div class="ui-row" style="margin-top:14px"><span class="ui-label">Relay</span><span class="ui-value">Connected</span></div>
-              <div class="ui-row"><span class="ui-label">Using</span><span class="ui-value">relay.pritam.codes</span></div>
               <div class="ui-divider"></div>
               <div class="ui-row"><span class="ui-label">NAT type</span><span class="ui-value">Not measured</span></div>
               <div class="ui-row"><span class="ui-label">Node ID</span><code class="ui-value">7f6df32a…f1daf</code></div>
@@ -578,7 +611,7 @@
       <div class="wrap">
         <div class="final-cta reveal">
           <h2>Stop uploading. Send directly.</h2>
-          <p class="lede">Windows 10 and 11. No account, no cloud, no upload step.</p>
+          <p class="lede">Windows, Linux, and macOS. No account, no cloud, no upload step.</p>
           <div class="hero-actions">
             <a class="btn btn-lg" href="/download" data-os-download>Download</a>
             <a class="btn btn-ghost btn-lg" href="#how-it-works">See how it works</a>
@@ -616,7 +649,6 @@
           <h3>Project</h3>
           <a href="https://github.com/pritamdev-bit/fly-p2p-file-share">GitHub</a>
           <a href="https://github.com/pritamdev-bit/fly-p2p-file-share/releases">Releases</a>
-          <a href="https://relay.pritam.codes/healthz">Relay status</a>
         </div>
         <div class="footer-col">
           <h3>Contact</h3>
