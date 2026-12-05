@@ -57,15 +57,15 @@
         <p class="hero-note reveal reveal-delay-2" data-os-meta>Windows, Linux, macOS · No account</p>
 
         <div class="hero-shot reveal reveal-delay-1">
-          <div class="app-window" data-ui aria-hidden="true">
+          <div class="app-window" data-ui data-hero-demo aria-hidden="true">
             <aside class="app-sidebar">
               <div class="app-brand"><img src="/assets/logo.svg" alt="" width="30" height="30">fly</div>
               <div class="app-nav">
-                <div class="app-nav-item active">
+                <div class="app-nav-item active" data-hero-nav="send">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
                   Send
                 </div>
-                <div class="app-nav-item">
+                <div class="app-nav-item" data-hero-nav="receive">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
                   Receive
                 </div>
@@ -85,41 +85,130 @@
             </aside>
             <div class="app-main">
               <div class="app-view">
-                <div class="app-title">Send a file</div>
-                <div class="app-sub">Pick a file, share the code, and keep this window open.</div>
+                <div class="app-step is-active" data-hero-step="send">
+                  <div class="app-title">Send a file</div>
+                  <div class="app-sub">Pick a file, share the code, and keep this window open.</div>
 
-                <div class="app-card app-file-card">
-                  <span class="app-file-icon">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                  </span>
-                  <div class="app-file-meta">
-                    <div class="app-file-name">No file or folder chosen</div>
-                    <div class="app-file-sub">Pick a file or a folder, or drop either anywhere in this window.</div>
+                  <div class="app-card app-file-card">
+                    <span class="app-file-icon">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </span>
+                    <div class="app-file-meta">
+                      <div class="app-file-name">project-backup.zip</div>
+                      <div class="app-file-sub"><span class="app-pill">Selected</span></div>
+                    </div>
+                    <div class="app-file-actions">
+                      <span class="app-btn app-btn-primary">Choose a file</span>
+                      <span class="app-btn app-btn-ghost">Choose a folder</span>
+                    </div>
                   </div>
-                  <div class="app-file-actions">
-                    <span class="app-btn app-btn-primary">Choose a file</span>
-                    <span class="app-btn app-btn-ghost">Choose a folder</span>
+
+                  <div class="app-card app-share-card">
+                    <div class="app-card-title">Share this code</div>
+                    <div class="app-card-sub">Send it to one person you trust.</div>
+                    <div class="app-code-row">
+                      <code class="app-code">blobabcdefghijklmnopqrstuvwxyz234567</code>
+                      <span class="app-btn app-btn-ghost app-btn-small">Copy</span>
+                    </div>
+                    <div class="app-code-row">
+                      <code class="app-code app-link-code">getfly.space/r#blobabcdefghijklmnopqrstuvwxyz234567</code>
+                      <span class="app-btn app-btn-ghost app-btn-small app-copy-link" data-hero-copy>Copy share link</span>
+                    </div>
                   </div>
                 </div>
 
-                <div class="app-row">
-                  <span class="app-row-label">Code type</span>
-                  <div class="app-segmented" role="group" aria-label="Code type">
-                    <span class="active">Short code</span>
-                    <span>Full code</span>
+                <div class="app-step" data-hero-step="receive">
+                  <div class="app-title">Receive a file</div>
+                  <div class="app-sub">Paste the code from the sender, then download the file.</div>
+
+                  <div class="app-card">
+                    <div class="app-ticket-head">
+                      <span class="app-ticket-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                      </span>
+                      <div>
+                        <div class="app-card-title">Transfer code</div>
+                        <div class="app-card-sub">Paste the code the sender shared with you.</div>
+                      </div>
+                    </div>
+                    <div class="app-input">blobabcdefghijklmnopqrstuvwxyz234567</div>
+                    <span class="app-btn app-btn-ghost app-btn-small app-qr-upload">Upload a QR picture instead</span>
+                    <div class="app-dir-row">
+                      <span class="app-btn app-btn-ghost app-btn-small">Change save folder</span>
+                      <span class="app-dir-path">D:\</span>
+                    </div>
+                    <span class="app-btn app-btn-primary app-btn-block app-btn-large" data-hero-start>Start receiving</span>
                   </div>
-                  <span class="app-hint">Short codes are easy to share. If the other side cannot connect, stop and share a full code.</span>
                 </div>
 
-                <div class="app-row">
-                  <span class="app-row-label">Share ends</span>
-                  <div class="app-segmented" role="group" aria-label="Share ends">
-                    <span class="active">Never</span>
-                    <span>15 min</span>
-                    <span>1 hour</span>
+                <div class="app-step" data-hero-step="receiving">
+                  <div class="app-title">Receive a file</div>
+                  <div class="app-sub">Paste the code from the sender, then download the file.</div>
+
+                  <div class="app-card">
+                    <div class="app-ticket-head">
+                      <span class="app-ticket-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                      </span>
+                      <div>
+                        <div class="app-card-title">Transfer code</div>
+                        <div class="app-card-sub">Paste the code the sender shared with you.</div>
+                      </div>
+                    </div>
+                    <div class="app-input">blobabcdefghijklmnopqrstuvwxyz234567</div>
+                    <div class="app-dir-row">
+                      <span class="app-btn app-btn-ghost app-btn-small">Change save folder</span>
+                      <span class="app-dir-path">D:\</span>
+                    </div>
+                    <div class="app-progress">
+                      <div class="app-progress-track"><div class="app-progress-fill" data-hero-fill></div></div>
+                      <div class="app-progress-meta"><span data-hero-pct>0%</span><span data-hero-bytes>0.0 GB of 2.4 GB</span></div>
+                    </div>
+                    <div class="app-speed">24.1 MB/s · Direct</div>
+                    <div class="app-receive-actions">
+                      <span class="app-btn app-btn-ghost app-btn-large">Pause</span>
+                      <span class="app-btn app-btn-danger app-btn-large">Cancel</span>
+                    </div>
                   </div>
-                  <span class="app-hint">The share stops by itself when the time limit runs out, even mid-download.</span>
                 </div>
+
+                <div class="app-step" data-hero-step="done">
+                  <div class="app-title">Receive a file</div>
+                  <div class="app-sub">Paste the code from the sender, then download the file.</div>
+
+                  <div class="app-card">
+                    <div class="app-file-card" style="margin-top:0">
+                      <span class="app-file-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                      </span>
+                      <div class="app-file-meta">
+                        <div class="app-file-name">project-backup.zip</div>
+                        <div class="app-file-sub">2.4 GB · saved to Downloads</div>
+                      </div>
+                      <span class="app-pill">Downloaded</span>
+                    </div>
+                    <div class="app-progress">
+                      <div class="app-progress-track"><div class="app-progress-fill" style="width:100%"></div></div>
+                      <div class="app-progress-meta"><span>100%</span><span>2.4 GB of 2.4 GB</span></div>
+                    </div>
+                    <div class="app-speed">24.1 MB/s · Direct</div>
+                    <div class="app-success">
+                      <span class="app-success-icon">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                      </span>
+                      <span>Saved as project-backup.zip.</span>
+                    </div>
+                    <div class="app-launch-row">
+                      <span class="app-btn app-btn-ghost">Open file</span>
+                      <span class="app-btn app-btn-ghost">Show in folder</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="app-toast" data-hero-toast>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Link copied
               </div>
             </div>
           </div>

@@ -302,7 +302,7 @@ h3 {
 /* ---------- Hero ---------- */
 
 .hero {
-  padding: clamp(64px, 9vw, 110px) 0 0;
+  padding: clamp(36px, 4.5vw, 52px) 0 0;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -351,7 +351,7 @@ h3 {
 
 .hero-shot {
   position: relative;
-  margin: 56px auto 0;
+  margin: 18px auto 0;
   max-width: 1040px;
 }
 
@@ -548,6 +548,7 @@ h3 {
 }
 
 .app-main {
+  position: relative;
   flex: 1;
   min-width: 0;
   padding: 30px 34px 40px;
@@ -690,6 +691,258 @@ h3 {
   color: #66718a;
   font-size: 12px;
   line-height: 1.5;
+}
+
+/* ---------- Hero demo steps ---------- */
+
+.app-step {
+  display: none;
+}
+
+.app-step.is-active {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: app-step-in 0.45s ease;
+}
+
+@keyframes app-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.app-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.14);
+  color: #34d399;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.app-card-title {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.app-card-sub {
+  margin: 2px 0 12px;
+  color: #9aa7bd;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.app-code-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.app-code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.28);
+  color: #f2f5f9;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+}
+
+.app-link-code {
+  font-size: 12px;
+}
+
+.app-copy-link {
+  min-width: 118px;
+}
+
+.app-btn-small {
+  padding: 7px 12px;
+  font-size: 12.5px;
+}
+
+.app-btn-large {
+  padding: 13px 16px;
+  font-size: 15px;
+}
+
+.app-btn-block {
+  width: 100%;
+}
+
+.app-btn-danger {
+  background: rgba(255, 107, 107, 0.14);
+  color: #ff9090;
+}
+
+.app-btn.is-pressed {
+  filter: brightness(0.9);
+  transform: translateY(1px);
+}
+
+.app-ticket-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.app-ticket-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(47, 123, 255, 0.16);
+  color: #7fb0ff;
+  flex-shrink: 0;
+}
+
+.app-input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.28);
+  color: #f2f5f9;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-qr-upload {
+  margin-top: 10px;
+}
+
+.app-dir-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.app-dir-path {
+  flex: 1;
+  min-width: 0;
+  color: #66718a;
+  font-size: 12.5px;
+}
+
+.app-progress {
+  margin-top: 10px;
+}
+
+.app-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.app-progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: #2f7bff;
+  transition: width 0.1s linear;
+}
+
+.app-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+  color: #9aa7bd;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-speed {
+  margin-top: 4px;
+  color: #9aa7bd;
+  font-size: 12.5px;
+}
+
+.app-receive-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.app-receive-actions .app-btn {
+  flex: 1;
+}
+
+.app-success {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(52, 211, 153, 0.12);
+  color: #7ee8c3;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.app-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.2);
+  color: #7ee8c3;
+  flex-shrink: 0;
+}
+
+.app-launch-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.app-toast {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(52, 211, 153, 0.14);
+  color: #7ee8c3;
+  font-size: 12.5px;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.app-toast.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------- Logo strip ---------- */

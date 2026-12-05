@@ -130,6 +130,106 @@
     demoPlay.addEventListener("click", play);
   }
 
+  /* ---------- Hero demo ---------- */
+
+  const heroDemo = document.querySelector("[data-hero-demo]");
+  if (heroDemo) {
+    const steps = Array.from(heroDemo.querySelectorAll("[data-hero-step]"));
+    const navItems = Array.from(heroDemo.querySelectorAll("[data-hero-nav]"));
+    const toast = heroDemo.querySelector("[data-hero-toast]");
+    const copyButton = heroDemo.querySelector("[data-hero-copy]");
+    const startButton = heroDemo.querySelector("[data-hero-start]");
+    const fill = heroDemo.querySelector("[data-hero-fill]");
+    const pct = heroDemo.querySelector("[data-hero-pct]");
+    const bytes = heroDemo.querySelector("[data-hero-bytes]");
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    let timer = 0;
+    let frame = 0;
+
+    const showStep = (name) => {
+      steps.forEach((step) => {
+        step.classList.toggle("is-active", step.dataset.heroStep === name);
+      });
+      const nav = name === "send" ? "send" : "receive";
+      navItems.forEach((item) => {
+        item.classList.toggle("active", item.dataset.heroNav === nav);
+      });
+    };
+
+    const setCopied = (copied) => {
+      if (copyButton) {
+        copyButton.textContent = copied ? "Copied" : "Copy share link";
+      }
+      if (toast) toast.classList.toggle("is-visible", copied);
+    };
+
+    const setProgress = (progress) => {
+      const percent = Math.round(progress * 100);
+      if (fill) fill.style.width = `${percent}%`;
+      if (pct) pct.textContent = `${percent}%`;
+      if (bytes) bytes.textContent = `${(2.4 * progress).toFixed(1)} GB of 2.4 GB`;
+    };
+
+    const run = () => {
+      showStep("send");
+      setCopied(false);
+      setProgress(0);
+
+      timer = window.setTimeout(() => {
+        setCopied(true);
+
+        timer = window.setTimeout(() => {
+          setCopied(false);
+          showStep("receive");
+
+          timer = window.setTimeout(() => {
+            if (startButton) startButton.classList.add("is-pressed");
+
+            timer = window.setTimeout(() => {
+              if (startButton) startButton.classList.remove("is-pressed");
+              showStep("receiving");
+
+              const started = performance.now();
+              const duration = 4200;
+
+              const animate = (now) => {
+                const progress = Math.min(1, (now - started) / duration);
+                setProgress(progress);
+
+                if (progress < 1) {
+                  frame = requestAnimationFrame(animate);
+                } else {
+                  frame = 0;
+                  showStep("done");
+                  timer = window.setTimeout(run, 3200);
+                }
+              };
+
+              frame = requestAnimationFrame(animate);
+            }, 700);
+          }, 1800);
+        }, 1500);
+      }, 2600);
+    };
+
+    const heroOverride = new URLSearchParams(window.location.search).get("hero");
+
+    if (
+      heroOverride &&
+      ["send", "receive", "receiving", "done"].includes(heroOverride)
+    ) {
+      showStep(heroOverride);
+      if (heroOverride === "receiving") setProgress(0.58);
+      if (heroOverride === "done") setProgress(1);
+    } else if (reduceMotion) {
+      showStep("done");
+    } else {
+      run();
+    }
+  }
+
   /* ---------- Reveal on scroll ---------- */
 
   const reveals = Array.from(document.querySelectorAll(".reveal"));
