@@ -13,8 +13,8 @@ the AppImage with `--appimage-extract-and-run`.
    git clone ssh://aur@aur.archlinux.org/fly-bin.git
    ```
 
-3. Copy `PKGBUILD`, `fly.desktop`, and `fly.png` into the clone.
-4. Generate `.SRCINFO`:
+3. Copy `PKGBUILD`, `.SRCINFO`, `fly.desktop`, and `fly.png` into the clone.
+4. Regenerate `.SRCINFO` on Arch (the checked-in copy is already current):
 
    ```bash
    makepkg --printsrcinfo > .SRCINFO
