@@ -12,7 +12,7 @@ pkgbase = fly-bin
 	source = fly-0.1.0.AppImage::https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_amd64.AppImage
 	source = fly.desktop
 	source = fly.png
-	sha256sums = 5629bbe660b2292aba635a9a6651373d83eb7605db63f5b0742e5bf1057183ce
+	sha256sums = 908bfad7acceac34bf5bfc0f623e0ee4584f612ec8b49d5fdad66685ad9fc877
 	sha256sums = f398ada5788b38126eab98536fe9e9b6d70e688bfa65d50e187ef64a1918a98d
 	sha256sums = 7a292049f6944ecc1a686bfbfe5506caeacf8c9b1352d0a8d188af6921b663e6
 
