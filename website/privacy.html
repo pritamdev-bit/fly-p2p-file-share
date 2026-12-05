@@ -98,7 +98,7 @@
       <p>fly keeps a download cache in your app data folder so a paused or interrupted transfer can resume. The cache is local; it is never uploaded. You can see its size in the sidebar and clear it at any time. The app also stores your last save folder and your window settings.</p>
 
       <h2>Website analytics</h2>
-      <p>The website uses Umami, a privacy-first analytics service. It is cookie-less and does not fingerprint visitors or build profiles. It reports aggregate page views and download events (operating system, artifact, and version) so we can tell which builds people use. The app itself does not include analytics.</p>
+      <p>The website uses Umami for page views when it loads. Download buttons go through a first-party redirect on getfly.space that records an aggregate download event (operating system, artifact, version, country, and referrer) before sending the browser to the file. Neither service uses cookies or builds profiles. The app itself does not include analytics.</p>
 
       <h2>Updates</h2>
       <p>fly does not auto-update. When a new version is available, the app points you at the download page. You choose when to install it. There is no updater signing key and no background update service.</p>
