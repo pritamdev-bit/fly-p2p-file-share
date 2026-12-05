@@ -26,6 +26,7 @@ permissions:
   contents: write
   id-token: write
   checks: write
+  actions: write
 
 env:
   CARGO_TERM_COLOR: always
@@ -429,7 +430,12 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
 
-      - name: Trigger site deploy
+      - name: Trigger website deploy workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-website.yml --ref main
+
+      - name: Trigger site deploy hook
         env:
           DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
         run: |
