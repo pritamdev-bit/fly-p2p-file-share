@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "released": "2026-12-05",
   "platforms": {
     "windows": {
@@ -7,23 +7,23 @@
       "channel": "beta",
       "arch": "Windows x64",
       "requirements": "Windows 10/11 · WebView2 required",
-      "meta": "Windows 10/11 · 4.49 MiB · Beta",
+      "meta": "Windows 10/11 · 4.50 MiB · Beta",
       "primary": "installer",
       "downloads": {
         "installer": {
           "label": "Download .exe",
-          "file": "fly_0.1.0_x64-setup.exe",
-          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64-setup.exe?v=b9a7380a",
-          "size": "4.49 MiB",
-          "sha256": "b9a7380a9dd4854721b3afee4ee4b08fb96a8c2cd35e2b3a8642a052421ae1b8",
+          "file": "fly_0.1.1_x64-setup.exe",
+          "url": "https://downloads.getfly.space/releases/v0.1.1/fly_0.1.1_x64-setup.exe?v=58e5e8f8",
+          "size": "4.50 MiB",
+          "sha256": "58e5e8f8b267ff28f9495bcc7329b34e5afc9599560eab899179ffa230e82aac",
           "available": true
         },
         "msi": {
           "label": "Download .msi",
-          "file": "fly_0.1.0_x64_en-US.msi",
-          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64_en-US.msi?v=05ca8cdf",
+          "file": "fly_0.1.1_x64_en-US.msi",
+          "url": "https://downloads.getfly.space/releases/v0.1.1/fly_0.1.1_x64_en-US.msi?v=9da2e51b",
           "size": "6.33 MiB",
-          "sha256": "05ca8cdf41ed0c6418bc78839eb7d91d5db259364dddf04a1b70e96ebc23a9ee",
+          "sha256": "9da2e51b90f96d74ff5be5c1c923932250daa8590910dd3bc21d5dce579c4205",
           "available": true
         }
       }
@@ -33,15 +33,15 @@
       "channel": "alpha",
       "arch": "Universal",
       "requirements": "macOS 11+ · Apple Silicon and Intel",
-      "meta": "macOS 11+ · 12.14 MiB · Alpha",
+      "meta": "macOS 11+ · 12.13 MiB · Alpha",
       "primary": "dmg",
       "downloads": {
         "dmg": {
           "label": "Download .dmg",
-          "file": "fly_0.1.0_universal.dmg",
-          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_universal.dmg?v=160a8bb3",
-          "size": "12.14 MiB",
-          "sha256": "160a8bb31876431b270b9b8e46c26516187dad1677d4606dfe9293eccf00a728",
+          "file": "fly_0.1.1_universal.dmg",
+          "url": "https://downloads.getfly.space/releases/v0.1.1/fly_0.1.1_universal.dmg?v=23872db5",
+          "size": "12.13 MiB",
+          "sha256": "23872db55b970b2de130301cda7e357cd3dfcdfc3ab6f30977f8ecb9bdaf6bec",
           "available": true
         }
       }
@@ -56,34 +56,34 @@
       "downloads": {
         "appimage": {
           "label": "Download .AppImage",
-          "file": "fly_0.1.0_amd64.AppImage",
-          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_amd64.AppImage?v=908bfad7",
+          "file": "fly_0.1.1_amd64.AppImage",
+          "url": "https://downloads.getfly.space/releases/v0.1.1/fly_0.1.1_amd64.AppImage?v=ddb80ef3",
           "size": "82.13 MiB",
-          "sha256": "908bfad7acceac34bf5bfc0f623e0ee4584f612ec8b49d5fdad66685ad9fc877",
+          "sha256": "ddb80ef3c21fdc7cc49a25418fa8576b2f7108a62a26b03a5ad532c46dff8136",
           "available": true
         },
         "deb": {
           "label": "Download .deb",
-          "file": "fly_0.1.0_amd64.deb",
-          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_amd64.deb?v=5d28bc68",
+          "file": "fly_0.1.1_amd64.deb",
+          "url": "https://downloads.getfly.space/releases/v0.1.1/fly_0.1.1_amd64.deb?v=866a2014",
           "size": "7.81 MiB",
-          "sha256": "5d28bc68ecb3102c358cb862b007686fcdf09abb2b098ad0ba200e4f6495bc8a",
+          "sha256": "866a201481237bd81ef1f0996f15fafbde26f9e99623c245fa43bb6450092f05",
           "available": true
         },
         "rpm": {
           "label": "Download .rpm",
-          "file": "fly-0.1.0-1.x86_64.rpm",
-          "url": "https://downloads.getfly.space/releases/v0.1.0/fly-0.1.0-1.x86_64.rpm?v=3412daed",
+          "file": "fly-0.1.1-1.x86_64.rpm",
+          "url": "https://downloads.getfly.space/releases/v0.1.1/fly-0.1.1-1.x86_64.rpm?v=1a96965b",
           "size": "7.82 MiB",
-          "sha256": "3412daedb1c4b488932575b4f00e309e96cfb56f4afb4d1a4957fa7c32a73c51",
+          "sha256": "1a96965bfb4cc0bc17581d0974818ceff87e0ec6d657c367b1255472bdb2e69c",
           "available": true
         },
         "arch": {
           "label": "Download Arch package",
-          "file": "fly-bin-0.1.0-1-x86_64.pkg.tar.zst",
-          "url": "https://downloads.getfly.space/releases/v0.1.0/fly-bin-0.1.0-1-x86_64.pkg.tar.zst?v=b1902db2",
-          "size": "81.52 MiB",
-          "sha256": "b1902db2e40209636843fac6377c536619f63bbf65c71f5dfffcdb7600bd7ca3",
+          "file": "fly-bin-0.1.1-1-x86_64.pkg.tar.zst",
+          "url": "https://downloads.getfly.space/releases/v0.1.1/fly-bin-0.1.1-1-x86_64.pkg.tar.zst?v=5d5785f4",
+          "size": "81.53 MiB",
+          "sha256": "5d5785f4454a5369e0b74e61a4a11b4bec8f23fcbf431f8ef70a38235dcb7f4d",
           "available": true
         }
       }
