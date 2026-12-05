@@ -298,7 +298,11 @@
     link.textContent = label || (item && item.label) || "Download";
     if (available) {
       link.href = item.url;
-      link.setAttribute("download", "");
+      if (item.sha256) {
+        link.setAttribute("download", "");
+      } else {
+        link.removeAttribute("download");
+      }
       link.removeAttribute("aria-disabled");
       link.classList.remove("is-disabled");
     } else {
