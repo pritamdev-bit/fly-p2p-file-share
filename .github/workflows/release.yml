@@ -2,8 +2,13 @@ name: Release
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
+    paths-ignore:
+      - "website/**"
+      - "**/*.md"
   workflow_dispatch:
     inputs:
       version:
@@ -26,11 +31,18 @@ env:
 jobs:
   prepare:
     name: Prepare
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message || '', '[skip release]') }}
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
     steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
       - name: Resolve version
         id: version
         shell: bash
@@ -39,8 +51,10 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             VERSION="$INPUT_VERSION"
-          else
+          elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
             VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION=$(node -p "require('./p2p-share/src-tauri/tauri.conf.json').version")
           fi
           if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$'; then
             echo "Invalid version: $VERSION" >&2
@@ -250,6 +264,6 @@ jobs:
             echo "Manifest unchanged"
             exit 0
           fi
-          git commit -m "Update downloads for v${{ needs.prepare.outputs.version }}"
+          git commit -m "Update downloads for v${{ needs.prepare.outputs.version }} [skip release]"
           git pull --rebase origin main
           git push origin HEAD:main
