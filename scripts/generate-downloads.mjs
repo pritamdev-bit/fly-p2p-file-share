@@ -72,7 +72,7 @@ const entry = (file, label, fallbackFile) => {
   return {
     label,
     file,
-    url: `${baseUrl}/releases/v${version}/${encodeURIComponent(file)}`,
+    url: `${baseUrl}/releases/v${version}/${encodeURIComponent(file)}?v=${sha256.slice(0, 8)}`,
     size: `${(bytes / 1024 / 1024).toFixed(2)} MiB`,
     sha256,
     available: true,

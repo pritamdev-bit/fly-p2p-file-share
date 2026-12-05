@@ -13,7 +13,7 @@
         "installer": {
           "label": "Download .exe",
           "file": "fly_0.1.0_x64-setup.exe",
-          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64-setup.exe",
+          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64-setup.exe?v=619fdcf9",
           "size": "4.49 MiB",
           "sha256": "619fdcf91b8654b812f2023b9544ba6f3af30f6d68ae11aad7b78f7734e15292",
           "available": true
@@ -21,7 +21,7 @@
         "msi": {
           "label": "Download .msi",
           "file": "fly_0.1.0_x64_en-US.msi",
-          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64_en-US.msi",
+          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_x64_en-US.msi?v=234cc4ff",
           "size": "6.33 MiB",
           "sha256": "234cc4ff1e0891f408245cf9c9f2955f7493cec6361c7e2e9cc5e919c107d75e",
           "available": true
@@ -39,7 +39,7 @@
         "dmg": {
           "label": "Download .dmg",
           "file": "fly_0.1.0_universal.dmg",
-          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_universal.dmg",
+          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_universal.dmg?v=e20c1966",
           "size": "12.13 MiB",
           "sha256": "e20c19668658ff64de8600bac8fc2ad5347b6ceed5def1e950e57df82d5d7f62",
           "available": true
@@ -57,7 +57,7 @@
         "appimage": {
           "label": "Download .AppImage",
           "file": "fly_0.1.0_amd64.AppImage",
-          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_amd64.AppImage",
+          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_amd64.AppImage?v=dc017f88",
           "size": "82.13 MiB",
           "sha256": "dc017f88e0d384ca66a46d76ad164aee28081e883237a9e4ef979c7e1ce556a9",
           "available": true
@@ -65,7 +65,7 @@
         "deb": {
           "label": "Download .deb",
           "file": "fly_0.1.0_amd64.deb",
-          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_amd64.deb",
+          "url": "https://downloads.getfly.space/releases/v0.1.0/fly_0.1.0_amd64.deb?v=c17a197d",
           "size": "7.81 MiB",
           "sha256": "c17a197d539fc4019a141f6515bdb486b0e726d798b2c9310e7ad02792561e5d",
           "available": true
