@@ -1,6 +1,6 @@
 # Maintainer: fly <hello@getfly.space>
 pkgname=fly-bin
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Direct file transfer between two computers"
 arch=('x86_64')
