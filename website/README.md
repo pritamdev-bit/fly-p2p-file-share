@@ -136,7 +136,7 @@ Server = https://downloads.getfly.space/arch/x86_64
 Then install and update it with pacman:
 
 ```bash
-sudo pacman -Sy fly-bin
+sudo pacman -Syu fly-bin
 ```
 
 The repo database is regenerated on each release. AUR registration is currently
