@@ -109,6 +109,14 @@ const linuxRpm = entry(
   "Download .rpm",
   `fly-${version}-1.x86_64.rpm`,
 );
+const aur = {
+  label: "AUR package",
+  file: "PKGBUILD",
+  url: "https://github.com/pritamdev-bit/fly-p2p-file-share/tree/main/packaging/aur/fly-bin",
+  size: "Source",
+  sha256: "",
+  available: true,
+};
 
 const manifest = {
   version,
@@ -148,6 +156,7 @@ const manifest = {
         appimage: linuxAppImage,
         deb: linuxDeb,
         rpm: linuxRpm,
+        aur,
       },
     },
   },

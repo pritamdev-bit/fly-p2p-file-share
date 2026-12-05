@@ -77,6 +77,14 @@
           "size": "7.82 MiB",
           "sha256": "f5cde26b6641d0baa319e8336dc6f6b4e08b2f911ccd05292ab6dc811a0e5c72",
           "available": true
+        },
+        "aur": {
+          "label": "AUR package",
+          "file": "PKGBUILD",
+          "url": "https://github.com/pritamdev-bit/fly-p2p-file-share/tree/main/packaging/aur/fly-bin",
+          "size": "Source",
+          "sha256": "",
+          "available": true
         }
       }
     }
