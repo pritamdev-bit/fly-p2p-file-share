@@ -23,6 +23,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  checks: write
 
 env:
   CARGO_TERM_COLOR: always
@@ -62,6 +64,21 @@ jobs:
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+  audit:
+    name: Audit Rust dependencies
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message || '', '[skip release]') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: rustsec/audit-check@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          working-directory: p2p-share/src-tauri
 
   build:
     name: Build ${{ matrix.name }}
@@ -112,6 +129,11 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: p2p-share/src-tauri -> target
+
+      - name: Check Cargo.lock
+        working-directory: p2p-share/src-tauri
+        shell: bash
+        run: cargo metadata --locked --format-version 1 > /dev/null
 
       - name: Install Linux dependencies
         if: matrix.name == 'linux'
@@ -189,11 +211,36 @@ jobs:
       - name: List artifacts
         run: ls -lh artifacts
 
+      - name: Generate SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: p2p-share
+          format: cyclonedx-json
+          output-file: artifacts/fly-sbom.cdx.json
+          upload-artifact: false
+          upload-release-assets: false
+
       - name: Generate checksums
         run: |
           cd artifacts
           sha256sum * > SHA256SUMS.txt
           cat SHA256SUMS.txt
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+
+      - name: Sign artifacts with Sigstore
+        working-directory: artifacts
+        shell: bash
+        run: |
+          for file in *; do
+            case "$file" in
+              SHA256SUMS.txt|*.bundle) continue ;;
+            esac
+            if [ -f "$file" ]; then
+              cosign sign-blob --yes --bundle "${file}.bundle" "$file"
+            fi
+          done
 
       - name: Upload to R2
         env:
@@ -251,6 +298,8 @@ jobs:
             Windows and Linux are beta. macOS is alpha.
 
             Installers are also served from ${{ vars.R2_PUBLIC_BASE_URL }}.
+
+            Each artifact has a Sigstore bundle (`.bundle`), and the release includes a CycloneDX SBOM (`fly-sbom.cdx.json`).
           files: artifacts/*
           overwrite_files: true
           generate_release_notes: true

@@ -139,6 +139,29 @@ The version in the tag must be the version you want in the installers; the
 workflow writes it into `package.json`, `tauri.conf.json`, and `Cargo.toml`
 before building.
 
+### Supply chain
+
+The release workflow also:
+
+- runs `cargo audit` against the committed `Cargo.lock`;
+- checks `cargo metadata --locked` before the version bump;
+- generates a CycloneDX SBOM (`fly-sbom.cdx.json`);
+- signs every artifact with Sigstore keyless signing and attaches `.bundle` files.
+
+Verify an installer:
+
+```bash
+cosign verify-blob \
+  --bundle fly_0.1.0_x64-setup.exe.bundle \
+  --certificate-identity-regexp 'https://github.com/pritamdev-bit/fly-p2p-file-share/.github/workflows/release.yml@.*' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  fly_0.1.0_x64-setup.exe
+```
+
+The SBOM is a CycloneDX JSON file; inspect it with `syft` or any CycloneDX
+viewer. The website ignores the `.bundle` and SBOM files; they are release-only
+metadata.
+
 ### Repository setup
 
 Add these repository secrets:
