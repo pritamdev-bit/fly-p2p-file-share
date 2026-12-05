@@ -1,4 +1,4 @@
-/* fly — getfly.space
+/* fly | getfly.space
    Small, dependency-free interactions. Everything degrades to readable HTML. */
 
 (function () {

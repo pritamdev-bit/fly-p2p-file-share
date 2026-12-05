@@ -34,7 +34,7 @@ directory = "./website"
 
 1. In Cloudflare, open **Workers & Pages → Create application → From Git repository**.
 2. Select the repository.
-3. Project name: `getfly-space` — it must match `name` in `wrangler.toml`.
+3. Project name: `getfly-space`; it must match `name` in `wrangler.toml`.
 4. Build command: leave empty.
 5. Deploy command: `npx wrangler deploy`.
 6. Preview command: `npx wrangler preview`, or turn off preview builds.
