@@ -116,6 +116,8 @@ the same networking core on every platform.
 - **pacman package:** Arch Linux. The release workflow builds
   `fly-bin-<version>-1-x86_64.pkg.tar.zst` from the AppImage and publishes a
   pacman repo at `https://downloads.getfly.space/arch/x86_64`.
+- **Open / reveal:** use the system opener. The pacman package depends on
+  `xdg-utils`; AppImage users on minimal installs should install it too.
 
 ### Arch Linux
 
