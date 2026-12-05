@@ -167,6 +167,38 @@ properties, so the Events page can break downloads down by platform and build.
 `share.html` intentionally has no analytics: its URL fragment carries a ticket
 and must never be sent to a third party.
 
+### Download counting
+
+`worker/index.js` is a first-party redirect at `/download/file`. It records one
+data point in the `fly_downloads` Analytics Engine dataset and redirects to the
+immutable R2 object. The website buttons use this route; `downloads.json` keeps
+the direct R2 URLs for checksums and mirrors.
+
+The dataset schema is:
+
+| Field | Value |
+|---|---|
+| `index1` | OS (`windows`, `macos`, `linux`) |
+| `blob1` | artifact (`installer`, `msi`, `dmg`, `appimage`, `deb`, `rpm`, `arch`) |
+| `blob2` | version |
+| `blob3` | country |
+| `blob4` | referer |
+| `double1` | 1 |
+
+Example query:
+
+```sql
+SELECT
+  index1 AS os,
+  blob1 AS artifact,
+  blob2 AS version,
+  sum(_sample_interval) AS downloads
+FROM fly_downloads
+WHERE timestamp > now() - INTERVAL '7' DAY
+GROUP BY os, artifact, version
+ORDER BY downloads DESC
+```
+
 ### Publishing a release
 
 The workflow is `.github/workflows/release.yml`. It builds on Windows, Ubuntu

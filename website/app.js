@@ -350,6 +350,7 @@
         const label = item.available === false ? "Build pending" : item.label || key;
         setDownloadLink(link, item, label);
         if (item.available !== false && item.url) {
+          link.href = `/download/file?os=${os}&artifact=${key}&version=${data.version}`;
           link.setAttribute("data-umami-event", "download");
           link.setAttribute("data-umami-event-os", os);
           link.setAttribute("data-umami-event-artifact", key);
