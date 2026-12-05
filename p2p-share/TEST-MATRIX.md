@@ -43,7 +43,7 @@ machines (or VMs) can check. Run it before every tester handoff.
 | # | Scenario | Steps | Expected |
 |---|----------|-------|----------|
 | U1 | QR + deeplink | Scan the QR / open the share link / click `fly://` while running | Ticket lands in Receive (running app focuses, no second window) |
-| U2 | Open / reveal | After a download, Open file + Show in folder | File opens; folder opens with the file selected (executables ask first) |
+| U2 | Open / reveal | After a download, Open file + Show in folder | File opens; folder opens with the file selected (executables ask first). Linux opens the containing folder; it has no portable select-in-folder primitive. |
 | U3 | Diagnostics | Open Diagnostics with relay blocked (VPN/proxy) and unblocked | Relay/NAT rows reflect reality; guidance notes appear for UDP-blocked and relay-unreachable |
 | U4 | Quit guard | Try to quit mid-download | App asks for confirmation; quit anyway stops cleanly |
 | U5 | Cache size + clear | Check the sidebar storage row after some transfers | Shows total size + folder count; Clear empties it and reports freed bytes; refused with guidance while a download runs |

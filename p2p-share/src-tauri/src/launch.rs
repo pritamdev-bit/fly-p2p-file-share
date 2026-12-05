@@ -8,6 +8,91 @@
 use anyhow::{Result, anyhow, bail};
 use std::path::{Path, PathBuf};
 
+/// Remove AppImage mount paths from a PATH-like variable. The AppImage
+/// runtime prepends its own `usr/bin` and libraries; host launchers such as
+/// `xdg-open` and `gio` must not inherit those or they can load the wrong
+/// libraries and fail silently.
+#[cfg(target_os = "linux")]
+fn host_path(value: &std::ffi::OsStr, appdir: Option<&std::ffi::OsStr>) -> std::ffi::OsString {
+    let parts: Vec<_> = std::env::split_paths(value)
+        .filter(|part| {
+            if let Some(appdir) = appdir {
+                if part.starts_with(appdir) {
+                    return false;
+                }
+            }
+            !part.to_string_lossy().contains(".mount_")
+        })
+        .collect();
+    std::env::join_paths(parts).unwrap_or_default()
+}
+
+#[cfg(target_os = "linux")]
+fn host_path_or_default(
+    value: &std::ffi::OsStr,
+    appdir: Option<&std::ffi::OsStr>,
+) -> std::ffi::OsString {
+    let cleaned = host_path(value, appdir);
+    if cleaned.is_empty() {
+        std::ffi::OsString::from("/usr/local/bin:/usr/bin:/bin")
+    } else {
+        cleaned
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn open_linux(path: &Path) -> Result<()> {
+    let appdir = std::env::var_os("APPDIR");
+    let mut last_error = None;
+    for mut command in open::commands(path) {
+        if let Some(value) = std::env::var_os("PATH") {
+            command.env("PATH", host_path_or_default(&value, appdir.as_deref()));
+        }
+        if let Some(value) = std::env::var_os("LD_LIBRARY_PATH") {
+            command.env("LD_LIBRARY_PATH", host_path(&value, appdir.as_deref()));
+        }
+        command.env_remove("LD_PRELOAD");
+        command.env_remove("APPDIR");
+        command.env_remove("APPIMAGE");
+        command.env_remove("OWD");
+        command.env_remove("ARGV0");
+        match command.spawn() {
+            Ok(mut child) => {
+                // Give the launcher a moment to report an immediate failure
+                // (for example a missing handler) so the next candidate can
+                // be tried. A launcher still running after the window is
+                // treated as handed off.
+                let deadline = std::time::Instant::now() + std::time::Duration::from_millis(250);
+                loop {
+                    match child.try_wait() {
+                        Ok(Some(status)) if status.success() => return Ok(()),
+                        Ok(Some(status)) => {
+                            last_error = Some(anyhow!("launcher exited with {status}"));
+                            break;
+                        }
+                        Ok(None) if std::time::Instant::now() < deadline => {
+                            std::thread::sleep(std::time::Duration::from_millis(20));
+                        }
+                        Ok(None) => {
+                            // Still running: hand off and reap it later.
+                            std::thread::spawn(move || {
+                                let _ = child.wait();
+                            });
+                            return Ok(());
+                        }
+                        Err(error) => {
+                            last_error = Some(anyhow!(error));
+                            break;
+                        }
+                    }
+                }
+            }
+            Err(error) => last_error = Some(anyhow!(error)),
+        }
+    }
+    Err(last_error.unwrap_or_else(|| anyhow!("no file opener found")))
+}
+
 /// Resolve the recorded receive path, or explain why there is nothing
 /// to open. Pure over the slot value so it stays unit-testable without
 /// a Tauri context.
@@ -23,7 +108,14 @@ pub fn resolve_recorded(slot: &Option<PathBuf>) -> Result<PathBuf> {
 
 /// Open the file with its default application.
 pub fn open_path(path: &Path) -> Result<()> {
-    open::that(path).map_err(|error| anyhow!("Couldn't open the file ({error})."))
+    #[cfg(target_os = "linux")]
+    {
+        open_linux(path).map_err(|error| anyhow!("Couldn't open the file ({error})."))
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        open::that(path).map_err(|error| anyhow!("Couldn't open the file ({error})."))
+    }
 }
 
 /// Show the file in its folder: highlight-select where the OS offers a
@@ -52,7 +144,14 @@ pub fn reveal_path(path: &Path) -> Result<()> {
     // Linux has no portable select-in-folder primitive (the DBus
     // FileManager1 call needs a desktop-portal bus name most distros do
     // not run by default), so open the containing folder instead.
-    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    #[cfg(target_os = "linux")]
+    {
+        let dir = path
+            .parent()
+            .ok_or_else(|| anyhow!("Couldn't locate the save folder."))?;
+        open_linux(dir).map_err(|error| anyhow!("Couldn't open the folder ({error})."))?;
+    }
+    #[cfg(all(not(target_os = "windows"), not(target_os = "macos"), not(target_os = "linux")))]
     {
         let dir = path
             .parent()
@@ -82,6 +181,32 @@ mod tests {
         assert!(!ghost.exists());
         let error = format!("{:#}", resolve_recorded(&Some(ghost)).unwrap_err());
         assert!(error.contains("no longer there"), "got: {error}");
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn host_path_drops_appimage_mounts() {
+        let appdir = std::ffi::OsStr::new("/tmp/.mount_fly123");
+        let value =
+            std::ffi::OsStr::new("/tmp/.mount_fly123/usr/bin:/usr/bin:/home/me/.local/bin");
+        let cleaned = host_path(value, Some(appdir));
+        let parts: Vec<_> = std::env::split_paths(&cleaned).collect();
+        assert_eq!(
+            parts,
+            vec![
+                std::path::PathBuf::from("/usr/bin"),
+                std::path::PathBuf::from("/home/me/.local/bin"),
+            ]
+        );
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn host_path_drops_any_mount_path() {
+        let value = std::ffi::OsStr::new("/tmp/.mount_other/usr/bin:/usr/bin");
+        let cleaned = host_path(value, None);
+        let parts: Vec<_> = std::env::split_paths(&cleaned).collect();
+        assert_eq!(parts, vec![std::path::PathBuf::from("/usr/bin")]);
     }
 
     #[test]

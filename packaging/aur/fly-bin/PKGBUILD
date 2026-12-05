@@ -1,12 +1,12 @@
 # Maintainer: fly <hello@getfly.space>
 pkgname=fly-bin
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Direct file transfer between two computers"
 arch=('x86_64')
 url="https://getfly.space/"
 license=('custom:fly')
-depends=('fuse2')
+depends=('fuse2' 'xdg-utils')
 provides=('fly')
 conflicts=('fly')
 options=('!strip')

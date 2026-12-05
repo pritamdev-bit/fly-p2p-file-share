@@ -238,7 +238,7 @@ jobs:
           arch=('x86_64')
           url="https://getfly.space/"
           license=('custom:fly')
-          depends=('fuse2')
+          depends=('fuse2' 'xdg-utils')
           provides=('fly')
           conflicts=('fly')
           options=('!strip')
