@@ -85,6 +85,7 @@ pub fn run() {
             transfer::inspect_ticket,
             transfer::open_received,
             transfer::reveal_received,
+            transfer::open_download_page,
             transfer::stop_sharing,
             transfer::get_cache_info,
             transfer::clear_cache,

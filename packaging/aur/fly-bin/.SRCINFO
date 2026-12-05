@@ -1,6 +1,6 @@
 pkgbase = fly-bin
 	pkgdesc = Direct file transfer between two computers
-	pkgver = 0.1.3
+	pkgver = 0.1.4
 	pkgrel = 1
 	url = https://getfly.space/
 	arch = x86_64
@@ -10,7 +10,7 @@ pkgbase = fly-bin
 	provides = fly
 	conflicts = fly
 	options = !strip
-	source = fly-0.1.3.AppImage::https://downloads.getfly.space/releases/v0.1.3/fly_0.1.3_amd64.AppImage
+	source = fly-0.1.4.AppImage::https://downloads.getfly.space/releases/v0.1.4/fly_0.1.4_amd64.AppImage
 	source = fly.desktop
 	source = fly.png
 	sha256sums = ec1974b8bb1c9190aa40036fc914d8dc1c3c5d606646090e8196cfd85e359f7d

@@ -1,11 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { APP_NAME, onFlyOpenUrl, takePendingTickets } from "./api";
+import {
+  APP_NAME,
+  onFlyOpenUrl,
+  openDownloadPage,
+  takePendingTickets,
+} from "./api";
 import Diagnostics from "./components/Diagnostics";
 import ReceivePanel from "./components/ReceivePanel";
 import SendPanel from "./components/SendPanel";
 import StorageRow from "./components/StorageRow";
 import { ArrowDownIcon, ArrowUpIcon, LogoMark } from "./components/icons";
+import { checkForUpdate } from "./update";
+import type { UpdateInfo } from "./update";
 import "./App.css";
 
 type View = "send" | "receive";
@@ -29,6 +36,20 @@ export default function App() {
     send: boolean;
     receive: boolean;
   } | null>(null);
+  const [update, setUpdate] = useState<UpdateInfo | null>(null);
+  const [updateDismissed, setUpdateDismissed] = useState(false);
+
+  // Best-effort check against the public version manifest. Offline or
+  // blocked requests are silent; the notice is never required to use fly.
+  useEffect(() => {
+    let cancelled = false;
+    checkForUpdate().then((info) => {
+      if (!cancelled && info) setUpdate(info);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Deeplinks open straight into Receive with the ticket prefilled:
   // launch-time links are drained once, runtime links arrive as events.
@@ -102,6 +123,26 @@ export default function App() {
           </button>
         </nav>
         <div className="sidebar-footer">
+          {update && !updateDismissed && (
+            <div className="update-notice" role="status">
+              <button
+                className="update-link"
+                onClick={() => {
+                  void openDownloadPage().catch(() => {});
+                }}
+              >
+                Update available
+                <span className="update-version">{update.version}</span>
+              </button>
+              <button
+                className="update-dismiss"
+                aria-label="Dismiss update notice"
+                onClick={() => setUpdateDismissed(true)}
+              >
+                ×
+              </button>
+            </div>
+          )}
           <StorageRow />
           <button
             className="btn-ghost btn-small btn-block"

@@ -513,6 +513,15 @@ pub fn reveal_received(app: AppHandle) -> Result<String, String> {
     Ok("Opened.".to_string())
 }
 
+/// Open the download page in the default browser. The URL is fixed in
+/// the backend so the webview cannot ask the OS to open arbitrary links.
+#[tauri::command]
+pub fn open_download_page() -> Result<String, String> {
+    launch::open_url("https://getfly.space/download")
+        .map_err(|error| format!("{error:#}"))?;
+    Ok("Opened.".to_string())
+}
+
 #[tauri::command]
 pub async fn stop_sharing(app: AppHandle) -> Result<String, String> {
     // Take the session out under the lock; shut it down after. The sync

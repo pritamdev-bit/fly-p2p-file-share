@@ -41,10 +41,10 @@ fn host_path_or_default(
 }
 
 #[cfg(target_os = "linux")]
-fn open_linux(path: &Path) -> Result<()> {
+fn open_linux(target: impl AsRef<std::ffi::OsStr>) -> Result<()> {
     let appdir = std::env::var_os("APPDIR");
     let mut last_error = None;
-    for mut command in open::commands(path) {
+    for mut command in open::commands(target.as_ref()) {
         if let Some(value) = std::env::var_os("PATH") {
             command.env("PATH", host_path_or_default(&value, appdir.as_deref()));
         }
@@ -115,6 +115,18 @@ pub fn open_path(path: &Path) -> Result<()> {
     #[cfg(not(target_os = "linux"))]
     {
         open::that(path).map_err(|error| anyhow!("Couldn't open the file ({error})."))
+    }
+}
+
+/// Open a URL with the default browser.
+pub fn open_url(url: &str) -> Result<()> {
+    #[cfg(target_os = "linux")]
+    {
+        open_linux(url).map_err(|error| anyhow!("Couldn't open the download page ({error})."))
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        open::that(url).map_err(|error| anyhow!("Couldn't open the download page ({error})."))
     }
 }
 

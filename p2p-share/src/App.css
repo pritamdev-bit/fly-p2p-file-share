@@ -121,6 +121,62 @@ body::before {
   padding: 14px 2px 0;
 }
 
+.update-notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px 7px 10px;
+  border: 1px solid rgba(47, 123, 255, 0.28);
+  border-radius: 9px;
+  background: rgba(47, 123, 255, 0.14);
+}
+
+.update-link {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #9cc0ff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.update-link:hover {
+  color: var(--text);
+}
+
+.update-version {
+  display: block;
+  margin-top: 1px;
+  color: var(--text-mute);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 400;
+}
+
+.update-dismiss {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-mute);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.update-dismiss:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
 /* ---------- Storage (cache lives here, not in Diagnostics) ---------- */
 
 .storage-block {

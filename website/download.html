@@ -50,7 +50,7 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="announcement">
-    fly 0.1.3 is available for Windows, Linux, and macOS.
+    fly 0.1.4 is available for Windows, Linux, and macOS.
   </div>
 
   <header class="site-header">
@@ -79,7 +79,7 @@
       <div class="wrap">
         <h1 class="reveal">Download fly</h1>
         <p class="lede reveal reveal-delay-1">Windows, Linux, and macOS. No account, no cloud. Pick the build for your machine.</p>
-        <p class="small reveal reveal-delay-2">Version <span data-version>0.1.3</span> · <span data-os-meta>Windows and Linux beta · macOS alpha</span></p>
+        <p class="small reveal reveal-delay-2">Version <span data-version>0.1.4</span> · <span data-os-meta>Windows and Linux beta · macOS alpha</span></p>
       </div>
     </section>
 
@@ -92,10 +92,10 @@
             <button type="button" role="tab" aria-selected="false" data-os-tab="linux">Linux</button>
           </div>
           <h3><span data-os-title>fly for Windows</span> <span class="channel-badge" data-os-channel>Beta</span></h3>
-          <p class="small">Version <span data-version>0.1.3</span> · <span data-os-arch>Windows x64</span></p>
+          <p class="small">Version <span data-version>0.1.4</span> · <span data-os-arch>Windows x64</span></p>
           <div class="download-actions" data-os-actions>
-            <a class="btn btn-lg" href="https://downloads.getfly.space/releases/v0.1.3/fly_0.1.3_x64-setup.exe?v=619fdcf9" download>Download .exe</a>
-            <a class="btn btn-ghost btn-lg" href="https://downloads.getfly.space/releases/v0.1.3/fly_0.1.3_x64_en-US.msi?v=234cc4ff" download>Download .msi</a>
+            <a class="btn btn-lg" href="https://downloads.getfly.space/releases/v0.1.4/fly_0.1.4_x64-setup.exe?v=619fdcf9" download>Download .exe</a>
+            <a class="btn btn-ghost btn-lg" href="https://downloads.getfly.space/releases/v0.1.4/fly_0.1.4_x64_en-US.msi?v=234cc4ff" download>Download .msi</a>
           </div>
           <p class="download-meta" data-os-requirements>Windows 10/11 · WebView2 required · Beta</p>
           <p class="download-other" data-os-other>Also for <a href="?os=macos#download" data-os-switch="macos">macOS (alpha)</a> and <a href="?os=linux#download" data-os-switch="linux">Linux (beta)</a>.</p>
@@ -122,13 +122,13 @@
                 <h3>Linux <span class="channel-badge">Beta</span></h3>
                 <p>x64. Use the AppImage on any distro, the .deb on Debian/Ubuntu, the .rpm on Fedora/openSUSE, or the pacman package on Arch.</p>
                 <p class="small">AppImage downloads are not executable by default. Make it executable, then run it:</p>
-                <pre class="linux-command"><code>chmod +x <span data-linux-file>fly_0.1.3_amd64.AppImage</span>
-./<span data-linux-file>fly_0.1.3_amd64.AppImage</span></code></pre>
-                <p class="small">If FUSE is missing, install <code>fuse2</code> or run <code>./<span data-linux-file>fly_0.1.3_amd64.AppImage</span> --appimage-extract-and-run</code>.</p>
+                <pre class="linux-command"><code>chmod +x <span data-linux-file>fly_0.1.4_amd64.AppImage</span>
+./<span data-linux-file>fly_0.1.4_amd64.AppImage</span></code></pre>
+                <p class="small">If FUSE is missing, install <code>fuse2</code> or run <code>./<span data-linux-file>fly_0.1.4_amd64.AppImage</span> --appimage-extract-and-run</code>.</p>
                 <p class="small">File open and Show in folder use the system opener. On minimal installs, install <code>xdg-utils</code>.</p>
-                <p class="small">On Debian or Ubuntu, use the .deb: <code>sudo apt install ./<span data-linux-deb>fly_0.1.3_amd64.deb</span></code>.</p>
-                <p class="small">On Fedora, use the .rpm: <code>sudo dnf install ./<span data-linux-rpm>fly-0.1.3-1.x86_64.rpm</span></code>.</p>
-                <p class="small">On Arch, install the package: <code>sudo pacman -U ./<span data-linux-arch>fly-bin-0.1.3-1-x86_64.pkg.tar.zst</span></code>.</p>
+                <p class="small">On Debian or Ubuntu, use the .deb: <code>sudo apt install ./<span data-linux-deb>fly_0.1.4_amd64.deb</span></code>.</p>
+                <p class="small">On Fedora, use the .rpm: <code>sudo dnf install ./<span data-linux-rpm>fly-0.1.4-1.x86_64.rpm</span></code>.</p>
+                <p class="small">On Arch, install the package: <code>sudo pacman -U ./<span data-linux-arch>fly-bin-0.1.4-1-x86_64.pkg.tar.zst</span></code>.</p>
                 <p class="small">Or add the fly repo to <code>/etc/pacman.conf</code>:</p>
                 <pre class="linux-command"><code>[fly]
 SigLevel = Optional TrustAll
@@ -197,8 +197,9 @@ Server = https://downloads.getfly.space/arch/x86_64</code></pre>
       <div class="wrap">
         <div class="download-grid">
           <div class="reveal">
-            <h2>What's new in 0.1.3</h2>
+            <h2>What's new in 0.1.4</h2>
             <ul>
+              <li>Update notice: fly checks the latest version on launch and links to the download page</li>
               <li>Firewall guidance: Diagnostics explains how to allow fly if you declined the network prompt</li>
               <li>Windows: sharper taskbar and Start menu icon at every DPI scale</li>
               <li>Linux: Open file and Show in folder now work from the AppImage and pacman package</li>
@@ -222,11 +223,11 @@ Server = https://downloads.getfly.space/arch/x86_64</code></pre>
           <p class="small" style="margin-top:10px">SHA-256 checksums for the current builds.</p>
           <div class="checksum-list" data-checksums>
             <div class="checksum-row">
-              <code>fly_0.1.3_x64-setup.exe</code>
+              <code>fly_0.1.4_x64-setup.exe</code>
               <code>1ccc7b447d6fa6a8d26c90781810a56cf70a381bf0f1d92c7957567ea1ebef35</code>
             </div>
             <div class="checksum-row">
-              <code>fly_0.1.3_x64_en-US.msi</code>
+              <code>fly_0.1.4_x64_en-US.msi</code>
               <code>a60cb3b0c9d3d912c8afc503ce79536387b8ab32bb15e71a4b8a773ca5f6b32c</code>
             </div>
           </div>

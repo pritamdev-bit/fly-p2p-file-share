@@ -184,6 +184,11 @@ export function revealReceived(): Promise<string> {
   return invoke<string>("reveal_received");
 }
 
+export function openDownloadPage(): Promise<string> {
+  requireTauri();
+  return invoke<string>("open_download_page");
+}
+
 /**
  * Bridge page base for share links (the ticket rides in the URL fragment,
  * so it never reaches the server). Single place to change when the domain
