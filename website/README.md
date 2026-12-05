@@ -212,11 +212,12 @@ Add these repository secrets:
 | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
 | `CLOUDFLARE_DEPLOY_HOOK` | Deploy hook URL for the Workers project (optional) |
 
-The `Deploy website` workflow runs on every `website/**` change and on the
-manifest commit. It deploys with `wrangler deploy` using
-`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, so it does not depend on
-Workers Builds Git integration. If those secrets are missing, the workflow
-skips instead of failing.
+The `Deploy website` workflow runs on every `website/**` change. The release
+workflow also dispatches it after committing the manifest, because GitHub does
+not trigger workflows from `GITHUB_TOKEN` pushes. It deploys with
+`wrangler deploy` using `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, so
+it does not depend on Workers Builds Git integration. If those secrets are
+missing, the workflow skips instead of failing.
 
 `CLOUDFLARE_DEPLOY_HOOK` is an optional fallback used by the release workflow.
 Create a deploy hook in the Worker project and add it as this secret; the
