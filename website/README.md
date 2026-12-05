@@ -208,12 +208,19 @@ Add these repository secrets:
 | `R2_SECRET_ACCESS_KEY` | R2 API token secret |
 | `R2_ENDPOINT` | `https://<account-id>.r2.cloudflarestorage.com` |
 | `R2_BUCKET` | Bucket name, for example `fly-downloads` |
-| `CLOUDFLARE_DEPLOY_HOOK` | Deploy hook URL for the Workers project (recommended) |
+| `CLOUDFLARE_API_TOKEN` | API token with Workers Scripts:Edit (for the deploy workflow) |
+| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
+| `CLOUDFLARE_DEPLOY_HOOK` | Deploy hook URL for the Workers project (optional) |
 
-`CLOUDFLARE_DEPLOY_HOOK` is optional but recommended. The manifest commit is
-pushed by the workflow bot, which may not trigger a Workers Build. Create a
-deploy hook in the Worker project and add it as this secret; the workflow calls
-it after committing the manifest.
+The `Deploy website` workflow runs on every `website/**` change and on the
+manifest commit. It deploys with `wrangler deploy` using
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, so it does not depend on
+Workers Builds Git integration. If those secrets are missing, the workflow
+skips instead of failing.
+
+`CLOUDFLARE_DEPLOY_HOOK` is an optional fallback used by the release workflow.
+Create a deploy hook in the Worker project and add it as this secret; the
+release workflow calls it after committing the manifest.
 
 Add this repository variable:
 
