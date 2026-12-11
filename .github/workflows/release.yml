@@ -181,15 +181,41 @@ jobs:
 
       - name: Collect artifacts
         shell: bash
+        env:
+          TAURI_TARGET: ${{ matrix.tauri_target }}
         run: |
           mkdir -p artifacts
-          find p2p-share/src-tauri/target -path "*/release/bundle/*" -type f \( -name "*.exe" -o -name "*.msi" -o -name "*.AppImage" -o -name "*.deb" -o -name "*.rpm" -o -name "*.dmg" \) -exec cp {} artifacts/ \;
+          bundle="p2p-share/src-tauri/target/${TAURI_TARGET:+$TAURI_TARGET/}release/bundle"
+          for installer in "$bundle"/{nsis/*.exe,msi/*.msi,appimage/*.AppImage,deb/*.deb,rpm/*.rpm,dmg/*.dmg}; do
+            if [ -f "$installer" ]; then cp "$installer" artifacts/; fi
+          done
           ls -lh artifacts
 
       - uses: actions/upload-artifact@v6
         with:
           name: fly-${{ matrix.artifact }}
           path: artifacts/*
+          if-no-files-found: error
+
+      - name: Package Microsoft Store build
+        if: matrix.name == 'windows'
+        id: msix
+        shell: pwsh
+        env:
+          RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          if ($env:RELEASE_VERSION -notmatch '^\d+\.\d+\.\d+$') {
+            Write-Host 'Skipping MSIX for a non-stable release.'
+            exit 0
+          }
+          .\packaging\msix\build.ps1 -SkipBuild
+
+      - name: Save unsigned MSIX for Partner Center
+        if: matrix.name == 'windows' && steps.msix.outputs.package != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: microsoft-store-${{ needs.prepare.outputs.tag }}
+          path: ${{ steps.msix.outputs.package }}
           if-no-files-found: error
 
   build-arch:
@@ -289,6 +315,8 @@ jobs:
 
       - uses: actions/download-artifact@v7
         with:
+          # Only public installers. The unsigned microsoft-store-* upload stays in Actions.
+          pattern: fly-*
           path: artifacts
           merge-multiple: true
 
