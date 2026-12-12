@@ -257,20 +257,14 @@
 
   if (msStoreBadge) {
     msStoreBadge.addEventListener("click", (event) => {
-      const fallback = msStoreBadge.dataset.storeFallback;
+      // On Windows, let the ms-windows-store:// link launch the Store app.
+      // Do not add a web fallback here: the browser stays visible behind the
+      // Store window, so a timer would also load the Store website in the
+      // background. Non-Windows visitors get the web listing instead.
       if (!/Windows/i.test(navigator.userAgent)) {
         event.preventDefault();
-        window.open(fallback, "_blank", "noopener");
-        return;
+        window.open(msStoreBadge.dataset.storeFallback, "_blank", "noopener");
       }
-      event.preventDefault();
-      const started = Date.now();
-      window.location.href = msStoreBadge.getAttribute("href");
-      window.setTimeout(() => {
-        if (document.visibilityState === "visible" && Date.now() - started < 1800) {
-          window.location.href = fallback;
-        }
-      }, 1400);
     });
   }
 
