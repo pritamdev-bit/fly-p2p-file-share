@@ -21,7 +21,7 @@
     <Application Id="Fly" Executable="fly.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements DisplayName="Fly for Windows"
                           Description="Send and receive files and folders between computers."
-                          BackgroundColor="transparent"
+                          BackgroundColor="#2F7BFF"
                           Square150x150Logo="Assets\Square150x150Logo.png"
                           Square44x44Logo="Assets\Square44x44Logo.png" />
       <Extensions>
