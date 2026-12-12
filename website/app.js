@@ -253,6 +253,26 @@
   const osDownloadLinks = document.querySelectorAll("[data-os-download]");
   const osMeta = document.querySelectorAll("[data-os-meta]");
   const checksumList = document.querySelector("[data-checksums]");
+  const msStoreBadge = document.querySelector("[data-ms-store]");
+
+  if (msStoreBadge) {
+    msStoreBadge.addEventListener("click", (event) => {
+      const fallback = msStoreBadge.dataset.storeFallback;
+      if (!/Windows/i.test(navigator.userAgent)) {
+        event.preventDefault();
+        window.open(fallback, "_blank", "noopener");
+        return;
+      }
+      event.preventDefault();
+      const started = Date.now();
+      window.location.href = msStoreBadge.getAttribute("href");
+      window.setTimeout(() => {
+        if (document.visibilityState === "visible" && Date.now() - started < 1800) {
+          window.location.href = fallback;
+        }
+      }, 1400);
+    });
+  }
 
   const detectOS = () => {
     try {
@@ -316,6 +336,11 @@
     if (!downloadCard) return;
     const platform = data.platforms[os];
     if (!platform) return;
+
+    const storeBadge = downloadCard.querySelector("[data-ms-store]");
+    const storeAlt = downloadCard.querySelector("[data-store-alt]");
+    if (storeBadge) storeBadge.hidden = os !== "windows";
+    if (storeAlt) storeAlt.hidden = os !== "windows";
 
     downloadCard.querySelectorAll("[data-os-tab]").forEach((tab) => {
       const active = tab.dataset.osTab === os;
@@ -418,9 +443,16 @@
     });
 
     const primary = primaryDownload(platform);
+    const windowsChoice = detected === "windows";
     const linuxChoice = detected === "linux";
     osDownloadLinks.forEach((link) => {
-      if (linuxChoice) {
+      if (windowsChoice) {
+        link.href = "/download";
+        link.textContent = "Download";
+        link.removeAttribute("download");
+        link.removeAttribute("aria-disabled");
+        link.classList.remove("is-disabled");
+      } else if (linuxChoice) {
         link.href = "/download?os=linux";
         link.textContent = "Download for Linux";
         link.removeAttribute("download");
