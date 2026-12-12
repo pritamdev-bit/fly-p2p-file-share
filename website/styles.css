@@ -179,9 +179,9 @@ h3 {
 }
 
 .site-header .wrap {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 24px;
   padding: 14px 0;
 }
@@ -219,6 +219,7 @@ h3 {
 .header-right {
   display: flex;
   align-items: center;
+  justify-self: end;
   gap: 16px;
 }
 
