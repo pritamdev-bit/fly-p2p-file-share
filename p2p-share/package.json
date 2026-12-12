@@ -2,6 +2,8 @@
   "name": "fly",
   "private": true,
   "version": "0.1.5",
+  "description": "Direct file transfer between computers",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
