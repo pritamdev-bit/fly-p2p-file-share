@@ -215,6 +215,20 @@ export async function onFlyOpenUrl(
   return listen<string>("fly-open-url", (event) => handler(event.payload));
 }
 
+/** Drain launch-time "Send with Fly" paths (cold-start requests). */
+export async function takePendingSends(): Promise<string[]> {
+  if (!isTauri()) return [];
+  return invoke<string[]>("take_pending_sends");
+}
+
+/** Listen for "Send with Fly" requests arriving while the app runs. */
+export async function onFlyOpenSend(
+  handler: () => void,
+): Promise<UnlistenFn> {
+  if (!isTauri()) return () => {};
+  return listen<string>("fly-open-send", () => handler());
+}
+
 /** Extensions that can run code when opened (checked before Open file). */
 const EXECUTABLE_EXTENSIONS = new Set([
   "exe", "msi", "bat", "cmd", "com", "scr", "ps1", "vbs", "reg", "jar",

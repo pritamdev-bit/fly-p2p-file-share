@@ -40,10 +40,15 @@ $manifest = [xml](Get-Content "$PSScriptRoot\AppxManifest.xml" -Raw)
 $manifest.Package.Identity.Version = $storeVersion
 $manifest.Save("$out\AppxManifest.xml")
 
+# Windows 11 Explorer context menu command ("Send with Fly").
+& "$PSScriptRoot\..\windows-shell\build.ps1" -OutDir $out
+$shellDll = Join-Path $out 'FlyShellExtension.dll'
+
 # Explicit map keeps unrelated release files and old artifacts out of the upload.
 $files = [ordered]@{
     'AppxManifest.xml' = "$out\AppxManifest.xml"
     'fly.exe' = $exe.FullName
+    'FlyShellExtension.dll' = $shellDll
 }
 foreach ($icon in 'Square44x44Logo.png','Square150x150Logo.png','StoreLogo.png') {
     $files["Assets\$icon"] = "$tauri\icons\$icon"

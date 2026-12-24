@@ -10,6 +10,8 @@ The script builds the release executable, then uses MakeAppx to produce an unsig
 
 The script maps app version X.Y.Z to Store version (X+1).Y.Z.0 to support 0.x releases. The Store reserves the fourth field. Increase the app version for subsequent releases. Check the identity and display name in Partner Center before uploading.
 
+The MSIX also includes `FlyShellExtension.dll`, a packaged `IExplorerCommand` COM server that adds **Send with Fly** to the Windows 11 context menu for files and folders. `build.ps1` builds it with `packaging/windows-shell/build.ps1` and packs it with the app. Explorer must be restarted after installing the package before the command appears.
+
 ## GitHub Actions updates
 
 The Release workflow reuses the Windows build for stable X.Y.Z releases. It uploads the unsigned MSIX as a separate Actions artifact. The public release job downloads only `fly-*` artifacts, so the Store upload stays out of GitHub Releases, R2 and the website. Actions artifacts are accessible to people with repository read access. No Microsoft credentials are needed to build.
@@ -34,6 +36,7 @@ Use two Windows PCs with Microsoft Edge WebView2 Runtime installed. No account i
 ### Before public release
 
 - Test the packaged app on a clean PC via a private Store flight or a locally signed test copy. Check cold and warm launches from a real Fly share link, folder transfers, pause and resume, and uninstall. Verify behavior when an older NSIS installation also handles fly://.
+- Restart Explorer after installing the test package, then confirm **Send with Fly** appears for a file and a folder in the Windows 11 context menu and opens Fly with that item selected for sharing.
 - Verify that the privacy page at https://getfly.space/privacy is live and current. Prepare the Store screenshots, support contact, age rating, availability and pricing.
 - Keep the Store name consistent across the listing and manifest. Validate the package in Partner Center and resolve any certification issues before publishing.
 

@@ -17,6 +17,7 @@ Fly is a direct file-transfer app for Windows, Linux, and macOS. Pick a file or 
 - Any file size; folder transfers with a validated tree export.
 - Pause and resume; resume after a dropped connection or an app restart.
 - QR codes, share links, and `fly://` deep links.
+- Windows Explorer context menu: right-click a file or folder and choose **Send with Fly**.
 - Share expiry and one-download auto-stop.
 - End-to-end encrypted transfers.
 - Windows 10/11, Linux x64, and macOS 11+ (alpha).
@@ -35,6 +36,8 @@ Direct installers remain available from the website and GitHub Releases:
 - MSI `.msi`
 
 The Store build may be newer than the direct installers. Windows 10/11 and WebView2 are required.
+
+The Store build adds **Send with Fly** to the Windows 11 context menu for files and folders. Direct installers add the same command under **Show more options** on Windows 11 (or directly in the context menu on Windows 10).
 
 ### Linux
 

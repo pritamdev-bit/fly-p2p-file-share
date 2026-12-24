@@ -7,6 +7,7 @@ mod export;
 mod inspect;
 mod launch;
 mod prune;
+mod send_request;
 mod share;
 mod transfer;
 
@@ -23,21 +24,27 @@ pub(crate) static TEST_SERIAL: tokio::sync::Mutex<()> = tokio::sync::Mutex::cons
 pub fn run() {
     tauri::Builder::default()
         // Single-instance first (required): a second launch — e.g. a
-        // fly:// click while the app runs — forwards its URL to this
-        // instance through the deep-link handler, then exits. The
-        // callback only brings the window forward.
-        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+        // fly:// click or "Send with Fly" while the app runs — forwards
+        // its arguments to this instance, then exits. The callback
+        // brings the window forward and handles send requests.
+        .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
             if let Some(window) = app.get_webview_window("main") {
                 let _ = window.set_focus();
             }
+            send_request::handle_args(app, args);
         }))
         .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_clipboard_manager::init())
         .manage(transfer::AppState::default())
         .manage(deeplink::PendingTickets::default())
+        .manage(send_request::PendingSends::default())
         .setup(|_app| {
             use tauri_plugin_deep_link::DeepLinkExt;
+            // "Send with Fly" from Explorer: cold-start args and the
+            // per-user registry verb for unpackaged installs.
+            send_request::handle_args(_app.handle(), std::env::args_os());
+            send_request::register_windows_context_menu();
             // Register the fly:// handler with the OS (covers dev runs
             // and portable exes; installed copies also register through
             // the plugin config in tauri.conf.json). Best effort: a
@@ -77,6 +84,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             deeplink::decode_qr_ticket,
             deeplink::take_pending_tickets,
+            send_request::take_pending_sends,
             transfer::send_file,
             transfer::receive_file,
             transfer::preview_ticket,

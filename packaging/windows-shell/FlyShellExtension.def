@@ -1,0 +1,4 @@
+LIBRARY FlyShellExtension
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE

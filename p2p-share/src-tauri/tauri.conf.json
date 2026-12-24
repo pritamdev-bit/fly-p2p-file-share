@@ -46,7 +46,12 @@
     "windows": {
       "nsis": {
         "installerIcon": "icons/icon.ico",
-        "uninstallerIcon": "icons/icon.ico"
+        "uninstallerIcon": "icons/icon.ico",
+        "installerHooks": "../../packaging/windows-shell/nsis-hooks.nsh"
+      },
+      "wix": {
+        "fragmentPaths": ["../../packaging/windows-shell/fly-context-menu.wxs"],
+        "componentRefs": ["FlyContextMenuCleanup"]
       }
     }
   }

@@ -11,6 +11,7 @@ import {
   stopSharing,
 } from "../api";
 import type { ShareInfo, TicketType, TransferEvent } from "../api";
+import type { IncomingSend } from "../App";
 import Fingerprint from "./Fingerprint";
 import { AlertIcon, CheckIcon, CopyIcon, FileIcon, LockIcon } from "./icons";
 
@@ -23,10 +24,12 @@ function truncateMiddle(value: string, head = 14, tail = 10): string {
 
 export default function SendPanel({
   active,
+  incomingSend,
   onBusyChange,
   onOpenDiagnostics,
 }: {
   active: boolean;
+  incomingSend: IncomingSend | null;
   onBusyChange: (busy: boolean) => void;
   onOpenDiagnostics: () => void;
 }) {
@@ -43,6 +46,7 @@ export default function SendPanel({
   const [path, setPath] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
+  const [notice, setNotice] = useState("");
   const [copied, setCopied] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
   // Set when the backend re-mints the ticket after a network change;
@@ -133,7 +137,7 @@ export default function SendPanel({
     }
   }
 
-  async function sharePath(path: string) {
+  async function sharePath(path: string, external = false) {
     // Drops land on the hidden panel too, so ignore them unless visible.
     if (!activeRef.current) return;
     // Delivered no longer blocks: the backend auto-stopped the share,
@@ -142,8 +146,12 @@ export default function SendPanel({
       statusRef.current === "sharing" ||
       statusRef.current === "preparing"
     ) {
+      if (external) {
+        setNotice("Stop the current share before sending another file.");
+      }
       return;
     }
+    setNotice("");
     setShare(null);
     setFilePath(path);
     await startShare(path, ticketTypeRef.current);
@@ -171,6 +179,18 @@ export default function SendPanel({
     }
   }
 
+  // "Send with Fly" from Explorer: wait until the Send view is visible,
+  // then start sharing the chosen path once per request.
+  const lastIncomingSend = useRef(0);
+  useEffect(() => {
+    if (!incomingSend || !active) return;
+    if (lastIncomingSend.current === incomingSend.nonce) return;
+    lastIncomingSend.current = incomingSend.nonce;
+    void sharePath(incomingSend.path, true);
+    // sharePath reads refs and setState; the nonce gates re-runs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [incomingSend, active]);
+
   useEffect(() => {
     let unlisten: (() => void) | undefined;
     onFileDrop(
@@ -197,6 +217,7 @@ export default function SendPanel({
       return;
     }
     // Auto-clear: the code is dead, so drop it from the display.
+    setNotice("");
     setShare(null);
     setShowQr(false);
     setCopied(false);
@@ -236,6 +257,13 @@ export default function SendPanel({
       <p className="view-subtitle">
         Pick a file, share the code, and keep this window open.
       </p>
+
+      {notice && (
+        <div className="banner banner-warn" role="status">
+          <AlertIcon size={16} />
+          {notice}
+        </div>
+      )}
 
       <div className="card file-card">
         <span className="file-icon">

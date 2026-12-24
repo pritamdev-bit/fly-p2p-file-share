@@ -32,6 +32,7 @@ target/
 *.sig
 src-tauri/Wix/
 src-tauri/nsis/
+packaging/windows-shell/out/
 
 # ── Env / secrets (none in repo now — keep it that way) ──
 .env

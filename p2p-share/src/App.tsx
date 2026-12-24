@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import {
   APP_NAME,
+  onFlyOpenSend,
   onFlyOpenUrl,
   openDownloadPage,
+  takePendingSends,
   takePendingTickets,
 } from "./api";
 import Diagnostics from "./components/Diagnostics";
@@ -24,14 +26,22 @@ export interface IncomingTicket {
   nonce: number;
 }
 
+/** A file or folder pushed by "Send with Fly" from Explorer. */
+export interface IncomingSend {
+  path: string;
+  nonce: number;
+}
+
 export default function App() {
   const [view, setView] = useState<View>("send");
   const [diagnosticsOpen, setDiagnosticsOpen] = useState(false);
   const [incomingTicket, setIncomingTicket] = useState<IncomingTicket | null>(null);
+  const [incomingSend, setIncomingSend] = useState<IncomingSend | null>(null);
   // What is busy right now (panels report in). The ref feeds the close
   // handler (no stale closures); the snapshot drives the confirm dialog.
   const busyRef = useRef({ send: false, receive: false });
   const quittingRef = useRef(false);
+  const mountedRef = useRef(true);
   const [quitConfirm, setQuitConfirm] = useState<{
     send: boolean;
     receive: boolean;
@@ -51,13 +61,21 @@ export default function App() {
     };
   }, []);
 
+  // Track real unmounts without dropping one-shot drains during React
+  // StrictMode's simulated mount/unmount/mount cycle in development.
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
   // Deeplinks open straight into Receive with the ticket prefilled:
   // launch-time links are drained once, runtime links arrive as events.
   useEffect(() => {
     let unlisten: (() => void) | undefined;
-    let cancelled = false;
     const deliver = (ticket: string) => {
-      if (cancelled) return;
+      if (!mountedRef.current) return;
       setView("receive");
       setIncomingTicket((prev) => ({ ticket, nonce: (prev?.nonce ?? 0) + 1 }));
     };
@@ -70,7 +88,35 @@ export default function App() {
       })
       .catch(() => {});
     return () => {
-      cancelled = true;
+      unlisten?.();
+    };
+  }, []);
+
+  // "Send with Fly" from Explorer opens straight into Send and starts
+  // sharing the chosen file or folder. The event is only a wake-up:
+  // draining the pending slot avoids duplicates and catches cold starts.
+  useEffect(() => {
+    let unlisten: (() => void) | undefined;
+    const deliver = (path: string) => {
+      if (!mountedRef.current) return;
+      setView("send");
+      setIncomingSend((prev) => ({
+        path,
+        nonce: (prev?.nonce ?? 0) + 1,
+      }));
+    };
+    const drain = () => {
+      takePendingSends()
+        .then((paths) => paths.forEach(deliver))
+        .catch(() => {});
+    };
+    drain();
+    onFlyOpenSend(drain)
+      .then((fn) => {
+        unlisten = fn;
+      })
+      .catch(() => {});
+    return () => {
       unlisten?.();
     };
   }, []);
@@ -160,6 +206,7 @@ export default function App() {
         <div className={view === "send" ? "" : "view-hidden"}>
           <SendPanel
             active={view === "send"}
+            incomingSend={incomingSend}
             onBusyChange={(busy) => {
               busyRef.current.send = busy;
             }}

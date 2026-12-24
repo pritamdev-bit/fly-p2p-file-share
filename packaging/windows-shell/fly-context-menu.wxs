@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <DirectoryRef Id="TARGETDIR">
+      <Component Id="FlyContextMenuCleanup" Guid="EB3E63F8-3FCD-4C51-B8C7-7E3E4DA07137">
+        <RegistryValue Root="HKCU" Key="Software\Fly\ContextMenu" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+        <RemoveRegistryKey Id="RemoveFlyContextMenuMarker" Root="HKCU" Key="Software\Fly\ContextMenu" Action="removeOnUninstall" />
+        <RemoveRegistryKey Id="RemoveFlyFileVerb" Root="HKCU" Key="Software\Classes\*\shell\FlySend" Action="removeOnUninstall" />
+        <RemoveRegistryKey Id="RemoveFlyFolderVerb" Root="HKCU" Key="Software\Classes\Directory\shell\FlySend" Action="removeOnUninstall" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+</Wix>
