@@ -80,3 +80,9 @@ app-image-examples/
 
 # Taste skill working files (direction sheets, local inspection output)
 .taste-skill/
+
+# ── Local-only assets and notes (not needed to build) ──
+videos/
+packaging/msix/store-assets/
+p2p-share/test/
+android-file-transfer-research.md
